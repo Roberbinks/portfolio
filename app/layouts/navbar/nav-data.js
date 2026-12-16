@@ -10,6 +10,10 @@ export const navLinks = [
     pathname: '/#details',
   },
   {
+    label: 'Accompagnement',
+    pathname: '/accompagnement',
+  },
+  {
     label: 'Articles',
     pathname: '/articles',
   },
