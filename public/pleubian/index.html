@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Pleubian 3D">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#0b5d63">
+<meta name="description" content="Hôtel-restaurant à vendre à Pleubian (Côtes-d'Armor) : visite en 3D du bâtiment, pièce par pièce, avec photos.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icons/favicon.png">
+<title>Hôtel-restaurant à vendre à Pleubian · Visite 3D</title>
+<meta name="claude:search" content="Maquette 3D interactive d'un hôtel-restaurant en pierre de trois niveaux, reconstituée à partir de plans d'architecte et de vidéos de visite. On fait tourner le bâtiment, on choisit un étage et on clique une pièce pour voir sa photo, sa surface et ce qu'on en sait. Fond clair, pièces colorées par usage, sur le principe d'une maison de poupée en coupe.">
+<style>
+@font-face{font-family:"Libre Caslon Text";font-weight:400;font-display:swap;src:url(fonts/libre-caslon-text-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:400;font-display:swap;src:url(fonts/inter-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:500;font-display:swap;src:url(fonts/inter-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:600 700;font-display:swap;src:url(fonts/inter-latin-600-normal.woff2) format("woff2")}
+:root{color-scheme:light dark;--bg:#ffffff;--soft:#eef3f2;--ink:#14211f;--mute:#5b6a6c;--line:#d6e0de;--sea:#0b5d63;--view:#f7faf9;--resto:#c2572b;--serv:#6b777a;--ch:#2e8a8f;--staff:#5f7fa8;--priv:#d9a441;--circ:#a9c6c3;--ext:#b9c4a6}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1719;--soft:#17242a;--ink:#e7eeec;--mute:#9fb0b1;--line:#2b3b40;--sea:#5cb8bd;--view:#0b1214}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Libre Caslon Text",Georgia,serif;font-weight:400;line-height:1.08;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--sea);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{padding-top:28px;padding-bottom:18px}
+.top h1{font-size:clamp(32px,4.6vw,50px);color:var(--ink)}
+.top p{max-width:68ch;margin:10px 0 0;color:var(--mute);font-size:17px}
+.top .kick{margin:0 0 8px;font-size:14px;font-weight:600;color:var(--sea);letter-spacing:.02em}
+.facts{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:16px}
+.facts div{font-size:14px;color:var(--mute)}
+.facts b{display:block;font-size:22px;color:var(--ink);font-weight:600}
+@media(max-width:600px){.facts .fl{display:none}.bar .sep{display:none}.top p{font-size:16px}.bar .l{display:none}}
+@media(min-width:601px){.bar .s{display:none}}
+</style>
+<header class="top wrap">
+  <p class="kick">À vendre · 7 place du Château, 22610 Pleubian · Côtes-d'Armor</p>
+  <h1>L'hôtel-restaurant de Pleubian, en 3D</h1>
+  <p>Bar, restaurant, chambres d'hôtes et logement de fonction, au cœur de la presqu'île, à quelques minutes du Sillon de Talbert et sur le tracé du GR34. Choisissez un niveau, faites tourner la maquette et touchez une pièce pour la découvrir.</p>
+  <div class="facts">
+    <div><b>807,5 m²</b>bâtis sur 3 niveaux</div>
+    <div class="fl"><b>393 m²</b>au rez-de-chaussée</div>
+    <div class="fl"><b>249,5 m²</b>au 1er étage</div>
+    <div class="fl"><b>165 m²</b>sous les combles</div>
+    <div><b>5 chambres d'hôtes</b>avec salle d'eau, plus 3 pour le personnel</div>
+    <div><b>Avril à septembre</b>bar, restaurant et chambres</div>
+  </div>
+</header>
+
+<style>
+.stage{background:var(--soft)}
+.stage .wrap{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:20px;padding-top:18px;padding-bottom:22px}
+@media(max-width:900px){.stage .wrap{grid-template-columns:minmax(0,1fr)}}
+.bar{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.bar button{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:9px 14px;min-height:44px;font-size:15px}
+.bar button[aria-pressed=true]{background:var(--sea);border-color:var(--sea);color:#fff}
+.bar .sep{flex:1 0 10px}
+#view{position:relative;height:clamp(380px,62vh,660px);border-radius:14px;overflow:hidden;background:var(--view);border:1px solid var(--line);touch-action:none}
+#view canvas{display:block;width:100%;height:100%}
+#labels{position:absolute;inset:0;pointer-events:none}
+.lab{position:absolute;transform:translate(-50%,-50%);font-size:12.5px;font-weight:600;color:#14211f;background:rgba(255,255,255,.86);padding:2px 7px;border-radius:6px;white-space:nowrap;pointer-events:none}
+@media(max-width:600px){.lab{font-size:11.5px;padding:1px 5px}}
+.lab.big{font-size:14px;background:rgba(11,93,99,.92);color:#fff}
+.lab.ghost{background:rgba(255,255,255,.7);color:#5b6a6c;font-weight:500}
+#loading{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;color:var(--mute);font-size:15px}
+.hint{font-size:13px;color:var(--mute);margin-top:8px}
+.key{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:8px;font-size:13.5px;color:var(--mute)}
+.key span::before{content:"";display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+</style>
+<section class="stage" id="maquette">
+  <div class="wrap">
+    <div>
+      <div class="bar" role="group" aria-label="Vue">
+        <button data-v="ext">Extérieur</button>
+        <button data-v="all"><span class="l">Tous les niveaux</span><span class="s">Tout</span></button>
+        <button data-v="0"><span class="l">Rez-de-chaussée</span><span class="s">RDC</span></button>
+        <button data-v="1"><span class="l">1er étage</span><span class="s">1er</span></button>
+        <button data-v="2"><span class="l">2e étage</span><span class="s">2e</span></button>
+        <span class="sep"></span>
+        <button id="furn" aria-pressed="true">Meubles</button>
+      </div>
+      <div id="view"><div id="loading">Chargement de la maquette…</div><div id="labels"></div></div>
+      <div class="key">
+        <span style="--c:var(--resto)">Bar et restaurant</span>
+        <span style="--c:var(--serv)">Cuisine et service</span>
+        <span style="--c:var(--ch)">Chambres d'hôtes</span>
+        <span style="--c:var(--staff)">Chambres du personnel</span>
+        <span style="--c:var(--priv)">Logement de fonction</span>
+        <span style="--c:var(--circ)">Circulations et sanitaires</span>
+      </div>
+      <p class="hint">Faites glisser pour tourner, pincez ou utilisez la molette pour zoomer. Surfaces, cotes et mobilier indicatifs.</p>
+    </div>
+
+<style>
+#panel{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:18px;align-self:start;position:sticky;top:12px}
+@media(max-width:900px){#panel{position:static}}
+#panel h2{font-size:28px}
+.meta{font-size:14px;color:var(--mute);margin:6px 0 12px}
+.chip{display:inline-block;font-size:12.5px;font-weight:600;padding:2px 9px;border-radius:999px;color:#fff;background:var(--c);margin-right:6px}
+.gal{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 0 12px;border-radius:10px}
+.gal img{flex:none;width:min(100%,290px);aspect-ratio:3/4;object-fit:cover;border-radius:10px;scroll-snap-align:start;background:var(--soft)}
+.gal.one img{width:100%;aspect-ratio:4/3}
+#panel h3{font-family:Inter,sans-serif;font-size:13px;font-weight:600;color:var(--sea);margin:14px 0 4px}
+#panel p{margin:0;font-size:15.5px}
+#panel .meta{margin:6px 0 12px;font-size:14px}
+.said{border-left:3px solid var(--resto);padding-left:10px}
+.src{font-size:13px;color:var(--mute);margin-top:12px!important}
+.nav{display:flex;gap:8px;margin-top:14px}
+.nav button{flex:1;min-height:44px;border:1px solid var(--line);background:var(--soft);border-radius:10px}
+</style>
+    <aside id="panel" aria-live="polite"></aside>
+  </div>
+</section>
+
+<style>
+.rooms{padding-top:34px;padding-bottom:8px}
+.rooms h2{font-size:clamp(28px,3.4vw,38px);margin-bottom:6px}
+.rooms .lead{color:var(--mute);margin:0 0 18px;max-width:70ch}
+.lvl{margin:22px 0 8px;font-size:20px;font-family:"Libre Caslon Text",Georgia,serif}
+.lvl small{font-family:Inter,sans-serif;font-size:14px;color:var(--mute);margin-left:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.card{display:flex;flex-direction:column;text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:12px;overflow:hidden;padding:0}
+.card img{width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--soft)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chips button{display:flex;flex-direction:row;align-items:center;gap:8px;min-height:44px;border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:6px 14px;font-size:14px}
+.chips button::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--c);flex:none}
+.chips em{font-style:normal;color:var(--mute)}
+.card span{padding:8px 10px 10px;font-size:14.5px;font-weight:600}
+.card em{display:block;font-style:normal;font-weight:400;color:var(--mute);font-size:13px}
+</style>
+<section class="rooms wrap" id="pieces">
+  <h2>Pièce par pièce</h2>
+  <p class="lead">Chaque pièce des plans, avec ce que montrent les vidéos. Les surfaces sont mesurées sur les plans à l'échelle 1:100 ; les pièces sans photo sont présentées d'après le plan.</p>
+  <div id="list"></div>
+</section>
+
+<style>
+.story{background:var(--soft);margin-top:34px;padding:34px 0}
+.story .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:34px}
+@media(max-width:800px){.story .wrap{grid-template-columns:minmax(0,1fr)}}
+.story h2{font-size:clamp(26px,3vw,34px);margin-bottom:14px}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:112px minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.tl b{color:var(--resto);font-weight:600}
+.mat{margin:0;padding-left:20px}
+.mat li{margin:0 0 9px}
+.note{font-size:13px;color:var(--mute);margin-top:12px}
+</style>
+<section class="story" id="histoire">
+  <div class="wrap">
+    <div>
+      <h2>Ce que racontent les lieux</h2>
+      <ul class="tl">
+        <li><b>2005</b><span>Reprise de l'ancien hôtel du village, fermé depuis plus de dix ans : deux salles de restauration, un bar, des chambres avec simple lavabo et un grenier.</span></li>
+        <li><b>2005 à 2010</b><span>Rénovation complète : une salle d'eau dans chaque chambre, les combles aménagés, électricité, gaz et eau refaits, alarmes.</span></li>
+        <li><b>Juillet 2010</b><span>Ouverture, après le passage de la commission de sécurité (préfecture et pompiers).</span></li>
+        <li><b>Covid</b><span>Une salle est aménagée pour la restauration rapide ; elle est aujourd'hui disponible pour un nouveau projet.</span></li>
+        <li><b>Aujourd'hui</b><span>Bar, restaurant et chambres ouvrent d'avril à septembre. Fermeture l'hiver.</span></li>
+      </ul>
+    </div>
+    <div>
+      <h2>« Chaque matière ici vient de quelque part »</h2>
+      <ul class="mat">
+        <li>Un sol récupéré dans les coursives du Théâtre national de l'Odéon, à Paris, reposé au rez-de-chaussée.</li>
+        <li>Des chaînages en granit du pays autour de la salle de restauration rapide.</li>
+        <li>Un plafond en dôme peint façon ciel, avec des lanternes de rue, dans la grande salle.</li>
+        <li>La pierre apparente de l'entrée et des niches de pierre dans les couloirs des chambres.</li>
+        <li>Une cuisine professionnelle complète, dont le matériel reste sur place.</li>
+      </ul>
+      <p>Autour, le GR34 fait le tour de la presqu'île et amène beaucoup de randonneurs. L'été, la propriétaire dit refuser trois à quatre demandes par jour faute de place.</p>
+      <p class="note">Propos des propriétaires recueillis lors de la visite.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.check{padding-top:34px;padding-bottom:34px}
+.check h2{font-size:clamp(26px,3vw,34px);margin-bottom:6px}
+.lead2{color:var(--mute);margin:0 0 12px;max-width:70ch}
+.who{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;margin:0;font-size:20px}
+.who a{color:var(--sea);font-weight:600;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:10px 18px;min-height:44px;display:inline-flex;align-items:center}
+.src2{font-size:14px;color:var(--mute);border-top:1px solid var(--line);margin-top:26px;padding-top:14px}
+.src2 ul{margin:6px 0 0;padding-left:20px}
+</style>
+<section class="check wrap" id="contact">
+  <h2>Visiter ou en savoir plus</h2>
+  <p class="lead2">Pour organiser une visite sur place ou recevoir les plans et le dossier du bien :</p>
+  <p class="who"><b>Yassine Salah</b><a href="tel:+33769570050">07 69 57 00 50</a></p>
+  <div class="src2">Document de présentation non contractuel. Maquette reconstituée d'après les plans d'après travaux et une visite filmée en décembre 2026 : surfaces, cotes et mobilier sont indicatifs. Les photos sont extraites de la vidéo de visite.</div>
+</section>
+
+<script src="js/three.min.js"></script>
+<script src="js/OrbitControls.js"></script>
+<script>
+{
+const R = (x0, z0, x1, z1) => [x0, z0, x1, z1];
+const CAT = {
+  resto: { c: "#c2572b", n: "Bar et restaurant" },
+  serv: { c: "#6b777a", n: "Cuisine et service" },
+  ch: { c: "#2e8a8f", n: "Chambre d'hôtes" },
+  staff: { c: "#5f7fa8", n: "Chambre du personnel" },
+  priv: { c: "#d9a441", n: "Logement de fonction" },
+  circ: { c: "#a9c6c3", n: "Circulation et sanitaires" },
+  ext: { c: "#b9c4a6", n: "Extérieur" },
+  annex: { c: "#c9bfb2", n: "Annexe hors vente" },
+  hors: { c: "#b5b5b5", n: "Hors du bien" }
+};
+const LV = [
+  { n: "Rez-de-chaussée", a: "393 m²", y: 0, h: 1.25, d: "Bar, deux salles de restaurant, une salle de restauration rapide, une cuisine professionnelle et les locaux de service. Ouvert d'avril à septembre." },
+  { n: "1er étage", a: "249,5 m²", y: 3.3, h: 1.15, d: "Les cinq chambres d'hôtes avec salle d'eau, côté place et côté cour, et la première partie du logement de fonction : séjour, cuisine, chambres et salle de bains." },
+  { n: "2e étage, sous les combles", a: "165 m²", y: 6.3, h: 0.95, d: "Trois chambres mansardées avec salle d'eau et mezzanine, réservées au personnel, et la partie haute du logement : chambre parentale, salle de bains avec baignoire balnéo, bureau et grenier." }
+];
+const ROOMS = [
+  { id: "bar", l: 0, c: "resto", n: "Bar", r: [R(0, 0, 7.5, 5.9)], img: ["bar"], seen: "Comptoir en bois sombre, tireuses à bière, verres suspendus au-dessus du comptoir, machine à espresso et tabourets. Il donne directement sur la place.", said: "Le bar ouvre chaque saison avec le restaurant et les chambres, d'avril à septembre." },
+  { id: "entree", l: 0, c: "circ", n: "Entrée", r: [R(7.5, 0, 9.4, 5.9)], img: ["entree"], seen: "Murs en pierre apparente, sol en damier noir et blanc, marches de pierre vers les salles et l'escalier des étages." },
+  { id: "dome", l: 0, c: "resto", n: "Grande salle du dôme", r: [R(9.4, 0, 20.75, 5.5)], img: ["plafond", "salle_fauteuils", "cheminee", "salle_piano"], seen: "Plafond en dôme peint façon ciel avec des lanternes de rue, fauteuils club rouges, tables rondes, piano blanc et cheminée. Grandes fenêtres sur la place.", said: "On y organisait des soirées. Pour la propriétaire, chaque matériau du lieu « vient de quelque part »." },
+  { id: "snack", l: 0, c: "resto", n: "Salle de restauration rapide", r: [R(0, 6.1, 5.6, 11.6)], img: ["snack", "snack_granit", "salle_claire"], seen: "Salle claire au carrelage crème à cabochons noirs, mur sombre encadré de chaînages de pierre, tables et chaises bistrot.", said: "Aménagée pendant le Covid pour une offre de restauration rapide, elle est prête pour un nouveau projet. Les chaînages sont « de vraies pierres de granit d'ici »." },
+  { id: "passe", l: 0, c: "circ", n: "Passage vers la cuisine", r: [R(5.8, 6.1, 9.4, 8.1)], img: ["comptoir"], seen: "Zone de passage avec une verrière d'atelier sur la cuisine et un habillage en bois.", said: "Un sol récupéré dans les coursives du Théâtre national de l'Odéon a été reposé au rez-de-chaussée, côté passage." },
+  { id: "sanit", l: 0, c: "circ", n: "Sanitaires public et personnel", r: [R(5.8, 8.3, 8.6, 11.6)], seen: "Sanitaires mixtes pour la clientèle et sanitaires réservés au personnel, d'après le plan." },
+  { id: "pmr", l: 0, c: "circ", n: "Sanitaires accessibles", r: [R(9.6, 6.3, 11.3, 8.9)], seen: "Sanitaires adaptés aux personnes handicapées. Le plan du rez-de-chaussée porte la mention « accessibilité handicapés » et prévoit deux places de parking réservées." },
+  { id: "banq", l: 0, c: "resto", n: "Salle des banquettes et du billard", r: [R(11.5, 6.1, 22.7, 11.6)], img: ["banquettes", "billard"], seen: "Banquettes capitonnées rouges en box, parquet, billard américain et buffet ancien.", said: "Le mobilier reste ; « celui qui veut changer changera »." },
+  { id: "bureau", l: 0, c: "serv", n: "Bureau", r: [R(22.9, 6.1, 26.4, 9.6)], seen: "Bureau de gestion, d'après le plan et la vidéo." },
+  { id: "chauf", l: 0, c: "serv", n: "Chaufferie", r: [R(26.5, 6.1, 27.6, 9.6)], seen: "Chaufferie, d'après le plan." },
+  { id: "laverie", l: 0, c: "serv", n: "Plonge et laverie", r: [R(0.6, 11.8, 6.6, 15.4)], img: ["plonge"], seen: "Carrelage en damier gris, plans en inox, rayonnages et vaisselle professionnelle.", said: "Toute la vaisselle professionnelle reste sur place." },
+  { id: "cuisine", l: 0, c: "serv", n: "Cuisine professionnelle", r: [R(7.8, 11.8, 15.2, 17.4)], img: ["cuisine", "passe"], seen: "Piano de cuisson au gaz, fours, plans de travail et passe en inox.", said: "Tout le matériel reste sur place. Électricité, gaz et eau ont été refaits lors des travaux terminés en 2010, avec des alarmes partout." },
+  { id: "leg", l: 0, c: "serv", n: "Légumerie", r: [R(15.3, 12.4, 16.1, 17.4)], seen: "Légumerie attenante à la cuisine, d'après le plan." },
+  { id: "froid", l: 0, c: "serv", n: "Chambre froide", r: [R(16.2, 14.4, 17.8, 17.4)], seen: "Chambre froide, d'après le plan.", said: "Plusieurs chambres froides, selon les propriétaires." },
+  { id: "reserve", l: 0, c: "serv", n: "Réserve et arrière-cuisine", r: [R(7.8, 17.5, 17.8, 19)], img: ["reserve"], seen: "Grande pièce carrelée de blanc, aujourd'hui encombrée de tables et de mobilier.", said: "Aujourd'hui espace de rangement, elle a servi de réfectoire et de cuisine pour les randonneurs du GR34." },
+  { id: "terrasse", l: 0, c: "ext", n: "Terrasse d'été", r: [R(1, -4.4, 16, -0.6)], seen: "L'été, une terrasse s'installe devant le restaurant, sur les places de stationnement de la place du Château." },
+  { id: "cour", l: 0, c: "ext", n: "Cour arrière", r: [R(18.2, 11.8, 27.6, 19)], img: ["cour"], seen: "Grande cour derrière le bâtiment principal, avec un accès sur la rue. Une place de parking réservée y figure sur le plan." },
+  { id: "clouin", l: 0, c: "hors", n: "Maison voisine (hors du bien)", r: [R(20.9, 0, 27.6, 5.6)], seen: "Maison voisine hachurée sur le plan : elle ne fait pas partie du bien.", nolist: true },
+
+  { id: "ch5", l: 1, c: "ch", n: "Chambre 5", r: [R(0.3, 0, 3.6, 4), R(0.3, 4, 3.6, 5.8)], img: ["ch_turquoise", "sde2"], seen: "Chambre côté place avec salle d'eau privative. Décoration turquoise et blanche, rideaux à motifs." },
+  { id: "ch4", l: 1, c: "ch", n: "Chambre 4", r: [R(3.6, 0, 7.1, 4), R(3.6, 4, 7.1, 5.8)], img: ["ch_rose"], seen: "Chambre côté place avec porte-fenêtre et salle d'eau privative. Grand lit, linge rose." },
+  { id: "ch3", l: 1, c: "ch", n: "Chambre 3", r: [R(7.1, 0, 10.4, 4), R(7.1, 4, 10.4, 5.8)], img: ["ch_rouge", "sde"], seen: "Chambre côté place, décor rouge et blanc, appliques en verre rouge. Salle d'eau avec cloison en pavés de verre et miroir rond lumineux.", said: "Toutes les chambres ont leur salle de bains, « ce qu'il n'y avait pas à l'époque » : elles ont été créées lors des travaux menés de 2005 à 2010." },
+  { id: "couloir1", l: 1, c: "circ", n: "Couloir des chambres", r: [R(0.3, 5.8, 10.4, 7)], img: ["couloir1"], seen: "Moquette à arabesques bleues, murs couleur sable et niches de pierre apparente." },
+  { id: "esc1", l: 1, c: "circ", n: "Escalier", r: [R(0.3, 7, 2.6, 9)], seen: "Escalier tournant desservant les étages, d'après le plan." },
+  { id: "ch2", l: 1, c: "ch", n: "Chambre 2", r: [R(0.3, 9, 3.3, 11.6), R(3.4, 9.8, 4.95, 11.6)], seen: "Chambre côté cour avec salle d'eau privative, d'après le plan." },
+  { id: "ch1", l: 1, c: "ch", n: "Chambre 1", r: [R(5, 7.6, 8, 11.6), R(3.4, 7.6, 4.95, 9.7)], seen: "Chambre côté cour avec salle d'eau privative, d'après le plan." },
+  { id: "linge", l: 1, c: "serv", n: "Lingerie", r: [R(8.1, 7.6, 9.6, 11.6)], seen: "Lingerie pour le service des chambres, d'après le plan." },
+  { id: "palier", l: 1, c: "circ", n: "Palier", r: [R(9.7, 7, 12.4, 11.6)], seen: "Palier de distribution entre les chambres et le logement, d'après le plan." },
+  { id: "pv_sejour", l: 1, c: "priv", n: "Logement : séjour et cuisine", r: [R(11, 0, 21.65, 5.8)], img: ["priv_cuisine"], seen: "Grande pièce de vie d'environ 10,65 m sur 5,80 m, côté place : cuisine équipée en bois, salon, parquet.", said: "Logement de fonction compris dans la vente." },
+  { id: "pv_sdb", l: 1, c: "priv", n: "Logement : salle de bains", r: [R(12.5, 7, 15, 11.6)], img: ["priv_sdb"], seen: "Salle de bains en carrelage damier noir et blanc avec baignoire, d'après la vidéo." },
+  { id: "pv_ch1", l: 1, c: "priv", n: "Logement : chambre", r: [R(15.1, 7, 18.8, 11.6)], seen: "Chambre du logement, côté cour." },
+  { id: "pv_ch2", l: 1, c: "priv", n: "Logement : chambre et WC", r: [R(18.9, 7, 21.65, 11.6)], seen: "Seconde chambre du logement avec WC, d'après le plan." },
+
+  { id: "ch6", l: 2, c: "staff", n: "Chambre du personnel (CH6)", r: [R(0.3, 2, 3.8, 6), R(0.3, 6, 3.8, 7.6)], img: ["ch_mezzanine"], seen: "Chambre mansardée sous fenêtre de toit, avec salle d'eau et une mezzanine accessible par une échelle." },
+  { id: "ch7", l: 2, c: "staff", n: "Chambre du personnel (CH7)", r: [R(3.8, 2, 7.4, 6), R(3.8, 6, 7.4, 7.6)], seen: "Chambre mansardée avec salle d'eau et mezzanine, sur le même principe que la CH6." },
+  { id: "ch8", l: 2, c: "staff", n: "Chambre du personnel (CH8)", r: [R(7.4, 2, 10.9, 6), R(7.4, 6, 10.9, 7.6)], img: ["ch_mansarde"], seen: "Chambre mansardée : deux lits en bas sous fenêtre de toit, bureau, moquette, salle d'eau et mezzanine.", said: "Un seul couchage en mezzanine pour l'instant, un second peut y être installé." },
+  { id: "couloir2", l: 2, c: "circ", n: "Couloir et escalier des combles", r: [R(0.3, 7.6, 7.5, 9.6)], img: ["couloir2"], seen: "Couloir moquetté et escalier en bois vers les combles." },
+  { id: "pv_balneo", l: 2, c: "priv", n: "Logement : salle de bains balnéo", r: [R(7.6, 7.6, 11.9, 9.6)], seen: "Grande salle de bains en ardoise avec baignoire d'angle balnéo, douche à l'italienne et double vasque." },
+  { id: "pv_chambre", l: 2, c: "priv", n: "Logement : chambre parentale", r: [R(11, 2, 17.1, 6.4)], img: ["priv_chambre"], seen: "Chambre sous combles avec un mur de pierre et une tête de lit en arche rouge." },
+  { id: "pv_bureau", l: 2, c: "priv", n: "Logement : bureau sous combles", r: [R(17.1, 2, 20.8, 6.4)], img: ["priv_combles"], seen: "Espace de travail et de détente sous fenêtres de toit, rampe d'escalier en bois." },
+  { id: "pv_se", l: 2, c: "priv", n: "Logement : salle d'eau", r: [R(12, 6.5, 15.5, 9.6)], seen: "Salle d'eau du logement, d'après le plan." },
+  { id: "grenier", l: 2, c: "serv", n: "Grenier", r: [R(15.6, 6.5, 21.65, 9.6)], seen: "Grenier, d'après le plan." },
+
+  ];
+const ORDER = ROOMS.filter(r => !r.nolist);
+const area = r => Math.round(r.r.reduce((s, q) => s + (q[2] - q[0]) * (q[3] - q[1]), 0));
+const esc = s => String(s).replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+
+/* ---------- list ---------- */
+const list = document.getElementById("list");
+const groups = [[0, LV[0].n, LV[0].a], [1, LV[1].n, LV[1].a], [2, LV[2].n, LV[2].a]];
+list.innerHTML = groups.map(([g, n, a]) => {
+  const rs = ORDER.filter(r => g === "a" ? r.annex : (r.l === g && !r.annex));
+  const sz = r => r.aTxt || (area(r) + " m²" + (r.c === "ext" ? " · extérieur" : ""));
+  const withImg = rs.filter(r => r.img), noImg = rs.filter(r => !r.img);
+  return `<h3 class="lvl">${esc(n)}<small>${esc(a)}</small></h3><div class="grid">` + withImg.map(r => `<button class="card" data-id="${r.id}"><img loading="lazy" src="img/t/${r.img[0]}.jpg" alt=""><span>${esc(r.n)}<em>${esc(sz(r))}</em></span></button>`).join("") + `</div>` + (noImg.length ? `<div class="chips">` + noImg.map(r => `<button class="card" data-id="${r.id}" style="--c:${CAT[r.c].c}">${esc(r.n)}<em>${esc(sz(r))}</em></button>`).join("") + `</div>` : "");
+}).join("");
+
+/* ---------- panel ---------- */
+const panel = document.getElementById("panel");
+let cur = null, view = "all";
+function overview() {
+  const l = typeof view === "number" ? LV[view] : null;
+  panel.innerHTML = l
+    ? `<h2>${esc(l.n)}</h2><p class="meta">${esc(l.a)} d'après les plans</p><p>${esc(l.d)}</p>${view === 2 ? `<h3>À savoir</h3><p>Les trois chambres des combles sont réservées au personnel : elles ne comptent pas parmi les chambres d'hôtes.</p>` : ""}<p class="src">Touchez une pièce pour voir sa fiche.</p>`
+    : `<h2>Le bien en bref</h2><p class="meta">Hôtel-restaurant « Chez Brigitte et Staff », aujourd'hui exploité en bar, restaurant et chambres d'hôtes</p><p>Au rez-de-chaussée, le bar et deux salles de restaurant donnent sur la place, avec la cuisine professionnelle à l'arrière. Les étages réunissent cinq chambres d'hôtes avec salle d'eau, trois chambres pour le personnel sous les combles et un grand logement de fonction sur deux niveaux, compris dans la vente.</p><h3>Ce qui frappe à la visite</h3><p>Des matériaux qui ont une histoire, une rénovation complète menée de 2005 à 2010 et un équipement professionnel laissé sur place.</p><p class="src">Touchez une pièce sur la maquette ou dans la liste.</p>`;
+}
+function show(r) {
+  cur = r;
+  const imgs = r.img || [];
+  panel.innerHTML = `${imgs.length ? `<div class="gal${imgs.length === 1 ? " one" : ""}">${imgs.map(i => `<img src="img/${i}.jpg" alt="${esc(r.n)}" decoding="async">`).join("")}</div>` : ""}
+    <span class="chip" style="--c:${CAT[r.c].c}">${esc(CAT[r.c].n)}</span>
+    <h2 style="margin-top:8px">${esc(r.n)}</h2>
+    <p class="meta">${r.annex ? "Annexe hors vente" : esc(LV[r.l].n)} · ${esc(r.aTxt || "≈ " + area(r) + " m²")}</p>
+    <h3>Ce qu'on voit</h3><p>${esc(r.seen)}</p>
+    ${r.said ? `<h3>Le mot de la propriétaire</h3><p class="said">${esc(r.said)}</p>` : ""}
+    <p class="src">${r.img ? "Images extraites de la visite filmée. " : ""}Surface indicative, mesurée sur plan.</p>
+    <div class="nav"><button data-step="-1">Pièce précédente</button><button data-step="1">Pièce suivante</button></div>`;
+}
+panel.addEventListener("click", e => {
+  const b = e.target.closest("[data-step]"); if (!b || !cur) return;
+  const i = ORDER.indexOf(cur), n = ORDER[(i + +b.dataset.step + ORDER.length) % ORDER.length];
+  select(n, true);
+});
+list.addEventListener("click", e => {
+  const b = e.target.closest(".card"); if (!b) return;
+  select(ROOMS.find(r => r.id === b.dataset.id), true);
+  (matchMedia("(max-width:900px)").matches ? panel : document.getElementById("maquette")).scrollIntoView({ behavior: "smooth", block: "start" });
+});
+
+/* ---------- 3D ---------- */
+const box = document.getElementById("view"), labels = document.getElementById("labels");
+let select = (r) => show(r);
+let renderer = null;
+if (window.THREE) { try { renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true }); } catch (e) { renderer = null; } }
+if (!renderer) {
+  document.getElementById("loading").textContent = "La vue 3D n'a pas pu s'ouvrir sur cet appareil (WebGL indisponible). Toutes les pièces restent consultables dans la liste ci-dessous.";
+  document.querySelector(".bar").style.display = "none";
+  overview();
+}
+else {
+  document.getElementById("loading").remove();
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  box.prepend(renderer.domElement);
+  const scene = new THREE.Scene();
+  const cam = new THREE.PerspectiveCamera(38, 1, 0.5, 400);
+  const ctl = new THREE.OrbitControls(cam, renderer.domElement);
+  ctl.enableDamping = true; ctl.maxPolarAngle = Math.PI * 0.49; ctl.minDistance = 8; ctl.maxDistance = 140;
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x8a9a96, 0.85));
+  const sun = new THREE.DirectionalLight(0xffffff, 0.55); sun.position.set(-30, 50, -40); scene.add(sun);
+
+  /* plans drawn with the street at the bottom: mirror z so the street side faces the viewer */
+  const world = new THREE.Group(); world.scale.z = -1; scene.add(world);
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(140, 120), new THREE.MeshLambertMaterial({ color: 0xdfe5e2 }));
+  ground.rotation.x = -Math.PI / 2; ground.position.set(14, -0.06, 14); world.add(ground);
+  const place = new THREE.Mesh(new THREE.PlaneGeometry(60, 14), new THREE.MeshLambertMaterial({ color: 0xc9d0cd }));
+  place.rotation.x = -Math.PI / 2; place.position.set(14, -0.04, -8); world.add(place);
+
+  const groupsL = [new THREE.Group(), new THREE.Group(), new THREE.Group()];
+  groupsL.forEach(g => world.add(g));
+  const annexG = new THREE.Group(); world.add(annexG);
+  const pickables = [], roomMeshes = {};
+  const wallMat = new THREE.MeshLambertMaterial({ color: 0xf4f2ee });
+  const edgeMat = new THREE.LineBasicMaterial({ color: 0x51605f, transparent: true, opacity: 0.55 });
+
+  function addRoom(r) {
+    const L = LV[r.l], g = r.annex ? annexG : groupsL[r.l];
+    const col = new THREE.Color(CAT[r.c].c);
+    const ms = [];
+    r.r.forEach((q, k) => {
+      const w = q[2] - q[0], d = q[3] - q[1], cx = (q[0] + q[2]) / 2, cz = (q[1] + q[3]) / 2;
+      const isExt = r.c === "ext" || (r.annex && !r.h);
+      const fh = isExt ? 0.06 : 0.16;
+      const mat = new THREE.MeshLambertMaterial({ color: k ? col.clone().lerp(new THREE.Color(0xffffff), 0.45) : col, transparent: r.c === "hors", opacity: r.c === "hors" ? 0.5 : 1, side: THREE.DoubleSide });
+      const floor = new THREE.Mesh(new THREE.BoxGeometry(w - 0.08, fh, d - 0.08), mat);
+      floor.position.set(cx, fh / 2, cz); floor.userData.room = r; g.add(floor); pickables.push(floor); ms.push(floor);
+      if (r.annex && r.h) {
+        const vol = new THREE.Mesh(new THREE.BoxGeometry(w, r.h, d), new THREE.MeshLambertMaterial({ color: col, transparent: true, opacity: 0.45, side: THREE.DoubleSide }));
+        vol.position.set(cx, r.h / 2, cz); vol.userData.room = r; g.add(vol); pickables.push(vol); ms.push(vol);
+        const ed = new THREE.LineSegments(new THREE.EdgesGeometry(vol.geometry), new THREE.LineDashedMaterial({ color: 0x6b5f50, dashSize: 0.6, gapSize: 0.4 }));
+        ed.position.copy(vol.position); ed.computeLineDistances(); g.add(ed);
+      } else if (!isExt && r.c !== "hors") {
+        const H = L.h, t = 0.12;
+        [[w, t, cx, q[1] + t / 2], [w, t, cx, q[3] - t / 2], [t, d, q[0] + t / 2, cz], [t, d, q[2] - t / 2, cz]].forEach(([ww, dd, x, z]) => {
+          const wall = new THREE.Mesh(new THREE.BoxGeometry(ww, H, dd), wallMat);
+          wall.position.set(x, fh + H / 2, z); g.add(wall);
+        });
+      }
+      const e = new THREE.LineSegments(new THREE.EdgesGeometry(floor.geometry), edgeMat); e.position.copy(floor.position); g.add(e);
+    });
+    roomMeshes[r.id] = ms;
+    const q = r.r[0];
+    r.anchor = new THREE.Vector3((q[0] + q[2]) / 2, (r.annex && r.h ? r.h + 0.6 : 1.2), (q[1] + q[3]) / 2);
+  }
+  ROOMS.forEach(addRoom);
+
+  /* ---------- mobilier indicatif, placé d'après les vidéos ---------- */
+  const FURN = [new THREE.Group(), new THREE.Group(), new THREE.Group()];
+  FURN.forEach((f, i) => groupsL[i].add(f));
+  const UB = new THREE.BoxGeometry(1, 1, 1), UC = new THREE.CylinderGeometry(1, 1, 1, 24), UK = new THREE.ConeGeometry(1, 1, 8), UE = new THREE.EdgesGeometry(UB);
+  const fe = new THREE.LineBasicMaterial({ color: 0x3d3328, transparent: true, opacity: 0.3 });
+  const MC = {};
+  const fm = (hex, o) => MC[hex + "_" + (o || 1)] || (MC[hex + "_" + (o || 1)] = new THREE.MeshLambertMaterial(o ? { color: hex, transparent: true, opacity: o } : { color: hex }));
+  const W = { dark: 0x4a2f1e, wood: 0xa8774c, light: 0xd8bd94, red: 0x8f1d24, white: 0xf4f2ee, steel: 0xb4bcc1, black: 0x2b2b2b, green: 0x1f6b45, stone: 0x9a9287, grey: 0x6b6f72 };
+  const GLASS = fm(0xbfe3ea, 0.32);
+  const FY = 0.16;
+  let F = FURN[0];
+  const B = (x, z, w, d, h, c, y = 0, edge = true) => {
+    const m = new THREE.Mesh(UB, typeof c === "number" ? fm(c) : c); m.scale.set(w, h, d); m.position.set(x, FY + y + h / 2, z); F.add(m);
+    if (edge) { const e = new THREE.LineSegments(UE, fe); e.scale.copy(m.scale); e.position.copy(m.position); F.add(e); }
+    return m;
+  };
+  const Bn = (x, z, w, d, h, c, y = 0) => B(x, z, w, d, h, c, y, false);
+  const C = (x, z, r, h, c, y = 0) => { const m = new THREE.Mesh(UC, fm(c)); m.scale.set(r, h, r); m.position.set(x, FY + y + h / 2, z); F.add(m); return m; };
+  const DIRS = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+  const chair = (x, z, f, c = W.wood) => {
+    Bn(x, z, 0.42, 0.42, 0.05, c, 0.42); Bn(x, z, 0.06, 0.06, 0.42, W.black);
+    const ax = f[0] !== 0; Bn(x - f[0] * 0.19, z - f[1] * 0.19, ax ? 0.05 : 0.42, ax ? 0.42 : 0.05, 0.45, c, 0.47);
+  };
+  const table = (x, z, r = 0.4, c = W.dark) => { C(x, z, 0.05, 0.72, W.black); C(x, z, r, 0.04, c, 0.72); };
+  const sqTable = (x, z, s = 0.7, c = W.dark) => { Bn(x, z, 0.08, 0.08, 0.72, W.black); B(x, z, s, s, 0.04, c, 0.72); };
+  const tableSet = (x, z, n = 4, round = true, tc = W.dark, cc = W.wood, s = 0.7) => {
+    round ? table(x, z, s / 2, tc) : sqTable(x, z, s, tc);
+    DIRS.slice(0, n).forEach(([dx, dz]) => chair(x + dx * (s / 2 + 0.3), z + dz * (s / 2 + 0.3), [-dx, -dz], cc));
+  };
+  const club = (x, z, f) => { const ax = f[0] !== 0; B(x, z, 0.75, 0.75, 0.42, W.red); B(x - f[0] * 0.29, z - f[1] * 0.29, ax ? 0.18 : 0.75, ax ? 0.75 : 0.18, 0.36, W.red, 0.42); };
+  const clubSet = (x, z, r = 0.4) => { table(x, z, r); club(x - r - 0.45, z, [1, 0]); club(x + r + 0.45, z, [-1, 0]); };
+  const bed = (x, z, w, l, ax, duvet, head) => {
+    const X = ax === "z" ? w : l, Z = ax === "z" ? l : w, hx = ax === "x" ? head : 0, hz = ax === "z" ? head : 0;
+    B(x, z, X, Z, 0.3, W.wood); Bn(x, z, X - 0.06, Z - 0.06, 0.18, W.white, 0.3);
+    const dl = l * 0.66;
+    B(x - hx * (l - dl) / 2, z - hz * (l - dl) / 2, ax === "z" ? w - 0.02 : dl, ax === "z" ? dl : w - 0.02, 0.07, duvet, 0.47);
+    const px = x + hx * (l / 2 - 0.25), pz = z + hz * (l / 2 - 0.25), n = w > 1.2 ? 2 : 1;
+    for (let i = 0; i < n; i++) { const o = n === 2 ? (i ? 1 : -1) * w / 4 : 0; Bn(px + (ax === "z" ? o : 0), pz + (ax === "x" ? o : 0), ax === "z" ? w / n - 0.12 : 0.34, ax === "z" ? 0.34 : w / n - 0.12, 0.1, W.white, 0.48); }
+    B(x + hx * (l / 2 - 0.04), z + hz * (l / 2 - 0.04), ax === "z" ? w + 0.06 : 0.08, ax === "z" ? 0.08 : w + 0.06, 0.95, W.dark);
+  };
+  const night = (x, z) => B(x, z, 0.4, 0.4, 0.5, W.dark);
+  const wc = (x, z) => { B(x, z, 0.38, 0.55, 0.4, W.white); };
+  const basin = (x, z, w = 0.55, d = 0.45) => B(x, z, w, d, 0.85, W.white);
+  const shower = (x, z, s = 0.9) => { Bn(x, z, s, s, 0.06, W.white); B(x, z, s, s, 1.0, GLASS, 0.06); };
+  const sde = (x0, z0, x1, z1) => {
+    const s = Math.min(0.9, z1 - z0 - 0.2, x1 - x0 - 0.2);
+    shower(x0 + s / 2 + 0.08, z1 - s / 2 - 0.08, s);
+    if (x1 - x0 >= 2.2) { wc(x0 + s + 0.55, z1 - 0.35); basin(x1 - 0.4, z1 - 0.3); }
+    else { wc(x1 - 0.3, z1 - 0.35); basin(x1 - 0.3, z0 + 0.33, 0.45, 0.45); }
+  };
+  const stairsX = (x0, x1, z0, z1, n, rise) => { const t = (x1 - x0) / n; for (let i = 0; i < n; i++) B(x0 + t * (i + 0.5), (z0 + z1) / 2, t, z1 - z0, rise * (i + 1), W.wood); };
+  const mezz = (x0, x1, mattresses, duvet) => {
+    const cx = (x0 + x1) / 2, w = x1 - x0 - 0.1;
+    B(cx, 5.1, w, 1.6, 0.12, W.wood, 1.75);
+    [x0 + 0.12, x1 - 0.12].forEach(x => C(x, 4.38, 0.05, 1.75, W.dark));
+    B(cx - 0.35, 4.33, w - 0.7, 0.05, 0.4, W.dark, 1.87);
+    [x1 - 0.55, x1 - 0.15].forEach(x => Bn(x, 4.1, 0.05, 0.05, 2.1, W.wood));
+    for (let r = 1; r < 6; r++) Bn(x1 - 0.35, 4.1, 0.4, 0.04, 0.04, W.wood, r * 0.35);
+    for (let i = 0; i < mattresses; i++) { const x = x0 + 0.6 + i * 1.0; Bn(x, 5.15, 0.85, 1.45, 0.14, W.white, 1.87); B(x, 5.35, 0.85, 1.0, 0.06, duvet, 2.01); }
+  };
+
+  /* rez-de-chaussée */
+  F = FURN[0];
+  B(3.3, 3.9, 4.6, 0.6, 1.06, W.dark); B(3.3, 3.9, 4.8, 0.72, 0.05, W.wood, 1.06); B(5.75, 4.8, 0.6, 1.2, 1.06, W.dark);
+  B(3.3, 5.6, 4.8, 0.45, 1.7, W.wood);
+  [1.5, 2.3, 3.1, 3.9, 4.7].forEach(x => { C(x, 3.22, 0.04, 0.74, W.black); C(x, 3.22, 0.18, 0.05, W.red, 0.74); });
+  [2.4, 2.8, 3.2].forEach(x => C(x, 3.95, 0.03, 0.35, W.steel, 1.11));
+  tableSet(1.4, 1.3, 2, false, W.dark, W.wood, 0.6); tableSet(4.0, 1.3, 2, false, W.dark, W.wood, 0.6); tableSet(6.5, 1.3, 2, false, W.dark, W.wood, 0.6);
+  table(13.8, 2.75, 0.55); C(13.8, 2.75, 0.045, 2.3, W.black, 0.76); B(13.8, 2.75, 0.3, 0.3, 0.42, 0xf0cf72, 3.0);
+  club(12.75, 2.75, [1, 0]); club(14.85, 2.75, [-1, 0]); club(13.8, 1.7, [0, 1]); club(13.8, 3.8, [0, -1]);
+  clubSet(10.9, 1.3); clubSet(10.9, 4.2); clubSet(16.8, 1.3); clubSet(16.8, 4.2);
+  B(18.95, 5.12, 1.5, 0.55, 1.25, W.white); B(18.95, 4.6, 0.8, 0.35, 0.48, W.black);
+  B(20.45, 2.75, 0.5, 1.7, 1.2, W.stone); Bn(20.18, 2.75, 0.06, 0.9, 0.7, W.black, 0.1); B(20.4, 2.75, 0.65, 1.9, 0.08, W.dark, 1.2);
+  B(14.6, 11.3, 5.6, 0.55, 0.45, W.red); B(14.6, 11.52, 5.6, 0.14, 0.55, W.red, 0.45);
+  [11.85, 13.7, 15.5, 17.35].forEach(x => B(x, 10.95, 0.12, 1.3, 1.0, W.dark));
+  [12.8, 14.6, 16.4].forEach(x => { sqTable(x, 10.45, 0.7); chair(x, 9.8, [0, 1]); });
+  tableSet(13.3, 7.6, 4, false); tableSet(15.9, 7.6, 4, false);
+  B(19.6, 8.9, 2.6, 1.45, 0.72, W.dark); Bn(19.6, 8.9, 2.32, 1.17, 0.06, W.green, 0.72);
+  B(22.42, 7.4, 0.5, 1.8, 1.0, W.dark);
+  [[1.5, 7.6], [4.0, 7.6], [1.5, 10.1], [4.0, 10.1]].forEach(([x, z]) => tableSet(x, z, 4, false, W.black, W.wood, 0.7));
+  wc(6.4, 11.2); wc(7.9, 11.2); B(7.15, 10.95, 0.06, 1.3, 1.0, W.white); basin(6.8, 8.6, 1.2, 0.45);
+  wc(10.95, 8.45); basin(9.95, 6.65, 0.5, 0.45);
+  B(24.6, 8.95, 1.4, 0.7, 0.75, W.wood); chair(24.6, 8.25, [0, 1]); B(23.25, 6.55, 0.5, 0.6, 1.2, W.steel);
+  B(27.05, 7.2, 0.6, 0.6, 1.6, W.white);
+  B(3.6, 15.1, 5.6, 0.6, 0.9, W.steel); B(5.6, 14.3, 0.75, 0.75, 1.45, W.steel); B(0.95, 13.3, 0.5, 2.4, 1.8, W.steel); B(3.0, 12.4, 1.8, 0.6, 0.9, W.steel);
+  B(11.5, 14.6, 2.6, 1.1, 0.9, W.steel); Bn(11.5, 14.6, 2.5, 1.0, 0.04, W.black, 0.9);
+  [[10.75, 14.35], [10.75, 14.85], [11.5, 14.35], [11.5, 14.85], [12.25, 14.35], [12.25, 14.85]].forEach(([x, z]) => C(x, z, 0.15, 0.03, W.dark, 0.94));
+  B(8.3, 13.3, 0.9, 0.9, 1.5, W.steel); B(8.3, 14.4, 0.9, 0.9, 0.9, W.steel);
+  B(11.5, 17.1, 6.8, 0.6, 0.9, W.steel); B(11.8, 12.15, 4.0, 0.55, 1.0, W.steel); Bn(11.8, 12.15, 4.0, 0.4, 0.04, W.steel, 1.5);
+  B(15.7, 14.2, 0.6, 1.8, 0.9, W.steel);
+  B(17.0, 15.9, 1.4, 2.8, 1.9, W.white);
+  B(10.5, 18.75, 4.5, 0.45, 1.8, W.steel); B(15.4, 18.75, 4.2, 0.45, 1.8, W.steel); B(13.0, 18.1, 1.4, 0.8, 0.9, W.wood); B(13.0, 18.1, 1.4, 0.8, 0.05, W.wood, 1.2);
+  [3, 6.5, 10, 13.5].forEach(x => {
+    tableSet(x, -2.5, 2, true, W.white, W.black, 0.7);
+    C(x, -2.5, 0.03, 1.6, W.white, 0.76);
+    const p = new THREE.Mesh(UK, fm(0xb3262e, 0.85)); p.scale.set(1.05, 0.4, 1.05); p.position.set(x, FY + 2.5, -2.5); F.add(p);
+  });
+
+  /* 1er étage */
+  F = FURN[1];
+  [[1.95, 0x2e9c9e], [5.35, 0xd98ca6], [8.75, 0xb3262e]].forEach(([x, c]) => {
+    bed(x, 2.95, 1.6, 2.0, "z", c, 1); night(x - 1.1, 3.7); night(x + 1.1, 3.7);
+    B(x, 0.35, 1.0, 0.45, 0.75, W.light); chair(x, 0.85, [0, -1]);
+  });
+  sde(0.3, 4, 3.6, 5.8); sde(3.6, 4, 7.1, 5.8); sde(7.1, 4, 10.4, 5.8);
+  Bn(5.35, 6.4, 9.8, 0.9, 0.012, 0x2e5d9a);
+  stairsX(0.4, 2.5, 7.1, 8.9, 8, 0.14);
+  bed(1.35, 10.5, 1.4, 1.9, "x", 0x6fa8b4, -1); sde(3.4, 9.8, 4.95, 11.6);
+  bed(6.5, 10.55, 1.6, 2.0, "z", 0xc9a46b, 1); night(5.45, 11.3); night(7.55, 11.3); sde(3.4, 7.6, 4.95, 9.7);
+  B(9.35, 9.6, 0.4, 3.0, 1.8, W.light); B(8.45, 8.1, 0.6, 0.6, 0.85, W.white); B(8.45, 8.75, 0.6, 0.6, 0.85, W.white);
+  B(11.35, 2.6, 0.6, 4.0, 0.9, W.wood); Bn(11.35, 2.6, 0.66, 4.0, 0.04, W.dark, 0.9); B(11.35, 5.2, 0.7, 0.7, 1.8, W.white); B(13.0, 2.6, 0.9, 2.0, 0.9, W.wood);
+  Bn(15.2, 2.9, 0.6, 1.5, 0.72, W.dark); B(15.2, 2.9, 1.0, 1.9, 0.04, W.wood, 0.72);
+  [[14.4, 2.4, [1, 0]], [14.4, 3.4, [1, 0]], [16.0, 2.4, [-1, 0]], [16.0, 3.4, [-1, 0]]].forEach(([x, z, f]) => chair(x, z, f));
+  Bn(19.0, 3.4, 3.2, 2.4, 0.012, 0xb8a58a);
+  B(19.0, 4.9, 2.3, 0.85, 0.42, W.grey); B(19.0, 5.3, 2.3, 0.2, 0.4, W.grey, 0.42); B(19.0, 3.7, 1.1, 0.6, 0.4, W.dark);
+  B(19.0, 0.5, 1.8, 0.4, 0.5, W.dark); B(19.0, 0.5, 1.2, 0.06, 0.7, W.black, 0.5); B(21.0, 3.7, 0.8, 0.8, 0.42, W.grey);
+  for (let i = 0; i < 5; i++) for (let j = 0; j < 9; j++) if ((i + j) % 2 === 0) Bn(12.75 + i * 0.5, 7.25 + j * 0.5, 0.5, 0.5, 0.012, W.black);
+  B(13.4, 11.15, 1.75, 0.8, 0.55, W.white); wc(14.65, 9.2); basin(14.68, 7.5, 0.5, 0.45);
+  bed(16.95, 10.55, 1.6, 2.0, "z", 0xe7d9bd, 1); night(15.85, 11.3); night(18.05, 11.3); B(15.42, 8.1, 0.6, 1.8, 2.0, W.wood);
+  bed(20.2, 10.6, 1.4, 1.9, "z", 0xa9b8c9, 1); wc(21.3, 7.5);
+
+  /* 2e étage */
+  F = FURN[2];
+  [[0.3, 3.8, 0x2e9c9e], [3.8, 7.4, 0x7b9e87]].forEach(([x0, x1, c]) => {
+    bed(x0 + 1.0, 3.05, 1.6, 2.0, "z", c, -1); bed(x1 - 0.65, 3.0, 0.9, 1.9, "z", c, -1); mezz(x0, x1, 2, c);
+  });
+  bed(8.05, 3.0, 0.9, 1.9, "z", 0xc96b4b, -1); bed(9.35, 3.0, 0.9, 1.9, "z", 0xc96b4b, -1); B(10.5, 2.6, 0.5, 1.0, 0.75, W.light); mezz(7.4, 10.9, 1, 0xc96b4b);
+  sde(0.3, 6, 3.8, 7.6); sde(3.8, 6, 7.4, 7.6); sde(7.4, 6, 10.9, 7.6);
+  Bn(3.9, 8.6, 7.0, 0.9, 0.012, 0x8a6f5a);
+  Bn(9.75, 8.6, 4.2, 1.9, 0.012, 0x3d4247);
+  C(8.6, 8.6, 0.8, 0.55, W.white); C(8.6, 8.6, 0.66, 0.02, 0x9fd3de, 0.55);
+  Bn(10.45, 8.95, 0.9, 1.2, 0.05, W.dark); B(10.0, 8.95, 0.05, 1.2, 1.0, GLASS);
+  B(11.6, 8.6, 0.5, 1.6, 0.85, W.dark); [8.15, 9.05].forEach(z => C(11.6, z, 0.16, 0.03, W.white, 0.85));
+  bed(14.0, 5.35, 1.8, 2.0, "z", 0xf1ece2, 1); night(12.8, 6.1); night(15.2, 6.1);
+  { const d = new THREE.Mesh(UC, fm(0xb3262e)); d.rotation.x = Math.PI / 2; d.scale.set(0.95, 0.08, 0.95); d.position.set(14.0, FY + 0.95, 6.32); F.add(d); }
+  B(12.0, 2.6, 0.8, 0.8, 0.42, W.red);
+  B(18.9, 2.5, 1.5, 0.7, 0.75, W.wood); chair(18.9, 3.15, [0, -1]); B(19.6, 5.6, 2.0, 0.8, 0.42, W.grey); B(19.6, 5.95, 2.0, 0.2, 0.38, W.grey, 0.42);
+  sde(12, 6.5, 15.5, 9.6);
+  B(16.5, 9.0, 0.6, 0.5, 0.5, 0xb08a5a); B(16.5, 9.0, 0.5, 0.4, 0.4, 0xc49a66, 0.5); B(17.3, 9.1, 0.5, 0.45, 0.45, 0xb08a5a); B(20.5, 8.0, 1.0, 0.5, 0.5, W.dark);
+
+
+  /* exterior shell */
+  const shell = new THREE.Group(); world.add(shell);
+  const stone = new THREE.MeshLambertMaterial({ color: 0xa79d8e }), render = new THREE.MeshLambertMaterial({ color: 0xecebe5 }), slate = new THREE.MeshLambertMaterial({ color: 0x4a5359, side: THREE.DoubleSide });
+  const blk = (x0, z0, x1, z1, h, m) => { const b = new THREE.Mesh(new THREE.BoxGeometry(x1 - x0, h, z1 - z0), m); b.position.set((x0 + x1) / 2, h / 2, (z0 + z1) / 2); shell.add(b); const e = new THREE.LineSegments(new THREE.EdgesGeometry(b.geometry), edgeMat); e.position.copy(b.position); shell.add(e); return b; };
+  blk(0, 0, 11, 11.6, 7.4, stone); blk(11, 0, 21.65, 11.6, 7.4, render);
+  blk(0, 11.6, 17.8, 19, 3.3, render); blk(21.65, 6.1, 27.6, 11.6, 3.3, render);
+  blk(21.75, 0, 27.6, 5.6, 6.2, new THREE.MeshLambertMaterial({ color: 0xc4c4c4, transparent: true, opacity: 0.55 }));
+  const flat = (x0, z0, x1, z1) => blk(x0, z0, x1, z1, 0.2, slate).position.y = 3.4;
+  flat(0, 11.6, 17.8, 19); flat(21.65, 6.1, 27.6, 11.6);
+  { const W = 21.65, D = 11.6, y0 = 7.4, y1 = 11.2, o = 0.35;
+    const p = new Float32Array([
+      -o, y0, -o, W + o, y0, -o, W + o, y1, D / 2, -o, y0, -o, W + o, y1, D / 2, -o, y1, D / 2,
+      -o, y0, D + o, -o, y1, D / 2, W + o, y1, D / 2, -o, y0, D + o, W + o, y1, D / 2, W + o, y0, D + o,
+      0, y0, 0, 0, y1, D / 2, 0, y0, D, W, y0, 0, W, y0, D, W, y1, D / 2]);
+    const gR = new THREE.BufferGeometry(); gR.setAttribute("position", new THREE.BufferAttribute(p, 3)); gR.computeVertexNormals();
+    shell.add(new THREE.Mesh(gR, slate));
+    [3, 8].forEach(x => { const d = new THREE.Mesh(new THREE.BoxGeometry(1.6, 1.4, 1.2), render); d.position.set(x, 8.4, 1.4); shell.add(d); const c = new THREE.Mesh(new THREE.ConeGeometry(1.25, 0.8, 4), slate); c.rotation.y = Math.PI / 4; c.position.set(x, 9.5, 1.4); shell.add(c); });
+    [[2, 1.2], [5.2, 1.2], [8.4, 1.2], [13, 1.2], [16, 1.2], [19, 1.2]].forEach(([x, w]) => [1.2, 4.4].forEach(y => { const win = new THREE.Mesh(new THREE.BoxGeometry(w, 1.6, 0.1), new THREE.MeshLambertMaterial({ color: 0x2b3a40 })); win.position.set(x, y + 0.8, -0.05); shell.add(win); }));
+  }
+
+  /* views */
+  const LBL = [];
+  function lab(text, pos, cls, room) { pos = pos.clone(); pos.z = -pos.z; const d = document.createElement("div"); d.className = "lab " + (cls || ""); d.textContent = text; labels.appendChild(d); LBL.push({ d, pos, room }); }
+  function clearLabels() { labels.innerHTML = ""; LBL.length = 0; }
+  const POS = {
+    ext: [[-13, 17, 30], [12, 3.5, -7]], all: [[-17, 34, 34], [12, 7.5, -8]],
+    0: [[6, 36, 16], [13.5, 0, -10]], 1: [[6, 30, 13], [11, 3.3, -6]], 2: [[6, 30, 12.5], [11, 6.3, -6.3]]
+  };
+  let tCam = null, tTgt = null;
+  function setView(v) {
+    view = v;
+    document.querySelectorAll(".bar [data-v]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.v === String(v))));
+    const ex = v === "all";
+    shell.visible = v === "ext";
+    groupsL.forEach((g, i) => { g.visible = v !== "ext" && (ex || v === i || (typeof v === "number" && i < v)); g.position.y = ex ? i * 7.2 : LV[i].y; g.children.forEach(c => { if (c.material && c.material !== edgeMat && !c.userData.keep) { c.material.transparent = true; c.material.opacity = (typeof v === "number" && i < v) ? 0.18 : (c.userData.room && c.userData.room.c === "hors" ? 0.5 : 1); } }); });
+    annexG.visible = annexOn && (v === "ext" || v === "all" || v === 0);
+    FURN.forEach((f, i) => f.visible = furnOn && !(typeof v === "number" && i < v));
+    const [p, t] = POS[v]; tCam = new THREE.Vector3(...p); tTgt = new THREE.Vector3(...t);
+    if (annexOn && (v === "ext" || v === "all" || v === 0)) { tCam.set(4, 62, 10); tTgt.set(13, 0, -17); }
+    const asp = box.clientWidth / box.clientHeight, port = asp < 0.9 && typeof v === "number" && !(annexOn && v === 0);
+    if (port) { const o = tCam.clone().sub(tTgt); tCam.set(tTgt.x - o.z, tTgt.y + o.y, tTgt.z + o.x); }
+    let f = port ? Math.min(1.6, Math.max(0.9, 0.8 / asp)) : Math.min(2.3, Math.max(1, 1.3 / asp));
+    if (!port && asp < 0.9) { f = Math.min(f, v === "ext" ? 1.7 : 1.5); tTgt.x += 1.5; }
+    tCam.sub(tTgt).multiplyScalar(f).add(tTgt);
+    clearLabels();
+    if (v === "ext") { lab("Place du Château", new THREE.Vector3(6, 0.3, -6.5), "ghost"); lab("Maison voisine", new THREE.Vector3(24.7, 6.8, 2.8), "ghost"); }
+    else if (ex) LV.forEach((l, i) => lab(`${["RDC", "1er", "2e"][i]} · ${l.a}`, new THREE.Vector3(i === 2 ? 21.6 : 25, i * 7.2 + 0.9, i === 2 ? 3 : 0.4), "big"));
+    else ROOMS.filter(r => r.l === v && !r.annex && r.c !== "hors" && area(r) >= (box.clientWidth < 600 ? 11 : 5)).forEach(r => lab(short(r.n), r.anchor.clone().setY(LV[v].y + 1.4), "", r));
+    if (annexG.visible) ROOMS.filter(r => r.annex).forEach(r => lab(r.n, r.anchor.clone(), "ghost", r));
+    if (!cur || (typeof v === "number" && cur.l !== v) ) { cur = null; overview(); }
+    highlight();
+  }
+  const SHORT = { "Chambre du personnel (CH6)": "Personnel CH6", "Chambre du personnel (CH7)": "Personnel CH7", "Chambre du personnel (CH8)": "Personnel CH8", "Sanitaires public et personnel": "Sanitaires", "Salle des banquettes et du billard": "Salle du billard", "Salle de restauration rapide": "Restauration rapide", "Réserve et arrière-cuisine": "Réserve", "Cuisine professionnelle": "Cuisine", "Grande salle du dôme": "Salle du dôme", "Passage vers la cuisine": "Passage", "Plonge et laverie": "Plonge", "Couloir des chambres": "Couloir", "Couloir et escalier des combles": "Couloir", "Logement : séjour et cuisine": "Logement : séjour", "Logement : salle de bains balnéo": "Balnéo", "Logement : chambre parentale": "Chambre parentale", "Logement : bureau sous combles": "Bureau", "Logement : salle d'eau": "Salle d'eau", "Logement : salle de bains": "Salle de bains", "Logement : chambre et WC": "Chambre", "Logement : chambre": "Chambre" };
+  const short = n => SHORT[n] || n;
+  let annexOn = false, furnOn = true;
+  document.getElementById("furn").addEventListener("click", e => { furnOn = !furnOn; e.currentTarget.setAttribute("aria-pressed", String(furnOn)); FURN.forEach((f, i) => f.visible = furnOn && !(typeof view === "number" && i < view)); });
+  document.querySelectorAll(".bar [data-v]").forEach(b => b.addEventListener("click", () => { const v = b.dataset.v; setView(isNaN(+v) ? v : +v); }));
+
+  function highlight() {
+    Object.entries(roomMeshes).forEach(([id, ms]) => ms.forEach(m => { const on = cur && cur.id === id; m.material.emissive && m.material.emissive.setHex(on ? 0x6a4a1a : 0x000000); }));
+    LBL.forEach(o => o.d.style.outline = o.room && cur && o.room.id === cur.id ? "2px solid #c2572b" : "");
+  }
+  select = (r, move) => {
+    const want = r.annex ? (view === "all" || view === "ext" ? view : 0) : r.l;
+    cur = r; show(r);
+    if (move || view !== want) setView(want);
+    highlight();
+  };
+
+  const ray = new THREE.Raycaster(), mouse = new THREE.Vector2();
+  let down = null;
+  renderer.domElement.addEventListener("pointerdown", e => { down = [e.clientX, e.clientY]; });
+  renderer.domElement.addEventListener("pointerup", e => {
+    if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 6) return;
+    const b = renderer.domElement.getBoundingClientRect();
+    mouse.set(((e.clientX - b.left) / b.width) * 2 - 1, -((e.clientY - b.top) / b.height) * 2 + 1);
+    ray.setFromCamera(mouse, cam);
+    const hit = ray.intersectObjects(pickables.filter(m => { let o = m; while (o) { if (!o.visible) return false; o = o.parent; } return true; }), false).find(h => h.object.material.opacity > 0.3);
+    if (hit) { const r = hit.object.userData.room; if (r.c !== "hors") { cur = r; show(r); if (view === "all" && !r.annex) setView(r.l); highlight(); if (matchMedia("(max-width:900px)").matches) panel.scrollIntoView({ behavior: "smooth", block: "nearest" }); } }
+  });
+
+  function size() { const w = box.clientWidth, h = box.clientHeight; renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); }
+  const ro = new ResizeObserver(size); ro.observe(box);
+  const v3 = new THREE.Vector3();
+  function loop() {
+    requestAnimationFrame(loop);
+    if (tCam) { cam.position.lerp(tCam, 0.12); ctl.target.lerp(tTgt, 0.12); if (cam.position.distanceTo(tCam) < 0.05) tCam = null; }
+    ctl.update(); renderer.render(scene, cam);
+    const w = box.clientWidth, h = box.clientHeight;
+    LBL.forEach(o => {
+      v3.copy(o.pos); if (o.room && o.room.annex) v3.y += 0; v3.project(cam);
+      const vis = v3.z < 1 && Math.abs(v3.x) < 1.05 && Math.abs(v3.y) < 1.05;
+      o.d.style.display = vis ? "" : "none";
+      if (vis) { o.d.style.left = ((v3.x + 1) / 2 * w) + "px"; o.d.style.top = ((1 - v3.y) / 2 * h) + "px"; }
+    });
+  }
+  cam.position.set(-17, 34, 34); ctl.target.set(12, 7.5, -8);
+  setView("all"); size(); loop();
+}
+}
+</script>
+<script>
+try { if ("serviceWorker" in navigator && window.self === window.top && (location.protocol === "https:" || location.hostname === "localhost")) navigator.serviceWorker.register("sw.js"); } catch (e) {}
+</script>
+</body>
+</html>

@@ -10,6 +10,9 @@ import sliceTexture from '~/assets/slice-app.jpg';
 import sprTextureLarge from '~/assets/spr-lesson-builder-dark-large.jpg';
 import sprTexturePlaceholder from '~/assets/spr-lesson-builder-dark-placeholder.jpg';
 import sprTexture from '~/assets/spr-lesson-builder-dark.jpg';
+import pleubianTextureLarge from '~/assets/pleubian-3d-large.jpg';
+import pleubianTexturePlaceholder from '~/assets/pleubian-3d-placeholder.jpg';
+import pleubianTexture from '~/assets/pleubian-3d.jpg';
 import { Footer } from '~/components/footer';
 import { baseMeta } from '~/utils/meta';
 import { Intro } from './intro';
@@ -53,10 +56,11 @@ export const Home = () => {
   const projectOne = useRef();
   const projectTwo = useRef();
   const projectThree = useRef();
+  const projectFour = useRef();
   const details = useRef();
 
   useEffect(() => {
-    const sections = [intro, projectOne, projectTwo, projectThree, details];
+    const sections = [intro, projectOne, projectTwo, projectThree, projectFour, details];
 
     const sectionObserver = new IntersectionObserver(
       (entries, observer) => {
@@ -164,6 +168,27 @@ export const Home = () => {
             {
               srcSet: `${sliceTexture} 800w, ${sliceTextureLarge} 1920w`,
               placeholder: sliceTexturePlaceholder,
+            },
+          ],
+        }}
+      />
+      <ProjectSummary
+        id="project-4"
+        alternate
+        sectionRef={projectFour}
+        visible={visibleSections.includes(projectFour.current)}
+        index={4}
+        title="Accompagnement à la vente"
+        description="J'accompagne des propriétaires dans la vente de biens professionnels : étude de marché, dossier acheteur et visite 3D du bien, comme pour cet hôtel-restaurant à Pleubian."
+        buttonText="Découvrir l'accompagnement"
+        buttonLink="/accompagnement"
+        model={{
+          type: 'laptop',
+          alt: "Visite 3D d'un hôtel-restaurant à Pleubian",
+          textures: [
+            {
+              srcSet: `${pleubianTexture} 1280w, ${pleubianTextureLarge} 2560w`,
+              placeholder: pleubianTexturePlaceholder,
             },
           ],
         }}
