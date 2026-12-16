@@ -14,7 +14,6 @@ import {
   ProjectTextRow,
 } from '~/layouts/project';
 import { Fragment } from 'react';
-import config from '~/config.json';
 import { media } from '~/utils/style';
 import { baseMeta } from '~/utils/meta';
 import styles from './accompagnement.module.css';
@@ -23,7 +22,9 @@ const title = 'Accompagnement à la vente';
 const description =
   "J'aide des propriétaires à préparer la vente de leurs biens professionnels : comprendre leurs enjeux, monter un dossier solide et présenter le bien sous son meilleur jour.";
 const roles = ['Découverte des enjeux', 'Étude de marché', 'Dossier acheteur', 'Visite 3D'];
-const tourUrl = `${config.url}/pleubian/index.html`;
+// fichier statique servi depuis public/pleubian : on force un vrai chargement de page
+const tourUrl = '/pleubian/index.html';
+const tourLinkProps = { target: '_blank', rel: 'noopener', reloadDocument: true };
 
 const steps = [
   {
@@ -57,6 +58,7 @@ export const Accompagnement = () => {
           description={description}
           url={tourUrl}
           linkLabel="Voir la visite 3D"
+          linkProps={tourLinkProps}
           roles={roles}
         />
         <ProjectSection padding="top">
@@ -100,7 +102,7 @@ export const Accompagnement = () => {
               Théâtre de l'Odéon aux chaînages en granit du pays.
             </ProjectSectionText>
             <div className={styles.cta}>
-              <Button iconHoverShift href={tourUrl} iconEnd="arrow-right">
+              <Button iconHoverShift href={tourUrl} iconEnd="arrow-right" {...tourLinkProps}>
                 Ouvrir la visite 3D
               </Button>
             </div>

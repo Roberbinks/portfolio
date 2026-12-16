@@ -16,6 +16,7 @@ export function ProjectHeader({
   title,
   description,
   linkLabel = 'Visit website',
+  linkProps,
   url,
   roles,
   className,
@@ -40,6 +41,7 @@ export function ProjectHeader({
               className={styles.linkButton}
               icon="chevron-right"
               href={url}
+              {...linkProps}
             >
               {linkLabel}
             </Button>
