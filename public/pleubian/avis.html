@@ -62,13 +62,13 @@ textarea{width:100%;margin-top:10px;border:1px solid var(--line);border-radius:1
 <body>
 <header class="top"><div class="wrap">
   <h1>Relecture de la visite 3D</h1>
-  <p>Pour chaque pièce et chaque argument de la visite : donnez une note sur 10, dites si le texte est juste, et écrivez ce qu'il faut corriger ou ajouter. Rien n'est obligatoire, vous pouvez passer ce que vous ne voulez pas noter.</p>
+  <p>Pour chaque pièce de la visite 3D et chaque passage de la rubrique Accompagnement du portfolio de Yassine : donnez une note sur 10, dites si le texte est juste, et écrivez ce qu'il faut corriger ou ajouter. Rien n'est obligatoire, vous pouvez passer ce que vous ne voulez pas noter.</p>
   <p>Vos réponses restent sur ce téléphone, même si vous fermez la page. Quand vous avez fini, le bouton en bas de page les envoie à Yassine.</p>
   <label class="name">Votre prénom <input id="who" value="Brigitte" autocomplete="given-name"></label>
-  <a class="open3d" href="index.html" target="_blank" rel="noopener">Ouvrir la visite 3D dans un autre onglet</a>
+  <a class="open3d" href="index.html" target="_blank" rel="noopener">Ouvrir la visite 3D</a><br><a class="open3d" href="/accompagnement" target="_blank" rel="noopener">Ouvrir la rubrique Accompagnement</a>
 </div></header>
 <nav class="bar"><div class="wrap">
-  <a href="#pieces">Pièces</a><a href="#argumentation">Arguments</a><a href="#envoyer">Envoyer</a>
+  <a href="#pieces">Pièces</a><a href="#accompagnement">Accompagnement</a><a href="#envoyer">Envoyer</a>
   <span class="prog" id="prog"></span>
 </div></nav>
 <section id="pieces"><div class="wrap">
@@ -76,9 +76,9 @@ textarea{width:100%;margin-top:10px;border:1px solid var(--line);border-radius:1
   <p class="lead">La note sur 10 dit à quel point la pièce est, selon vous, un point fort pour un acheteur.</p>
   <div id="rooms"></div>
 </div></section>
-<section id="argumentation"><div class="wrap">
-  <h2>L'argumentation</h2>
-  <p class="lead">Les arguments mis en avant dans la visite. La note sur 10 dit à quel point chaque argument vous paraît juste et convaincant.</p>
+<section id="accompagnement"><div class="wrap">
+  <h2>La rubrique Accompagnement</h2>
+  <p class="lead">Les textes de la page Accompagnement du portfolio de Yassine. La note sur 10 dit à quel point chaque passage vous paraît juste et convaincant.</p>
   <div id="args"></div>
 </div></section>
 <div class="send" id="envoyer"><div class="wrap">
@@ -159,23 +159,16 @@ const ROOMS = [
   ];
 
 const ARGS = [
-  { id: "a_surf", g: "Le bien", t: "807,5 m² bâtis sur trois niveaux : 393 m² au rez-de-chaussée, 249,5 m² au 1er étage et 165 m² sous les combles." },
-  { id: "a_ch", g: "Le bien", t: "5 chambres d'hôtes avec salle d'eau, plus 3 chambres pour le personnel sous les combles." },
-  { id: "a_log", g: "Le bien", t: "Un grand logement de fonction sur deux niveaux, compris dans la vente." },
-  { id: "a_saison", g: "Le bien", t: "Bar, restaurant et chambres ouverts d'avril à septembre." },
-  { id: "a_equip", g: "Le bien", t: "Une cuisine professionnelle complète, avec tout le matériel et la vaisselle laissés sur place." },
-  { id: "a_lieu", g: "L'emplacement", t: "Au cœur de la presqu'île, à quelques minutes du Sillon de Talbert et sur le tracé du GR34." },
-  { id: "a_demande", g: "L'emplacement", t: "L'été, trois à quatre demandes de chambres refusées chaque jour, faute de place." },
-  { id: "a_2005", g: "L'histoire", t: "2005 : reprise de l'ancien hôtel du village, fermé depuis plus de dix ans." },
-  { id: "a_reno", g: "L'histoire", t: "2005 à 2010 : rénovation complète, avec une salle d'eau dans chaque chambre, les combles aménagés, l'électricité, le gaz et l'eau refaits et des alarmes." },
-  { id: "a_2010", g: "L'histoire", t: "Juillet 2010 : ouverture, après le passage de la commission de sécurité." },
-  { id: "a_covid", g: "L'histoire", t: "Pendant le Covid, une salle aménagée pour la restauration rapide, aujourd'hui disponible pour un nouveau projet." },
-  { id: "a_odeon", g: "Les matériaux", t: "Un sol récupéré dans les coursives du Théâtre national de l'Odéon, à Paris." },
-  { id: "a_granit", g: "Les matériaux", t: "Des chaînages en vraies pierres de granit du pays autour de la salle de restauration rapide." },
-  { id: "a_dome", g: "Les matériaux", t: "Un plafond en dôme peint façon ciel, avec des lanternes de rue, dans la grande salle." },
-  { id: "a_pierre", g: "Les matériaux", t: "La pierre apparente de l'entrée et les niches de pierre des couloirs." }
+  { id: "c_intro", g: "Présentation", t: "J'aide des propriétaires à préparer la vente de leurs biens professionnels : comprendre leurs enjeux, monter un dossier solide et présenter le bien sous son meilleur jour." },
+  { id: "c_accueil", g: "Présentation", t: "(Carte de la page d'accueil) J'accompagne des propriétaires dans la vente de biens professionnels : étude de marché, dossier acheteur et visite 3D du bien, comme pour cet hôtel-restaurant à Pleubian." },
+  { id: "c_s1", g: "Ma méthode", n: "1. Comprendre le propriétaire", t: "1. Comprendre le propriétaire. Un rendez-vous de découverte pour poser le calendrier, le prix visé, les contraintes et ce qui est vendu ou conservé." },
+  { id: "c_s2", g: "Ma méthode", n: "2. Lire le marché", t: "2. Lire le marché. Une étude des biens comparables autour du bien et des profils d'acheteurs crédibles, pour fixer une stratégie de vente réaliste." },
+  { id: "c_s3", g: "Ma méthode", n: "3. Préparer le dossier", t: "3. Préparer le dossier. La liste complète des pièces qu'un acheteur demandera : plans, actes, diagnostics, chiffres d'exploitation, pour éviter les mauvaises surprises en fin de parcours." },
+  { id: "c_s4", g: "Ma méthode", n: "4. Mettre le bien en valeur", t: "4. Mettre le bien en valeur. Une présentation claire et une visite 3D interactive, pour qu'un acheteur comprenne le bien avant même de se déplacer." },
+  { id: "c_p1", g: "Hôtel-restaurant à Pleubian", n: "Pleubian, présentation du bien", t: "Au cœur de la presqu'île de Pleubian, dans les Côtes-d'Armor, un établissement de 807 m² sur trois niveaux : bar, deux salles de restaurant, cuisine professionnelle, cinq chambres d'hôtes, trois chambres pour le personnel et un logement de fonction." },
+  { id: "c_p2", g: "Hôtel-restaurant à Pleubian", n: "Pleubian, la visite 3D", t: "Pour le présenter aux acheteurs, j'ai reconstitué le bâtiment en 3D à partir des plans et d'une visite filmée sur place. Chaque pièce s'ouvre avec ses photos, sa surface et l'histoire de ses matériaux, du sol récupéré au Théâtre de l'Odéon aux chaînages en granit du pays." }
 ];
-const KEY = "pleubian-relecture-v1";
+const KEY = "pleubian-relecture-v2";
 let S = {};
 try { S = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { S = {}; }
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} refresh(); };
@@ -247,14 +240,14 @@ function message() {
   const rp = PIECES.filter(r => filled(r.id)), ra = ARGS.filter(a => filled(a.id));
   let m = "Relecture de la visite 3D de Pleubian, par " + who + "\n\n";
   m += "LES PIÈCES (" + rp.length + "/" + PIECES.length + ")\n" + (rp.map(r => line(r.n, S[r.id])).join("\n") || "Aucune") + "\n\n";
-  m += "L'ARGUMENTATION (" + ra.length + "/" + ARGS.length + ")\n" + (ra.map(a => line(a.t.length > 70 ? a.t.slice(0, 67) + "…" : a.t, S[a.id])).join("\n") || "Aucun") + "\n";
+  m += "LA RUBRIQUE ACCOMPAGNEMENT (" + ra.length + "/" + ARGS.length + ")\n" + (ra.map(a => line(a.n || (a.g === "Présentation" ? (a.id === "c_accueil" ? "Carte de l'accueil" : "Présentation") : a.t.slice(0, 60)), S[a.id])).join("\n") || "Aucun") + "\n";
   if (S._general && S._general.trim()) m += "\nREMARQUE GÉNÉRALE\n" + S._general.trim() + "\n";
   return m;
 }
 function refresh() {
   const np = PIECES.filter(r => filled(r.id)).length, na = ARGS.filter(a => filled(a.id)).length;
   document.getElementById("prog").textContent = (np + na) + " / " + (PIECES.length + ARGS.length);
-  document.getElementById("summary").textContent = np + (np > 1 ? " pièces" : " pièce") + " sur " + PIECES.length + " et " + na + (na > 1 ? " arguments" : " argument") + " sur " + ARGS.length + " relus pour l'instant.";
+  document.getElementById("summary").textContent = np + (np > 1 ? " pièces" : " pièce") + " sur " + PIECES.length + " et " + na + (na > 1 ? " passages" : " passage") + " sur " + ARGS.length + " de la rubrique Accompagnement relus pour l'instant.";
   const m = message();
   document.getElementById("wa").href = "https://wa.me/33769570050?text=" + encodeURIComponent(m);
   document.getElementById("mail").href = "mailto:salah-yassine@outlook.com?subject=" + encodeURIComponent("Relecture de la visite 3D de Pleubian") + "&body=" + encodeURIComponent(m);
