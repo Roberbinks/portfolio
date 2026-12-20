@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Relecture de la visite 3D · Pleubian</title>
+<link rel="icon" type="image/png" href="icons/favicon.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<style>
+@font-face{font-family:"Libre Caslon Text";font-weight:400;font-display:swap;src:url(fonts/libre-caslon-text-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:400;font-display:swap;src:url(fonts/inter-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:600 700;font-display:swap;src:url(fonts/inter-latin-600-normal.woff2) format("woff2")}
+:root{color-scheme:light;--bg:#fff;--soft:#eef3f2;--ink:#14211f;--mute:#5b6a6c;--line:#d6e0de;--sea:#0b5d63;--warn:#c2572b;--ok:#2e7d4f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--soft);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+h1,h2{font-family:"Libre Caslon Text",Georgia,serif;font-weight:400;line-height:1.1;margin:0}
+button,input,textarea{font:inherit;color:inherit}
+.wrap{max-width:760px;margin:0 auto;padding:0 14px}
+header.top{background:var(--bg);padding:22px 0 18px;border-bottom:1px solid var(--line)}
+header.top h1{font-size:30px}
+header.top p{margin:10px 0 0;color:var(--mute)}
+.name{display:flex;align-items:center;gap:10px;margin-top:14px}
+.name input{flex:1;max-width:240px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;background:#fff}
+.open3d{display:inline-flex;align-items:center;min-height:44px;margin-top:12px;color:var(--sea);font-weight:600;text-decoration:none}
+.bar{position:sticky;top:0;z-index:5;background:rgba(238,243,242,.95);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;gap:8px;padding-top:8px;padding-bottom:8px;overflow-x:auto}
+.bar a{flex:none;text-decoration:none;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 13px;font-size:14px;min-height:40px;display:inline-flex;align-items:center}
+.bar .prog{flex:none;margin-left:auto;font-size:13px;color:var(--mute);padding-left:6px}
+section{padding:22px 0 6px}
+section > .wrap > h2{font-size:24px;margin:0 0 4px}
+.lead{color:var(--mute);margin:0 0 12px;font-size:15px}
+.lvl{font-size:13px;font-weight:600;color:var(--sea);text-transform:uppercase;letter-spacing:.04em;margin:18px 0 8px}
+.item{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px;margin:0 0 12px}
+.item.done{border-color:#9cc9c6}
+.head{display:flex;gap:12px;align-items:flex-start}
+.head img{width:72px;height:96px;object-fit:cover;border-radius:8px;flex:none;background:var(--soft)}
+.head h3{margin:0;font-size:17px;line-height:1.25}
+.head .meta{font-size:13px;color:var(--mute);margin-top:2px}
+.txt{margin:10px 0 0;font-size:15px}
+.txt b{font-weight:600;color:var(--mute);font-size:12px;text-transform:uppercase;letter-spacing:.04em;display:block;margin-top:8px}
+.q{font-size:14px;font-weight:600;margin:14px 0 6px}
+.q span{font-weight:400;color:var(--mute)}
+.score{display:grid;grid-template-columns:repeat(10,1fr);gap:4px}
+.score button{min-height:42px;border:1px solid var(--line);background:#fff;border-radius:9px;font-weight:600;font-size:15px;padding:0;touch-action:manipulation}
+.score button[aria-pressed=true]{background:var(--sea);border-color:var(--sea);color:#fff}
+.verdict{display:flex;gap:8px;margin-top:12px}
+.verdict button{flex:1;min-height:44px;border:1px solid var(--line);background:#fff;border-radius:10px;font-size:15px;touch-action:manipulation}
+.verdict button[data-v=ok][aria-pressed=true]{background:var(--ok);border-color:var(--ok);color:#fff}
+.verdict button[data-v=fix][aria-pressed=true]{background:var(--warn);border-color:var(--warn);color:#fff}
+textarea{width:100%;margin-top:10px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:64px;resize:vertical;background:#fff;font-size:16px}
+.send{background:var(--bg);border-top:1px solid var(--line);margin-top:18px;padding:24px 0 40px}
+.send h2{font-size:24px}
+.btns{display:grid;gap:10px;margin-top:14px}
+.btns a,.btns button{display:flex;justify-content:center;align-items:center;min-height:50px;border-radius:12px;font-weight:600;text-decoration:none;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:16px}
+.btns .wa{background:#1f8f4e;border-color:#1f8f4e;color:#fff}
+.small{font-size:13px;color:var(--mute);margin-top:12px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <h1>Relecture de la visite 3D</h1>
+  <p>Pour chaque pièce et chaque argument de la visite : donnez une note sur 10, dites si le texte est juste, et écrivez ce qu'il faut corriger ou ajouter. Rien n'est obligatoire, vous pouvez passer ce que vous ne voulez pas noter.</p>
+  <p>Vos réponses restent sur ce téléphone, même si vous fermez la page. Quand vous avez fini, le bouton en bas de page les envoie à Yassine.</p>
+  <label class="name">Votre prénom <input id="who" value="Brigitte" autocomplete="given-name"></label>
+  <a class="open3d" href="index.html" target="_blank" rel="noopener">Ouvrir la visite 3D dans un autre onglet</a>
+</div></header>
+<nav class="bar"><div class="wrap">
+  <a href="#pieces">Pièces</a><a href="#argumentation">Arguments</a><a href="#envoyer">Envoyer</a>
+  <span class="prog" id="prog"></span>
+</div></nav>
+<section id="pieces"><div class="wrap">
+  <h2>Les pièces</h2>
+  <p class="lead">La note sur 10 dit à quel point la pièce est, selon vous, un point fort pour un acheteur.</p>
+  <div id="rooms"></div>
+</div></section>
+<section id="argumentation"><div class="wrap">
+  <h2>L'argumentation</h2>
+  <p class="lead">Les arguments mis en avant dans la visite. La note sur 10 dit à quel point chaque argument vous paraît juste et convaincant.</p>
+  <div id="args"></div>
+</div></section>
+<div class="send" id="envoyer"><div class="wrap">
+  <h2>Envoyer à Yassine</h2>
+  <p class="q">Une remarque générale <span>(facultatif)</span></p>
+  <textarea id="general" placeholder="Ce qui manque, ce qui est à enlever, ce qui vous semble le plus important…"></textarea>
+  <p class="small" id="summary"></p>
+  <div class="btns">
+    <a class="wa" id="wa" href="#" target="_blank" rel="noopener">Envoyer sur WhatsApp</a>
+    <a id="mail" href="#">Envoyer par e-mail</a>
+    <button id="copy" type="button">Copier le texte</button>
+  </div>
+  <p class="small">L'envoi ouvre WhatsApp ou votre messagerie avec le message déjà rédigé : il ne reste qu'à appuyer sur Envoyer.</p>
+</div></div>
+<div class="toast" id="toast"></div>
+<script>
+const R = (x0, z0, x1, z1) => [x0, z0, x1, z1];
+const CAT = {
+  resto: { c: "#c2572b", n: "Bar et restaurant" },
+  serv: { c: "#6b777a", n: "Cuisine et service" },
+  ch: { c: "#2e8a8f", n: "Chambre d'hôtes" },
+  staff: { c: "#5f7fa8", n: "Chambre du personnel" },
+  priv: { c: "#d9a441", n: "Logement de fonction" },
+  circ: { c: "#a9c6c3", n: "Circulation et sanitaires" },
+  ext: { c: "#b9c4a6", n: "Extérieur" },
+  annex: { c: "#c9bfb2", n: "Annexe hors vente" },
+  hors: { c: "#b5b5b5", n: "Hors du bien" }
+};
+const LV = [
+  { n: "Rez-de-chaussée", a: "393 m²", y: 0, h: 1.25, d: "Bar, deux salles de restaurant, une salle de restauration rapide, une cuisine professionnelle et les locaux de service. Ouvert d'avril à septembre." },
+  { n: "1er étage", a: "249,5 m²", y: 3.3, h: 1.15, d: "Les cinq chambres d'hôtes avec salle d'eau, côté place et côté cour, et la première partie du logement de fonction : séjour, cuisine, chambres et salle de bains." },
+  { n: "2e étage, sous les combles", a: "165 m²", y: 6.3, h: 0.95, d: "Trois chambres mansardées avec salle d'eau et mezzanine, réservées au personnel, et la partie haute du logement : chambre parentale, salle de bains avec baignoire balnéo, bureau et grenier." }
+];
+const ROOMS = [
+  { id: "bar", l: 0, c: "resto", n: "Bar", r: [R(0, 0, 7.5, 5.9)], img: ["bar"], seen: "Comptoir en bois sombre, tireuses à bière, verres suspendus au-dessus du comptoir, machine à espresso et tabourets. Il donne directement sur la place.", said: "Le bar ouvre chaque saison avec le restaurant et les chambres, d'avril à septembre." },
+  { id: "entree", l: 0, c: "circ", n: "Entrée", r: [R(7.5, 0, 9.4, 5.9)], img: ["entree"], seen: "Murs en pierre apparente, sol en damier noir et blanc, marches de pierre vers les salles et l'escalier des étages." },
+  { id: "dome", l: 0, c: "resto", n: "Grande salle du dôme", r: [R(9.4, 0, 20.75, 5.5)], img: ["plafond", "salle_fauteuils", "cheminee", "salle_piano"], seen: "Plafond en dôme peint façon ciel avec des lanternes de rue, fauteuils club rouges, tables rondes, piano blanc et cheminée. Grandes fenêtres sur la place.", said: "On y organisait des soirées. Pour la propriétaire, chaque matériau du lieu « vient de quelque part »." },
+  { id: "snack", l: 0, c: "resto", n: "Salle de restauration rapide", r: [R(0, 6.1, 5.6, 11.6)], img: ["snack", "snack_granit", "salle_claire"], seen: "Salle claire au carrelage crème à cabochons noirs, mur sombre encadré de chaînages de pierre, tables et chaises bistrot.", said: "Aménagée pendant le Covid pour une offre de restauration rapide, elle est prête pour un nouveau projet. Les chaînages sont « de vraies pierres de granit d'ici »." },
+  { id: "passe", l: 0, c: "circ", n: "Passage vers la cuisine", r: [R(5.8, 6.1, 9.4, 8.1)], img: ["comptoir"], seen: "Zone de passage avec une verrière d'atelier sur la cuisine et un habillage en bois.", said: "Un sol récupéré dans les coursives du Théâtre national de l'Odéon a été reposé au rez-de-chaussée, côté passage." },
+  { id: "sanit", l: 0, c: "circ", n: "Sanitaires public et personnel", r: [R(5.8, 8.3, 8.6, 11.6)], seen: "Sanitaires mixtes pour la clientèle et sanitaires réservés au personnel, d'après le plan." },
+  { id: "pmr", l: 0, c: "circ", n: "Sanitaires accessibles", r: [R(9.6, 6.3, 11.3, 8.9)], seen: "Sanitaires adaptés aux personnes handicapées. Le plan du rez-de-chaussée porte la mention « accessibilité handicapés » et prévoit deux places de parking réservées." },
+  { id: "banq", l: 0, c: "resto", n: "Salle des banquettes et du billard", r: [R(11.5, 6.1, 22.7, 11.6)], img: ["banquettes", "billard"], seen: "Banquettes capitonnées rouges en box, parquet, billard américain et buffet ancien.", said: "Le mobilier reste ; « celui qui veut changer changera »." },
+  { id: "bureau", l: 0, c: "serv", n: "Bureau", r: [R(22.9, 6.1, 26.4, 9.6)], seen: "Bureau de gestion, d'après le plan et la vidéo." },
+  { id: "chauf", l: 0, c: "serv", n: "Chaufferie", r: [R(26.5, 6.1, 27.6, 9.6)], seen: "Chaufferie, d'après le plan." },
+  { id: "laverie", l: 0, c: "serv", n: "Plonge et laverie", r: [R(0.6, 11.8, 6.6, 15.4)], img: ["plonge"], seen: "Carrelage en damier gris, plans en inox, rayonnages et vaisselle professionnelle.", said: "Toute la vaisselle professionnelle reste sur place." },
+  { id: "cuisine", l: 0, c: "serv", n: "Cuisine professionnelle", r: [R(7.8, 11.8, 15.2, 17.4)], img: ["cuisine", "passe"], seen: "Piano de cuisson au gaz, fours, plans de travail et passe en inox.", said: "Tout le matériel reste sur place. Électricité, gaz et eau ont été refaits lors des travaux terminés en 2010, avec des alarmes partout." },
+  { id: "leg", l: 0, c: "serv", n: "Légumerie", r: [R(15.3, 12.4, 16.1, 17.4)], seen: "Légumerie attenante à la cuisine, d'après le plan." },
+  { id: "froid", l: 0, c: "serv", n: "Chambre froide", r: [R(16.2, 14.4, 17.8, 17.4)], seen: "Chambre froide, d'après le plan.", said: "Plusieurs chambres froides, selon les propriétaires." },
+  { id: "reserve", l: 0, c: "serv", n: "Réserve et arrière-cuisine", r: [R(7.8, 17.5, 17.8, 19)], img: ["reserve"], seen: "Grande pièce carrelée de blanc, aujourd'hui encombrée de tables et de mobilier.", said: "Aujourd'hui espace de rangement, elle a servi de réfectoire et de cuisine pour les randonneurs du GR34." },
+  { id: "terrasse", l: 0, c: "ext", n: "Terrasse d'été", r: [R(1, -4.4, 16, -0.6)], seen: "L'été, une terrasse s'installe devant le restaurant, sur les places de stationnement de la place du Château." },
+  { id: "cour", l: 0, c: "ext", n: "Cour arrière", r: [R(18.2, 11.8, 27.6, 19)], img: ["cour"], seen: "Grande cour derrière le bâtiment principal, avec un accès sur la rue. Une place de parking réservée y figure sur le plan." },
+  { id: "clouin", l: 0, c: "hors", n: "Maison voisine (hors du bien)", r: [R(20.9, 0, 27.6, 5.6)], seen: "Maison voisine hachurée sur le plan : elle ne fait pas partie du bien.", nolist: true },
+
+  { id: "ch5", l: 1, c: "ch", n: "Chambre 5", r: [R(0.3, 0, 3.6, 4), R(0.3, 4, 3.6, 5.8)], img: ["ch_turquoise", "sde2"], seen: "Chambre côté place avec salle d'eau privative. Décoration turquoise et blanche, rideaux à motifs." },
+  { id: "ch4", l: 1, c: "ch", n: "Chambre 4", r: [R(3.6, 0, 7.1, 4), R(3.6, 4, 7.1, 5.8)], img: ["ch_rose"], seen: "Chambre côté place avec porte-fenêtre et salle d'eau privative. Grand lit, linge rose." },
+  { id: "ch3", l: 1, c: "ch", n: "Chambre 3", r: [R(7.1, 0, 10.4, 4), R(7.1, 4, 10.4, 5.8)], img: ["ch_rouge", "sde"], seen: "Chambre côté place, décor rouge et blanc, appliques en verre rouge. Salle d'eau avec cloison en pavés de verre et miroir rond lumineux.", said: "Toutes les chambres ont leur salle de bains, « ce qu'il n'y avait pas à l'époque » : elles ont été créées lors des travaux menés de 2005 à 2010." },
+  { id: "couloir1", l: 1, c: "circ", n: "Couloir des chambres", r: [R(0.3, 5.8, 10.4, 7)], img: ["couloir1"], seen: "Moquette à arabesques bleues, murs couleur sable et niches de pierre apparente." },
+  { id: "esc1", l: 1, c: "circ", n: "Escalier", r: [R(0.3, 7, 2.6, 9)], seen: "Escalier tournant desservant les étages, d'après le plan." },
+  { id: "ch2", l: 1, c: "ch", n: "Chambre 2", r: [R(0.3, 9, 3.3, 11.6), R(3.4, 9.8, 4.95, 11.6)], seen: "Chambre côté cour avec salle d'eau privative, d'après le plan." },
+  { id: "ch1", l: 1, c: "ch", n: "Chambre 1", r: [R(5, 7.6, 8, 11.6), R(3.4, 7.6, 4.95, 9.7)], seen: "Chambre côté cour avec salle d'eau privative, d'après le plan." },
+  { id: "linge", l: 1, c: "serv", n: "Lingerie", r: [R(8.1, 7.6, 9.6, 11.6)], seen: "Lingerie pour le service des chambres, d'après le plan." },
+  { id: "palier", l: 1, c: "circ", n: "Palier", r: [R(9.7, 7, 12.4, 11.6)], seen: "Palier de distribution entre les chambres et le logement, d'après le plan." },
+  { id: "pv_sejour", l: 1, c: "priv", n: "Logement : séjour et cuisine", r: [R(11, 0, 21.65, 5.8)], img: ["priv_cuisine"], seen: "Grande pièce de vie d'environ 10,65 m sur 5,80 m, côté place : cuisine équipée en bois, salon, parquet.", said: "Logement de fonction compris dans la vente." },
+  { id: "pv_sdb", l: 1, c: "priv", n: "Logement : salle de bains", r: [R(12.5, 7, 15, 11.6)], img: ["priv_sdb"], seen: "Salle de bains en carrelage damier noir et blanc avec baignoire, d'après la vidéo." },
+  { id: "pv_ch1", l: 1, c: "priv", n: "Logement : chambre", r: [R(15.1, 7, 18.8, 11.6)], seen: "Chambre du logement, côté cour." },
+  { id: "pv_ch2", l: 1, c: "priv", n: "Logement : chambre et WC", r: [R(18.9, 7, 21.65, 11.6)], seen: "Seconde chambre du logement avec WC, d'après le plan." },
+
+  { id: "ch6", l: 2, c: "staff", n: "Chambre du personnel (CH6)", r: [R(0.3, 2, 3.8, 6), R(0.3, 6, 3.8, 7.6)], img: ["ch_mezzanine"], seen: "Chambre mansardée sous fenêtre de toit, avec salle d'eau et une mezzanine accessible par une échelle." },
+  { id: "ch7", l: 2, c: "staff", n: "Chambre du personnel (CH7)", r: [R(3.8, 2, 7.4, 6), R(3.8, 6, 7.4, 7.6)], seen: "Chambre mansardée avec salle d'eau et mezzanine, sur le même principe que la CH6." },
+  { id: "ch8", l: 2, c: "staff", n: "Chambre du personnel (CH8)", r: [R(7.4, 2, 10.9, 6), R(7.4, 6, 10.9, 7.6)], img: ["ch_mansarde"], seen: "Chambre mansardée : deux lits en bas sous fenêtre de toit, bureau, moquette, salle d'eau et mezzanine.", said: "Un seul couchage en mezzanine pour l'instant, un second peut y être installé." },
+  { id: "couloir2", l: 2, c: "circ", n: "Couloir et escalier des combles", r: [R(0.3, 7.6, 7.5, 9.6)], img: ["couloir2"], seen: "Couloir moquetté et escalier en bois vers les combles." },
+  { id: "pv_balneo", l: 2, c: "priv", n: "Logement : salle de bains balnéo", r: [R(7.6, 7.6, 11.9, 9.6)], seen: "Grande salle de bains en ardoise avec baignoire d'angle balnéo, douche à l'italienne et double vasque." },
+  { id: "pv_chambre", l: 2, c: "priv", n: "Logement : chambre parentale", r: [R(11, 2, 17.1, 6.4)], img: ["priv_chambre"], seen: "Chambre sous combles avec un mur de pierre et une tête de lit en arche rouge." },
+  { id: "pv_bureau", l: 2, c: "priv", n: "Logement : bureau sous combles", r: [R(17.1, 2, 20.8, 6.4)], img: ["priv_combles"], seen: "Espace de travail et de détente sous fenêtres de toit, rampe d'escalier en bois." },
+  { id: "pv_se", l: 2, c: "priv", n: "Logement : salle d'eau", r: [R(12, 6.5, 15.5, 9.6)], seen: "Salle d'eau du logement, d'après le plan." },
+  { id: "grenier", l: 2, c: "serv", n: "Grenier", r: [R(15.6, 6.5, 21.65, 9.6)], seen: "Grenier, d'après le plan." },
+
+  ];
+
+const ARGS = [
+  { id: "a_surf", g: "Le bien", t: "807,5 m² bâtis sur trois niveaux : 393 m² au rez-de-chaussée, 249,5 m² au 1er étage et 165 m² sous les combles." },
+  { id: "a_ch", g: "Le bien", t: "5 chambres d'hôtes avec salle d'eau, plus 3 chambres pour le personnel sous les combles." },
+  { id: "a_log", g: "Le bien", t: "Un grand logement de fonction sur deux niveaux, compris dans la vente." },
+  { id: "a_saison", g: "Le bien", t: "Bar, restaurant et chambres ouverts d'avril à septembre." },
+  { id: "a_equip", g: "Le bien", t: "Une cuisine professionnelle complète, avec tout le matériel et la vaisselle laissés sur place." },
+  { id: "a_lieu", g: "L'emplacement", t: "Au cœur de la presqu'île, à quelques minutes du Sillon de Talbert et sur le tracé du GR34." },
+  { id: "a_demande", g: "L'emplacement", t: "L'été, trois à quatre demandes de chambres refusées chaque jour, faute de place." },
+  { id: "a_2005", g: "L'histoire", t: "2005 : reprise de l'ancien hôtel du village, fermé depuis plus de dix ans." },
+  { id: "a_reno", g: "L'histoire", t: "2005 à 2010 : rénovation complète, avec une salle d'eau dans chaque chambre, les combles aménagés, l'électricité, le gaz et l'eau refaits et des alarmes." },
+  { id: "a_2010", g: "L'histoire", t: "Juillet 2010 : ouverture, après le passage de la commission de sécurité." },
+  { id: "a_covid", g: "L'histoire", t: "Pendant le Covid, une salle aménagée pour la restauration rapide, aujourd'hui disponible pour un nouveau projet." },
+  { id: "a_odeon", g: "Les matériaux", t: "Un sol récupéré dans les coursives du Théâtre national de l'Odéon, à Paris." },
+  { id: "a_granit", g: "Les matériaux", t: "Des chaînages en vraies pierres de granit du pays autour de la salle de restauration rapide." },
+  { id: "a_dome", g: "Les matériaux", t: "Un plafond en dôme peint façon ciel, avec des lanternes de rue, dans la grande salle." },
+  { id: "a_pierre", g: "Les matériaux", t: "La pierre apparente de l'entrée et les niches de pierre des couloirs." }
+];
+const KEY = "pleubian-relecture-v1";
+let S = {};
+try { S = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { S = {}; }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} refresh(); };
+const esc = s => String(s).replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+const PIECES = ROOMS.filter(r => r.c !== "hors" && !r.nolist && !r.annex);
+const area = r => Math.round(r.r.reduce((s, q) => s + (q[2] - q[0]) * (q[3] - q[1]), 0));
+
+function controls(id) {
+  const v = S[id] || {};
+  return `<p class="q">Note sur 10</p>
+    <div class="score" data-id="${id}">${[1,2,3,4,5,6,7,8,9,10].map(n => `<button type="button" data-n="${n}" aria-pressed="${v.n === n}">${n}</button>`).join("")}</div>
+    <div class="verdict" data-id="${id}">
+      <button type="button" data-v="ok" aria-pressed="${v.v === "ok"}">Texte juste</button>
+      <button type="button" data-v="fix" aria-pressed="${v.v === "fix"}">À corriger</button>
+    </div>
+    <textarea data-id="${id}" placeholder="Correction ou précision (facultatif)">${esc(v.c || "")}</textarea>`;
+}
+const filled = id => { const v = S[id]; return !!(v && (v.n || v.v || (v.c && v.c.trim()))); };
+
+let html = "";
+[0, 1, 2].forEach(l => {
+  html += `<p class="lvl">${esc(LV[l].n)}</p>`;
+  PIECES.filter(r => r.l === l).forEach(r => {
+    html += `<article class="item${filled(r.id) ? " done" : ""}" id="i_${r.id}">
+      <div class="head">${r.img ? `<img src="img/t/${r.img[0]}.jpg" alt="" loading="lazy">` : ""}
+        <div><h3>${esc(r.n)}</h3><div class="meta">${esc(CAT[r.c].n)} · ≈ ${area(r)} m²</div></div></div>
+      <div class="txt"><b>Ce qu'on voit</b>${esc(r.seen)}${r.said ? `<b>Le mot de la propriétaire</b>${esc(r.said)}` : ""}</div>
+      ${controls(r.id)}</article>`;
+  });
+});
+document.getElementById("rooms").innerHTML = html;
+let ah = "", g = "";
+ARGS.forEach(a => {
+  if (a.g !== g) { g = a.g; ah += `<p class="lvl">${esc(g)}</p>`; }
+  ah += `<article class="item${filled(a.id) ? " done" : ""}" id="i_${a.id}"><div class="txt" style="margin:0">${esc(a.t)}</div>${controls(a.id)}</article>`;
+});
+document.getElementById("args").innerHTML = ah;
+document.getElementById("general").value = (S._general || "");
+document.getElementById("who").value = S._who || "Brigitte";
+
+document.addEventListener("click", e => {
+  const b = e.target.closest(".score button, .verdict button"); if (!b) return;
+  const box = b.parentElement, id = box.dataset.id, v = S[id] = S[id] || {};
+  if (box.classList.contains("score")) { const n = +b.dataset.n; v.n = v.n === n ? undefined : n; }
+  else { v.v = v.v === b.dataset.v ? undefined : b.dataset.v; }
+  box.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(box.classList.contains("score") ? +x.dataset.n === v.n : x.dataset.v === v.v)));
+  document.getElementById("i_" + id).classList.toggle("done", filled(id));
+  save();
+});
+document.addEventListener("input", e => {
+  const t = e.target;
+  if (t.matches("textarea[data-id]")) { const id = t.dataset.id; (S[id] = S[id] || {}).c = t.value; document.getElementById("i_" + id).classList.toggle("done", filled(id)); }
+  else if (t.id === "general") S._general = t.value;
+  else if (t.id === "who") S._who = t.value;
+  else return;
+  save();
+});
+
+function line(name, v) {
+  const parts = [];
+  if (v.n) parts.push(v.n + "/10");
+  if (v.v) parts.push(v.v === "ok" ? "texte juste" : "à corriger");
+  let s = "• " + name + " : " + (parts.join(", ") || "remarque");
+  if (v.c && v.c.trim()) s += "\n   « " + v.c.trim().replace(/\s+/g, " ") + " »";
+  return s;
+}
+function message() {
+  const who = (S._who || "Brigitte").trim() || "Brigitte";
+  const rp = PIECES.filter(r => filled(r.id)), ra = ARGS.filter(a => filled(a.id));
+  let m = "Relecture de la visite 3D de Pleubian, par " + who + "\n\n";
+  m += "LES PIÈCES (" + rp.length + "/" + PIECES.length + ")\n" + (rp.map(r => line(r.n, S[r.id])).join("\n") || "Aucune") + "\n\n";
+  m += "L'ARGUMENTATION (" + ra.length + "/" + ARGS.length + ")\n" + (ra.map(a => line(a.t.length > 70 ? a.t.slice(0, 67) + "…" : a.t, S[a.id])).join("\n") || "Aucun") + "\n";
+  if (S._general && S._general.trim()) m += "\nREMARQUE GÉNÉRALE\n" + S._general.trim() + "\n";
+  return m;
+}
+function refresh() {
+  const np = PIECES.filter(r => filled(r.id)).length, na = ARGS.filter(a => filled(a.id)).length;
+  document.getElementById("prog").textContent = (np + na) + " / " + (PIECES.length + ARGS.length);
+  document.getElementById("summary").textContent = np + (np > 1 ? " pièces" : " pièce") + " sur " + PIECES.length + " et " + na + (na > 1 ? " arguments" : " argument") + " sur " + ARGS.length + " relus pour l'instant.";
+  const m = message();
+  document.getElementById("wa").href = "https://wa.me/33769570050?text=" + encodeURIComponent(m);
+  document.getElementById("mail").href = "mailto:salah-yassine@outlook.com?subject=" + encodeURIComponent("Relecture de la visite 3D de Pleubian") + "&body=" + encodeURIComponent(m);
+}
+const toast = t => { const el = document.getElementById("toast"); el.textContent = t; el.classList.add("on"); setTimeout(() => el.classList.remove("on"), 1800); };
+document.getElementById("copy").addEventListener("click", async () => {
+  const m = message();
+  try { await navigator.clipboard.writeText(m); toast("Texte copié"); }
+  catch (e) { const ta = document.createElement("textarea"); ta.value = m; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); toast("Texte copié"); } catch (e2) {} ta.remove(); }
+});
+refresh();
+</script>
+</body>
+</html>
