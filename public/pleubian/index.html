@@ -45,7 +45,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 <header class="top wrap">
   <p class="kick">À vendre · 7 place du Château, 22610 Pleubian · Côtes-d'Armor</p>
   <h1>L'hôtel-restaurant de Pleubian, en 3D</h1>
-  <p>Bar, restaurant, chambres d'hôtes et logement de fonction, au cœur de la presqu'île, à quelques minutes du Sillon de Talbert et sur le tracé du GR34. Choisissez un niveau, faites tourner la maquette et touchez une pièce pour la découvrir.</p>
+  <p>Bar, restaurant, chambres d'hôtes et logement de fonction, au cœur de la presqu'île, entre le Sillon de Talbert, l'île de Bréhat, Paimpol et la Côte de Granit Rose. Choisissez un niveau, faites tourner la maquette et touchez une pièce pour la découvrir. <a href="#autour" style="color:var(--sea);font-weight:600">Découvrir les environs</a></p>
   <div class="facts">
     <div><b>807,5 m²</b>bâtis sur 3 niveaux</div>
     <div class="fl"><b>393 m²</b>au rez-de-chaussée</div>
@@ -118,6 +118,136 @@ button{font:inherit;color:inherit;cursor:pointer}
 .nav button{flex:1;min-height:44px;border:1px solid var(--line);background:var(--soft);border-radius:10px}
 </style>
     <aside id="panel" aria-live="polite"></aside>
+  </div>
+</section>
+
+<style>
+.env{background:#0d2a2e;color:#e9f1ef;padding:48px 0 40px;margin-top:0}
+.env a{color:#f0c08a}
+.env .kick{margin:0;color:#f0c08a;font-weight:600;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.env h2{font-size:clamp(30px,4.2vw,48px);margin:10px 0 12px;color:#fff;max-width:24ch}
+.env .lead{color:#b8cbc7;max-width:66ch;font-size:17px;margin:0}
+.env-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:rgba(255,255,255,.14);border-radius:14px;overflow:hidden;margin:28px 0 8px}
+.env-stats div{background:#0f3236;padding:16px 16px 14px}
+.env-stats b{display:block;font-family:"Libre Caslon Text",Georgia,serif;font-weight:400;font-size:clamp(28px,3.4vw,40px);color:#f0c08a;line-height:1.05}
+.env-stats span{display:block;font-size:13.5px;color:#b8cbc7;margin-top:6px}
+@media(max-width:760px){.env-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.env-map{margin:18px 0 6px;border-radius:14px;background:radial-gradient(120% 140% at 69% 38%,#14444a 0%,#0f3236 55%,#0d2a2e 100%);border:1px solid rgba(255,255,255,.1)}
+.env-map .sc{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.env-map svg{display:block;width:100%;height:auto;min-width:600px}
+.env-map p{margin:0;padding:0 16px 12px;font-size:12.5px;color:#8fa9a5}
+.env-list{display:grid;gap:22px;margin-top:30px}
+.env-card{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);background:#0f3236;border:1px solid rgba(255,255,255,.1);border-radius:18px;overflow:hidden}
+.env-card:nth-child(even) figure{order:2}
+@media(max-width:860px){.env-card{grid-template-columns:minmax(0,1fr)}.env-card:nth-child(even) figure{order:0}}
+.env-card figure{margin:0;position:relative;min-height:280px;background:#123a3f}
+.env-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@media(max-width:860px){.env-card figure{min-height:0;aspect-ratio:16/10}}
+.env-card .when{position:absolute;left:14px;top:14px;background:rgba(255,255,255,.94);color:#0d2a2e;font-weight:600;font-size:13.5px;padding:7px 12px;border-radius:999px}
+.env-card figcaption{position:absolute;right:0;bottom:0;background:rgba(0,0,0,.55);color:#e9f1ef;font-size:11px;padding:4px 8px;border-top-left-radius:8px}
+.env-card figcaption a{color:#e9f1ef}
+.env-card .txt{padding:24px 24px 22px}
+.env-card h3{font-family:"Libre Caslon Text",Georgia,serif;font-weight:400;font-size:clamp(26px,2.6vw,34px);margin:0;color:#fff;line-height:1.1}
+.env-card .sub{margin:6px 0 12px;color:#f0c08a;font-size:14px;font-weight:600}
+.env-card p{margin:0 0 12px;color:#d3e0dd;font-size:15.5px}
+.env-tags{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 14px;padding:0;list-style:none}
+.env-tags li{border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:5px 11px;font-size:13px;color:#e9f1ef}
+.env-why{background:rgba(255,255,255,.06);border-radius:12px;padding:12px 14px;font-size:15px;color:#e9f1ef}
+.env-why b{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#f0c08a;margin-bottom:3px}
+.env-src{margin:26px 0 0;font-size:12.5px;color:#8fa9a5;max-width:110ch}
+</style>
+<section class="env" id="autour">
+  <div class="wrap">
+    <p class="kick">Autour du bien</p>
+    <h2>Quatre sites que la France entière vient voir, autour de la place du Château</h2>
+    <p class="lead">Le Sillon de Talbert sur la commune, Paimpol et l'embarcadère de Bréhat à moins d'une demi-heure, la Côte de Granit Rose à 35 minutes : chaque saison, des centaines de milliers de visiteurs passent à portée de la place du Château. Ce sont les clients du bar, de la table et des chambres.</p>
+    <div class="env-stats">
+      <div><b>100 000</b><span>visiteurs par an au Sillon de Talbert</span></div>
+      <div><b>400 000</b><span>visiteurs par an sur l'île de Bréhat</span></div>
+      <div><b>903 300</b><span>passages à Ploumanac'h en 2025</span></div>
+      <div><b>160 000</b><span>visiteurs au Festival du chant de marin de Paimpol</span></div>
+    </div>
+    <div class="env-map">
+      <div class="sc"><svg viewBox="0 0 720 250" role="img" aria-label="Schéma des distances depuis Pleubian : Sillon de Talbert au nord, île de Bréhat à l'est, Paimpol au sud-est, Côte de Granit Rose à l'ouest.">
+        <defs><clipPath id="envclip"><rect width="720" height="250"/></clipPath></defs>
+        <g clip-path="url(#envclip)" fill="none" stroke="rgba(255,255,255,.16)" stroke-dasharray="3 6">
+          <circle cx="500" cy="95" r="180"/><circle cx="500" cy="95" r="360"/><circle cx="500" cy="95" r="540"/>
+        </g>
+        <g font-family="Inter,sans-serif" font-size="12" fill="#8fa9a5"><text x="326" y="90">10 km</text><text x="146" y="90">20 km</text></g>
+        <g stroke="#f0c08a" stroke-width="1.6" opacity=".75">
+          <line x1="500" y1="95" x2="565" y2="34"/><line x1="500" y1="95" x2="660" y2="140"/><line x1="660" y1="140" x2="685" y2="82" stroke-dasharray="4 4"/><line x1="500" y1="95" x2="621" y2="221"/><line x1="500" y1="95" x2="37" y2="118"/>
+        </g>
+        <g font-family="Inter,sans-serif" font-size="16" fill="#fff" font-weight="600">
+          <circle cx="565" cy="34" r="6" fill="#f0c08a" stroke="none"/><text x="577" y="31">Sillon de Talbert</text>
+          <circle cx="685" cy="82" r="6" fill="#f0c08a" stroke="none"/><text x="612" y="68">Île de Bréhat</text>
+          <circle cx="660" cy="140" r="4" fill="#b8cbc7" stroke="none"/><text x="676" y="160" text-anchor="end" font-size="12.5" font-weight="400" fill="#b8cbc7">Embarcadère de l'Arcouest</text>
+          <circle cx="621" cy="221" r="6" fill="#f0c08a" stroke="none"/><text x="634" y="226">Paimpol</text>
+          <circle cx="37" cy="118" r="6" fill="#f0c08a" stroke="none"/><text x="22" y="146">Ploumanac'h</text><text x="22" y="164" font-size="12.5" font-weight="400" fill="#b8cbc7">Côte de Granit Rose</text>
+          <circle cx="500" cy="95" r="10" fill="#fff" stroke="#f0c08a" stroke-width="3"/><text x="404" y="128">Pleubian, le bien</text>
+        </g>
+        <g font-family="Inter,sans-serif" font-size="13" fill="#f0c08a"><text x="512" y="60">5 min</text><text x="588" y="118">25 min</text><text x="640" y="104">+10 min</text><text x="530" y="184">17 min</text><text x="250" y="98">35 min</text></g>
+      </svg></div>
+      <p>Schéma indicatif, positions à l'échelle depuis Pleubian ; temps de trajet en voiture.</p>
+    </div>
+    <div class="env-list">
+      <article class="env-card">
+        <figure>
+          <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Kitesurfer_vor_dem_Sillon_de_Talbert_in_Pleubian_06.jpg/960px-Kitesurfer_vor_dem_Sillon_de_Talbert_in_Pleubian_06.jpg" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Kitesurfer_vor_dem_Sillon_de_Talbert_in_Pleubian_06.jpg/960px-Kitesurfer_vor_dem_Sillon_de_Talbert_in_Pleubian_06.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Kitesurfer_vor_dem_Sillon_de_Talbert_in_Pleubian_06.jpg/1920px-Kitesurfer_vor_dem_Sillon_de_Talbert_in_Pleubian_06.jpg 1920w" sizes="(max-width:860px) 100vw, 640px" alt="Kitesurf devant le Sillon de Talbert, à Pleubian">
+          <span class="when">Sur la commune</span>
+          <figcaption>Photo <a href="https://commons.wikimedia.org/wiki/File:Kitesurfer_vor_dem_Sillon_de_Talbert_in_Pleubian_06.jpg" target="_blank" rel="noopener">JensKunstfreund</a>, CC BY-SA 4.0</figcaption>
+        </figure>
+        <div class="txt">
+          <h3>Le Sillon de Talbert</h3>
+          <p class="sub">Réserve naturelle régionale, à Pleubian</p>
+          <p>La plus grande flèche de galets de France s'avance sur 3,2 km dans la mer, au bout de la presqu'île. Classée réserve naturelle régionale depuis 2006, elle attire près de 100 000 visiteurs chaque année.</p>
+          <ul class="env-tags"><li>Randonnée sur le cordon</li><li>Kitesurf</li><li>Observation des oiseaux</li><li>Sorties guidées par la réserve</li></ul>
+          <div class="env-why"><b>Pour le bien</b>Ces visiteurs passent par le bourg : ce sont les clients naturels du bar et de la table du midi, et une première raison de rester dormir.</div>
+        </div>
+      </article>
+      <article class="env-card">
+        <figure>
+          <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/Br%C3%A9hat_StMichel_Nw.jpg/960px-Br%C3%A9hat_StMichel_Nw.jpg" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/Br%C3%A9hat_StMichel_Nw.jpg/960px-Br%C3%A9hat_StMichel_Nw.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/Br%C3%A9hat_StMichel_Nw.jpg/1920px-Br%C3%A9hat_StMichel_Nw.jpg 1920w" sizes="(max-width:860px) 100vw, 640px" alt="L'archipel de Bréhat vu depuis la chapelle Saint-Michel">
+          <span class="when">25 min + 10 min de bateau</span>
+          <figcaption>Photo <a href="https://commons.wikimedia.org/wiki/File:Br%C3%A9hat_StMichel_Nw.jpg" target="_blank" rel="noopener">JLPC</a>, CC BY-SA 3.0</figcaption>
+        </figure>
+        <div class="txt">
+          <h3>L'île de Bréhat</h3>
+          <p class="sub">L'île aux fleurs, sans voiture</p>
+          <p>Premier site classé de France dès 1907, Bréhat reçoit environ 400 000 visiteurs par an. Le succès est tel que l'île limite l'été l'accès des visiteurs à la journée, autour de 4 500 à 4 700 personnes par jour en semaine.</p>
+          <ul class="env-tags"><li>Tour de l'île à pied</li><li>Phare du Paon</li><li>Chapelle Saint-Michel</li><li>Vélo</li></ul>
+          <div class="env-why"><b>Pour le bien</b>La jauge étale les visites sur toute la saison et pousse à séjourner sur le continent. Depuis la presqu'île, on embarque pour l'île en une demi-heure.</div>
+        </div>
+      </article>
+      <article class="env-card">
+        <figure>
+          <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Phare_de_Ploumanac%27h_04.jpg/960px-Phare_de_Ploumanac%27h_04.jpg" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Phare_de_Ploumanac%27h_04.jpg/960px-Phare_de_Ploumanac%27h_04.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Phare_de_Ploumanac%27h_04.jpg/1920px-Phare_de_Ploumanac%27h_04.jpg 1920w" sizes="(max-width:860px) 100vw, 640px" alt="Le phare de Ploumanac'h au coucher du soleil, sur la Côte de Granit Rose">
+          <span class="when">35 min</span>
+          <figcaption>Photo <a href="https://commons.wikimedia.org/wiki/File:Phare_de_Ploumanac%27h_04.jpg" target="_blank" rel="noopener">Stephan Sprinz</a>, CC BY 4.0</figcaption>
+        </figure>
+        <div class="txt">
+          <h3>La Côte de Granit Rose</h3>
+          <p class="sub">Ploumanac'h et le sentier des douaniers</p>
+          <p>Chaos de granit rose, phare de Ploumanac'h et sentier des douaniers sur le GR34 : Ploumanac'h a été élu Village préféré des Français en 2015, et 903 300 passages y ont été comptés en 2025.</p>
+          <ul class="env-tags"><li>Sentier des douaniers</li><li>Excursions aux Sept-Îles</li><li>Balades à vélo</li><li>Plage de Trestraou</li></ul>
+          <div class="env-why"><b>Pour le bien</b>Une destination de renommée nationale à une demi-heure : Pleubian devient une base plus calme pour rayonner sur tout le Trégor.</div>
+        </div>
+      </article>
+      <article class="env-card">
+        <figure>
+          <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/PAI001.jpg/960px-PAI001.jpg" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/PAI001.jpg/960px-PAI001.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/d/d7/PAI001.jpg 1717w" sizes="(max-width:860px) 100vw, 640px" alt="Bateaux de pêche dans le bassin du port de Paimpol">
+          <span class="when">17 min</span>
+          <figcaption>Photo <a href="https://commons.wikimedia.org/wiki/File:PAI001.jpg" target="_blank" rel="noopener">Brieg</a>, CC BY-SA 3.0</figcaption>
+        </figure>
+        <div class="txt">
+          <h3>Paimpol et son port</h3>
+          <p class="sub">La cité des Islandais</p>
+          <p>D'ici partaient autrefois les navires vers les bancs de morue d'Islande ; le port, devenu port de plaisance, en garde l'âme. Tous les deux ans en août, le Festival du chant de marin y réunit environ 160 000 visiteurs, plus de 160 groupes et 200 bateaux du patrimoine.</p>
+          <ul class="env-tags"><li>Festival du chant de marin</li><li>Abbaye maritime de Beauport</li><li>Port de plaisance</li><li>GR34 en bord de mer</li></ul>
+          <div class="env-why"><b>Pour le bien</b>Prochaine édition du festival du 6 au 8 août 2027, en pleine saison. L'abbaye de Beauport, deux étoiles au Guide Michelin, est à 3 km du port.</div>
+        </div>
+      </article>
+    </div>
+    <p class="env-src">Sources : Région Bretagne (<a href="https://www.bretagne.bzh/app/uploads/5706_Plaq_RNR_Sillon-Talbert_2024_A5-web.pdf" target="_blank" rel="noopener">Sillon de Talbert</a>, <a href="https://www.bretagne.bzh/app/uploads/186-CP-regulation-touristes-Ile-de-Brehat.pdf" target="_blank" rel="noopener">Bréhat</a>), Réserves naturelles de France, FFRandonnée, office de tourisme de Perros-Guirec cité par <a href="https://www.breizh-info.com/2026/08/19/263326/gr34-le-sentier-des-douaniers-victime-de-son-succes/" target="_blank" rel="noopener">Breizh-info</a>, Gendarmerie nationale et Festivals en France (Chant de marin), Tourisme Bretagne, Département des Côtes-d'Armor (Beauport), Rome2rio (temps de trajet). Photos : Wikimedia Commons, sous licences libres, auteurs crédités sur chaque image.</p>
   </div>
 </section>
 
