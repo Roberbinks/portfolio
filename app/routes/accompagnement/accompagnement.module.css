@@ -5,3 +5,36 @@
 .cta {
   margin-top: 32px;
 }
+
+.langs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: var(--spaceL);
+}
+
+.lang {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 48px;
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--text) 25%, transparent);
+  color: var(--textBody);
+  font-size: 14px;
+  font-weight: var(--fontWeightMedium);
+  text-decoration: none;
+  transition: background-color var(--durationS) ease, color var(--durationS) ease;
+
+  &:hover {
+    border-color: var(--primary);
+  }
+
+  &[aria-current='true'] {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: var(--background);
+  }
+}

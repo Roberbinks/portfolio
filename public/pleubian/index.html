@@ -33,6 +33,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 <style>
 .top{padding-top:28px;padding-bottom:18px}
+.langs{float:right;display:flex;gap:4px;margin:0 0 8px 14px}
+.langs button{min-height:44px;min-width:48px;padding:0 12px;border:1px solid var(--line);background:var(--bg);border-radius:999px;font-size:13.5px;font-weight:600;color:var(--mute)}
+.langs button[aria-pressed=true]{background:var(--sea);border-color:var(--sea);color:#fff}
 .top h1{font-size:clamp(32px,4.6vw,50px);color:var(--ink)}
 .top p{max-width:68ch;margin:10px 0 0;color:var(--mute);font-size:17px}
 .top .kick{margin:0 0 8px;font-size:14px;font-weight:600;color:var(--sea);letter-spacing:.02em}
@@ -43,16 +46,17 @@ button{font:inherit;color:inherit;cursor:pointer}
 @media(min-width:601px){.bar .s{display:none}}
 </style>
 <header class="top wrap">
-  <p class="kick">À vendre · 7 place du Château, 22610 Pleubian · Côtes-d'Armor</p>
-  <h1>L'hôtel-restaurant de Pleubian, en 3D</h1>
-  <p>Bar, restaurant, chambres d'hôtes et logement de fonction, au cœur de la presqu'île, entre le Sillon de Talbert, l'île de Bréhat, Paimpol et la Côte de Granit Rose. Choisissez un niveau, faites tourner la maquette et touchez une pièce pour la découvrir. <a href="#autour" style="color:var(--sea);font-weight:600">Découvrir les environs</a></p>
+  <div class="langs" role="group" aria-label="Langue · Language · Yezh"><button data-lang="fr" aria-label="Français" aria-pressed="true">FR</button><button data-lang="en" aria-label="English" aria-pressed="false">EN</button><button data-lang="br" aria-label="Brezhoneg" aria-pressed="false">BZH</button></div>
+  <p data-t="h.kick" class="kick">À vendre · 7 place du Château, 22610 Pleubian · Côtes-d'Armor</p>
+  <h1 data-t="h.title">L'hôtel-restaurant de Pleubian, en 3D</h1>
+  <p data-t="h.lead">Bar, restaurant, chambres d'hôtes et logement de fonction, au cœur de la presqu'île, entre le Sillon de Talbert, l'île de Bréhat, Paimpol et la Côte de Granit Rose. Choisissez un niveau, faites tourner la maquette et touchez une pièce pour la découvrir. <a href="#autour" style="color:var(--sea);font-weight:600">Découvrir les environs</a></p>
   <div class="facts">
-    <div><b>807,5 m²</b>bâtis sur 3 niveaux</div>
-    <div class="fl"><b>393 m²</b>au rez-de-chaussée</div>
-    <div class="fl"><b>249,5 m²</b>au 1er étage</div>
-    <div class="fl"><b>165 m²</b>sous les combles</div>
-    <div><b>5 chambres d'hôtes</b>avec salle d'eau, plus 3 pour le personnel</div>
-    <div><b>Avril à septembre</b>bar, restaurant et chambres</div>
+    <div data-t="f1"><b>807,5 m²</b>bâtis sur 3 niveaux</div>
+    <div data-t="f2" class="fl"><b>393 m²</b>au rez-de-chaussée</div>
+    <div data-t="f3" class="fl"><b>249,5 m²</b>au 1er étage</div>
+    <div data-t="f4" class="fl"><b>165 m²</b>sous les combles</div>
+    <div data-t="f5"><b>5 chambres d'hôtes</b>avec salle d'eau, plus 3 pour le personnel</div>
+    <div data-t="f6"><b>Avril à septembre</b>bar, restaurant et chambres</div>
   </div>
 </header>
 
@@ -79,25 +83,25 @@ button{font:inherit;color:inherit;cursor:pointer}
 <section class="stage" id="maquette">
   <div class="wrap">
     <div>
-      <div class="bar" role="group" aria-label="Vue">
-        <button data-v="ext">Extérieur</button>
-        <button data-v="all"><span class="l">Tous les niveaux</span><span class="s">Tout</span></button>
-        <button data-v="0"><span class="l">Rez-de-chaussée</span><span class="s">RDC</span></button>
-        <button data-v="1"><span class="l">1er étage</span><span class="s">1er</span></button>
-        <button data-v="2"><span class="l">2e étage</span><span class="s">2e</span></button>
+      <div class="bar" role="group" data-ta="aria-label:barlabel" aria-label="Vue">
+        <button data-v="ext" data-t="b.ext">Extérieur</button>
+        <button data-v="all" data-t="b.all"><span class="l">Tous les niveaux</span><span class="s">Tout</span></button>
+        <button data-v="0" data-t="b.0"><span class="l">Rez-de-chaussée</span><span class="s">RDC</span></button>
+        <button data-v="1" data-t="b.1"><span class="l">1er étage</span><span class="s">1er</span></button>
+        <button data-v="2" data-t="b.2"><span class="l">2e étage</span><span class="s">2e</span></button>
         <span class="sep"></span>
-        <button id="furn" aria-pressed="true">Meubles</button>
+        <button id="furn" aria-pressed="true" data-t="b.furn">Meubles</button>
       </div>
       <div id="view"><div id="loading">Chargement de la maquette…</div><div id="labels"></div></div>
       <div class="key">
-        <span style="--c:var(--resto)">Bar et restaurant</span>
-        <span style="--c:var(--serv)">Cuisine et service</span>
-        <span style="--c:var(--ch)">Chambres d'hôtes</span>
-        <span style="--c:var(--staff)">Chambres du personnel</span>
-        <span style="--c:var(--priv)">Logement de fonction</span>
-        <span style="--c:var(--circ)">Circulations et sanitaires</span>
+        <span style="--c:var(--resto)" data-t="k1">Bar et restaurant</span>
+        <span style="--c:var(--serv)" data-t="k2">Cuisine et service</span>
+        <span style="--c:var(--ch)" data-t="k3">Chambres d'hôtes</span>
+        <span style="--c:var(--staff)" data-t="k4">Chambres du personnel</span>
+        <span style="--c:var(--priv)" data-t="k5">Logement de fonction</span>
+        <span style="--c:var(--circ)" data-t="k6">Circulations et sanitaires</span>
       </div>
-      <p class="hint">Faites glisser pour tourner, pincez ou utilisez la molette pour zoomer. Surfaces, cotes et mobilier indicatifs.</p>
+      <p data-t="hint" class="hint">Faites glisser pour tourner, pincez ou utilisez la molette pour zoomer. Surfaces, cotes et mobilier indicatifs.</p>
     </div>
 
 <style>
@@ -158,17 +162,17 @@ button{font:inherit;color:inherit;cursor:pointer}
 </style>
 <section class="env" id="autour">
   <div class="wrap">
-    <p class="kick">Autour du bien</p>
-    <h2>Quatre sites que la France entière vient voir, autour de la place du Château</h2>
-    <p class="lead">Le Sillon de Talbert sur la commune, Paimpol et l'embarcadère de Bréhat à moins d'une demi-heure, la Côte de Granit Rose à 35 minutes : chaque saison, des centaines de milliers de visiteurs passent à portée de la place du Château. Ce sont les clients du bar, de la table et des chambres.</p>
+    <p data-t="e.kick" class="kick">Autour du bien</p>
+    <h2 data-t="e.h2">Quatre sites que la France entière vient voir, autour de la place du Château</h2>
+    <p data-t="e.lead" class="lead">Le Sillon de Talbert sur la commune, Paimpol et l'embarcadère de Bréhat à moins d'une demi-heure, la Côte de Granit Rose à 35 minutes : chaque saison, des centaines de milliers de visiteurs passent à portée de la place du Château. Ce sont les clients du bar, de la table et des chambres.</p>
     <div class="env-stats">
-      <div><b>100 000</b><span>visiteurs par an au Sillon de Talbert</span></div>
-      <div><b>400 000</b><span>visiteurs par an sur l'île de Bréhat</span></div>
-      <div><b>903 300</b><span>passages à Ploumanac'h en 2025</span></div>
-      <div><b>160 000</b><span>visiteurs au Festival du chant de marin de Paimpol</span></div>
+      <div data-t="e.s1"><b>100 000</b><span>visiteurs par an au Sillon de Talbert</span></div>
+      <div data-t="e.s2"><b>400 000</b><span>visiteurs par an sur l'île de Bréhat</span></div>
+      <div data-t="e.s3"><b>903 300</b><span>passages à Ploumanac'h en 2025</span></div>
+      <div data-t="e.s4"><b>160 000</b><span>visiteurs au Festival du chant de marin de Paimpol</span></div>
     </div>
     <div class="env-map">
-      <div class="sc"><svg viewBox="0 0 720 250" role="img" aria-label="Schéma des distances depuis Pleubian : Sillon de Talbert au nord, île de Bréhat à l'est, Paimpol au sud-est, Côte de Granit Rose à l'ouest.">
+      <div class="sc"><svg viewBox="0 0 720 250" role="img" data-ta="aria-label:e.maparia" aria-label="Schéma des distances depuis Pleubian : Sillon de Talbert au nord, île de Bréhat à l'est, Paimpol au sud-est, Côte de Granit Rose à l'ouest.">
         <defs><clipPath id="envclip"><rect width="720" height="250"/></clipPath></defs>
         <g clip-path="url(#envclip)" fill="none" stroke="rgba(255,255,255,.16)" stroke-dasharray="3 6">
           <circle cx="500" cy="95" r="180"/><circle cx="500" cy="95" r="360"/><circle cx="500" cy="95" r="540"/>
@@ -178,76 +182,76 @@ button{font:inherit;color:inherit;cursor:pointer}
           <line x1="500" y1="95" x2="565" y2="34"/><line x1="500" y1="95" x2="660" y2="140"/><line x1="660" y1="140" x2="685" y2="82" stroke-dasharray="4 4"/><line x1="500" y1="95" x2="621" y2="221"/><line x1="500" y1="95" x2="37" y2="118"/>
         </g>
         <g font-family="Inter,sans-serif" font-size="16" fill="#fff" font-weight="600">
-          <circle cx="565" cy="34" r="6" fill="#f0c08a" stroke="none"/><text x="577" y="31">Sillon de Talbert</text>
-          <circle cx="685" cy="82" r="6" fill="#f0c08a" stroke="none"/><text x="612" y="68">Île de Bréhat</text>
-          <circle cx="660" cy="140" r="4" fill="#b8cbc7" stroke="none"/><text x="676" y="160" text-anchor="end" font-size="12.5" font-weight="400" fill="#b8cbc7">Embarcadère de l'Arcouest</text>
-          <circle cx="621" cy="221" r="6" fill="#f0c08a" stroke="none"/><text x="634" y="226">Paimpol</text>
-          <circle cx="37" cy="118" r="6" fill="#f0c08a" stroke="none"/><text x="22" y="146">Ploumanac'h</text><text x="22" y="164" font-size="12.5" font-weight="400" fill="#b8cbc7">Côte de Granit Rose</text>
-          <circle cx="500" cy="95" r="10" fill="#fff" stroke="#f0c08a" stroke-width="3"/><text x="404" y="128">Pleubian, le bien</text>
+          <circle cx="565" cy="34" r="6" fill="#f0c08a" stroke="none"/><text x="577" y="31" data-t="m.sillon">Sillon de Talbert</text>
+          <circle cx="685" cy="82" r="6" fill="#f0c08a" stroke="none"/><text x="612" y="68" data-t="m.brehat">Île de Bréhat</text>
+          <circle cx="660" cy="140" r="4" fill="#b8cbc7" stroke="none"/><text x="676" y="160" text-anchor="end" font-size="12.5" font-weight="400" fill="#b8cbc7" data-t="m.arc">Embarcadère de l'Arcouest</text>
+          <circle cx="621" cy="221" r="6" fill="#f0c08a" stroke="none"/><text x="634" y="226" data-t="m.paimpol">Paimpol</text>
+          <circle cx="37" cy="118" r="6" fill="#f0c08a" stroke="none"/><text x="22" y="146" data-t="m.plou">Ploumanac'h</text><text x="22" y="164" font-size="12.5" font-weight="400" fill="#b8cbc7" data-t="m.cgr">Côte de Granit Rose</text>
+          <circle cx="500" cy="95" r="10" fill="#fff" stroke="#f0c08a" stroke-width="3"/><text x="404" y="128" data-t="m.me">Pleubian, le bien</text>
         </g>
         <g font-family="Inter,sans-serif" font-size="13" fill="#f0c08a"><text x="512" y="60">5 min</text><text x="588" y="118">25 min</text><text x="640" y="104">+10 min</text><text x="530" y="184">17 min</text><text x="250" y="98">35 min</text></g>
       </svg></div>
-      <p>Schéma indicatif, positions à l'échelle depuis Pleubian ; temps de trajet en voiture.</p>
+      <p data-t="e.mapnote">Schéma indicatif, positions à l'échelle depuis Pleubian ; temps de trajet en voiture.</p>
     </div>
     <div class="env-list">
       <article class="env-card">
         <figure>
-          <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Kitesurfer_vor_dem_Sillon_de_Talbert_in_Pleubian_06.jpg/960px-Kitesurfer_vor_dem_Sillon_de_Talbert_in_Pleubian_06.jpg" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Kitesurfer_vor_dem_Sillon_de_Talbert_in_Pleubian_06.jpg/960px-Kitesurfer_vor_dem_Sillon_de_Talbert_in_Pleubian_06.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Kitesurfer_vor_dem_Sillon_de_Talbert_in_Pleubian_06.jpg/1920px-Kitesurfer_vor_dem_Sillon_de_Talbert_in_Pleubian_06.jpg 1920w" sizes="(max-width:860px) 100vw, 640px" alt="Kitesurf devant le Sillon de Talbert, à Pleubian">
-          <span class="when">Sur la commune</span>
-          <figcaption>Photo <a href="https://commons.wikimedia.org/wiki/File:Kitesurfer_vor_dem_Sillon_de_Talbert_in_Pleubian_06.jpg" target="_blank" rel="noopener">JensKunstfreund</a>, CC BY-SA 4.0</figcaption>
+          <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Kitesurfer_vor_dem_Sillon_de_Talbert_in_Pleubian_06.jpg/960px-Kitesurfer_vor_dem_Sillon_de_Talbert_in_Pleubian_06.jpg" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Kitesurfer_vor_dem_Sillon_de_Talbert_in_Pleubian_06.jpg/960px-Kitesurfer_vor_dem_Sillon_de_Talbert_in_Pleubian_06.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Kitesurfer_vor_dem_Sillon_de_Talbert_in_Pleubian_06.jpg/1920px-Kitesurfer_vor_dem_Sillon_de_Talbert_in_Pleubian_06.jpg 1920w" sizes="(max-width:860px) 100vw, 640px" data-ta="alt:c1.alt" alt="Kitesurf devant le Sillon de Talbert, à Pleubian">
+          <span data-t="c1.when" class="when">Sur la commune</span>
+          <figcaption><span data-t="ph">Photo</span> <a href="https://commons.wikimedia.org/wiki/File:Kitesurfer_vor_dem_Sillon_de_Talbert_in_Pleubian_06.jpg" target="_blank" rel="noopener">JensKunstfreund</a>, CC BY-SA 4.0</figcaption>
         </figure>
         <div class="txt">
-          <h3>Le Sillon de Talbert</h3>
-          <p class="sub">Réserve naturelle régionale, à Pleubian</p>
-          <p>La plus grande flèche de galets de France s'avance sur 3,2 km dans la mer, au bout de la presqu'île. Classée réserve naturelle régionale depuis 2006, elle attire près de 100 000 visiteurs chaque année.</p>
-          <ul class="env-tags"><li>Randonnée sur le cordon</li><li>Kitesurf</li><li>Observation des oiseaux</li><li>Sorties guidées par la réserve</li></ul>
-          <div class="env-why"><b>Pour le bien</b>Ces visiteurs passent par le bourg : ce sont les clients naturels du bar et de la table du midi, et une première raison de rester dormir.</div>
+          <h3 data-t="c1.h3">Le Sillon de Talbert</h3>
+          <p data-t="c1.sub" class="sub">Réserve naturelle régionale, à Pleubian</p>
+          <p data-t="c1.p">La plus grande flèche de galets de France s'avance sur 3,2 km dans la mer, au bout de la presqu'île. Classée réserve naturelle régionale depuis 2006, elle attire près de 100 000 visiteurs chaque année.</p>
+          <ul data-t="c1.tags" class="env-tags"><li>Randonnée sur le cordon</li><li>Kitesurf</li><li>Observation des oiseaux</li><li>Sorties guidées par la réserve</li></ul>
+          <div data-t="c1.why" class="env-why"><b>Pour le bien</b>Ces visiteurs passent par le bourg : ce sont les clients naturels du bar et de la table du midi, et une première raison de rester dormir.</div>
         </div>
       </article>
       <article class="env-card">
         <figure>
-          <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/Br%C3%A9hat_StMichel_Nw.jpg/960px-Br%C3%A9hat_StMichel_Nw.jpg" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/Br%C3%A9hat_StMichel_Nw.jpg/960px-Br%C3%A9hat_StMichel_Nw.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/Br%C3%A9hat_StMichel_Nw.jpg/1920px-Br%C3%A9hat_StMichel_Nw.jpg 1920w" sizes="(max-width:860px) 100vw, 640px" alt="L'archipel de Bréhat vu depuis la chapelle Saint-Michel">
-          <span class="when">25 min + 10 min de bateau</span>
-          <figcaption>Photo <a href="https://commons.wikimedia.org/wiki/File:Br%C3%A9hat_StMichel_Nw.jpg" target="_blank" rel="noopener">JLPC</a>, CC BY-SA 3.0</figcaption>
+          <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/Br%C3%A9hat_StMichel_Nw.jpg/960px-Br%C3%A9hat_StMichel_Nw.jpg" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/Br%C3%A9hat_StMichel_Nw.jpg/960px-Br%C3%A9hat_StMichel_Nw.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/Br%C3%A9hat_StMichel_Nw.jpg/1920px-Br%C3%A9hat_StMichel_Nw.jpg 1920w" sizes="(max-width:860px) 100vw, 640px" data-ta="alt:c2.alt" alt="L'archipel de Bréhat vu depuis la chapelle Saint-Michel">
+          <span data-t="c2.when" class="when">25 min + 10 min de bateau</span>
+          <figcaption><span data-t="ph">Photo</span> <a href="https://commons.wikimedia.org/wiki/File:Br%C3%A9hat_StMichel_Nw.jpg" target="_blank" rel="noopener">JLPC</a>, CC BY-SA 3.0</figcaption>
         </figure>
         <div class="txt">
-          <h3>L'île de Bréhat</h3>
-          <p class="sub">L'île aux fleurs, sans voiture</p>
-          <p>Premier site classé de France dès 1907, Bréhat reçoit environ 400 000 visiteurs par an. Le succès est tel que l'île limite l'été l'accès des visiteurs à la journée, autour de 4 500 à 4 700 personnes par jour en semaine.</p>
-          <ul class="env-tags"><li>Tour de l'île à pied</li><li>Phare du Paon</li><li>Chapelle Saint-Michel</li><li>Vélo</li></ul>
-          <div class="env-why"><b>Pour le bien</b>La jauge étale les visites sur toute la saison et pousse à séjourner sur le continent. Depuis la presqu'île, on embarque pour l'île en une demi-heure.</div>
+          <h3 data-t="c2.h3">L'île de Bréhat</h3>
+          <p data-t="c2.sub" class="sub">L'île aux fleurs, sans voiture</p>
+          <p data-t="c2.p">Premier site classé de France dès 1907, Bréhat reçoit environ 400 000 visiteurs par an. Le succès est tel que l'île limite l'été l'accès des visiteurs à la journée, autour de 4 500 à 4 700 personnes par jour en semaine.</p>
+          <ul data-t="c2.tags" class="env-tags"><li>Tour de l'île à pied</li><li>Phare du Paon</li><li>Chapelle Saint-Michel</li><li>Vélo</li></ul>
+          <div data-t="c2.why" class="env-why"><b>Pour le bien</b>La jauge étale les visites sur toute la saison et pousse à séjourner sur le continent. Depuis la presqu'île, on embarque pour l'île en une demi-heure.</div>
         </div>
       </article>
       <article class="env-card">
         <figure>
-          <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Phare_de_Ploumanac%27h_04.jpg/960px-Phare_de_Ploumanac%27h_04.jpg" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Phare_de_Ploumanac%27h_04.jpg/960px-Phare_de_Ploumanac%27h_04.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Phare_de_Ploumanac%27h_04.jpg/1920px-Phare_de_Ploumanac%27h_04.jpg 1920w" sizes="(max-width:860px) 100vw, 640px" alt="Le phare de Ploumanac'h au coucher du soleil, sur la Côte de Granit Rose">
-          <span class="when">35 min</span>
-          <figcaption>Photo <a href="https://commons.wikimedia.org/wiki/File:Phare_de_Ploumanac%27h_04.jpg" target="_blank" rel="noopener">Stephan Sprinz</a>, CC BY 4.0</figcaption>
+          <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Phare_de_Ploumanac%27h_04.jpg/960px-Phare_de_Ploumanac%27h_04.jpg" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Phare_de_Ploumanac%27h_04.jpg/960px-Phare_de_Ploumanac%27h_04.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Phare_de_Ploumanac%27h_04.jpg/1920px-Phare_de_Ploumanac%27h_04.jpg 1920w" sizes="(max-width:860px) 100vw, 640px" data-ta="alt:c3.alt" alt="Le phare de Ploumanac'h au coucher du soleil, sur la Côte de Granit Rose">
+          <span data-t="c3.when" class="when">35 min</span>
+          <figcaption><span data-t="ph">Photo</span> <a href="https://commons.wikimedia.org/wiki/File:Phare_de_Ploumanac%27h_04.jpg" target="_blank" rel="noopener">Stephan Sprinz</a>, CC BY 4.0</figcaption>
         </figure>
         <div class="txt">
-          <h3>La Côte de Granit Rose</h3>
-          <p class="sub">Ploumanac'h et le sentier des douaniers</p>
-          <p>Chaos de granit rose, phare de Ploumanac'h et sentier des douaniers sur le GR34 : Ploumanac'h a été élu Village préféré des Français en 2015, et 903 300 passages y ont été comptés en 2025.</p>
-          <ul class="env-tags"><li>Sentier des douaniers</li><li>Excursions aux Sept-Îles</li><li>Balades à vélo</li><li>Plage de Trestraou</li></ul>
-          <div class="env-why"><b>Pour le bien</b>Une destination de renommée nationale à une demi-heure : Pleubian devient une base plus calme pour rayonner sur tout le Trégor.</div>
+          <h3 data-t="c3.h3">La Côte de Granit Rose</h3>
+          <p data-t="c3.sub" class="sub">Ploumanac'h et le sentier des douaniers</p>
+          <p data-t="c3.p">Chaos de granit rose, phare de Ploumanac'h et sentier des douaniers sur le GR34 : Ploumanac'h a été élu Village préféré des Français en 2015, et 903 300 passages y ont été comptés en 2025.</p>
+          <ul data-t="c3.tags" class="env-tags"><li>Sentier des douaniers</li><li>Excursions aux Sept-Îles</li><li>Balades à vélo</li><li>Plage de Trestraou</li></ul>
+          <div data-t="c3.why" class="env-why"><b>Pour le bien</b>Une destination de renommée nationale à une demi-heure : Pleubian devient une base plus calme pour rayonner sur tout le Trégor.</div>
         </div>
       </article>
       <article class="env-card">
         <figure>
-          <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/PAI001.jpg/960px-PAI001.jpg" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/PAI001.jpg/960px-PAI001.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/d/d7/PAI001.jpg 1717w" sizes="(max-width:860px) 100vw, 640px" alt="Bateaux de pêche dans le bassin du port de Paimpol">
-          <span class="when">17 min</span>
-          <figcaption>Photo <a href="https://commons.wikimedia.org/wiki/File:PAI001.jpg" target="_blank" rel="noopener">Brieg</a>, CC BY-SA 3.0</figcaption>
+          <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/PAI001.jpg/960px-PAI001.jpg" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/PAI001.jpg/960px-PAI001.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/d/d7/PAI001.jpg 1717w" sizes="(max-width:860px) 100vw, 640px" data-ta="alt:c4.alt" alt="Bateaux de pêche dans le bassin du port de Paimpol">
+          <span data-t="c4.when" class="when">17 min</span>
+          <figcaption><span data-t="ph">Photo</span> <a href="https://commons.wikimedia.org/wiki/File:PAI001.jpg" target="_blank" rel="noopener">Brieg</a>, CC BY-SA 3.0</figcaption>
         </figure>
         <div class="txt">
-          <h3>Paimpol et son port</h3>
-          <p class="sub">La cité des Islandais</p>
-          <p>D'ici partaient autrefois les navires vers les bancs de morue d'Islande ; le port, devenu port de plaisance, en garde l'âme. Tous les deux ans en août, le Festival du chant de marin y réunit environ 160 000 visiteurs, plus de 160 groupes et 200 bateaux du patrimoine.</p>
-          <ul class="env-tags"><li>Festival du chant de marin</li><li>Abbaye maritime de Beauport</li><li>Port de plaisance</li><li>GR34 en bord de mer</li></ul>
-          <div class="env-why"><b>Pour le bien</b>Prochaine édition du festival du 6 au 8 août 2027, en pleine saison. L'abbaye de Beauport, deux étoiles au Guide Michelin, est aux portes de la ville.</div>
+          <h3 data-t="c4.h3">Paimpol et son port</h3>
+          <p data-t="c4.sub" class="sub">La cité des Islandais</p>
+          <p data-t="c4.p">D'ici partaient autrefois les navires vers les bancs de morue d'Islande ; le port, devenu port de plaisance, en garde l'âme. Tous les deux ans en août, le Festival du chant de marin y réunit environ 160 000 visiteurs, plus de 160 groupes et 200 bateaux du patrimoine.</p>
+          <ul data-t="c4.tags" class="env-tags"><li>Festival du chant de marin</li><li>Abbaye maritime de Beauport</li><li>Port de plaisance</li><li>GR34 en bord de mer</li></ul>
+          <div data-t="c4.why" class="env-why"><b>Pour le bien</b>Prochaine édition du festival du 6 au 8 août 2027, en pleine saison. L'abbaye de Beauport, deux étoiles au Guide Michelin, est aux portes de la ville.</div>
         </div>
       </article>
     </div>
-    <p class="env-src">Sources : Région Bretagne (<a href="https://www.bretagne.bzh/app/uploads/5706_Plaq_RNR_Sillon-Talbert_2024_A5-web.pdf" target="_blank" rel="noopener">Sillon de Talbert</a>, <a href="https://www.bretagne.bzh/app/uploads/186-CP-regulation-touristes-Ile-de-Brehat.pdf" target="_blank" rel="noopener">Bréhat</a>), Réserves naturelles de France, FFRandonnée, office de tourisme de Perros-Guirec cité par <a href="https://www.breizh-info.com/2026/08/19/263326/gr34-le-sentier-des-douaniers-victime-de-son-succes/" target="_blank" rel="noopener">Breizh-info</a>, Gendarmerie nationale et Festivals en France (Chant de marin), Tourisme Bretagne, Département des Côtes-d'Armor (Beauport), Rome2rio (temps de trajet). Photos : Wikimedia Commons, sous licences libres, auteurs crédités sur chaque image.</p>
+    <p data-t="e.src" class="env-src">Sources : Région Bretagne (<a href="https://www.bretagne.bzh/app/uploads/5706_Plaq_RNR_Sillon-Talbert_2024_A5-web.pdf" target="_blank" rel="noopener">Sillon de Talbert</a>, <a href="https://www.bretagne.bzh/app/uploads/186-CP-regulation-touristes-Ile-de-Brehat.pdf" target="_blank" rel="noopener">Bréhat</a>), Réserves naturelles de France, FFRandonnée, office de tourisme de Perros-Guirec cité par <a href="https://www.breizh-info.com/2026/08/19/263326/gr34-le-sentier-des-douaniers-victime-de-son-succes/" target="_blank" rel="noopener">Breizh-info</a>, Gendarmerie nationale et Festivals en France (Chant de marin), Tourisme Bretagne, Département des Côtes-d'Armor (Beauport), Rome2rio (temps de trajet). Photos : Wikimedia Commons, sous licences libres, auteurs crédités sur chaque image.</p>
   </div>
 </section>
 
@@ -268,8 +272,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .card em{display:block;font-style:normal;font-weight:400;color:var(--mute);font-size:13px}
 </style>
 <section class="rooms wrap" id="pieces">
-  <h2>Pièce par pièce</h2>
-  <p class="lead">Chaque pièce des plans, avec ce que montrent les vidéos. Les surfaces sont mesurées sur les plans à l'échelle 1:100 ; les pièces sans photo sont présentées d'après le plan.</p>
+  <h2 data-t="r.h2">Pièce par pièce</h2>
+  <p data-t="r.lead" class="lead">Chaque pièce des plans, avec ce que montrent les vidéos. Les surfaces sont mesurées sur les plans à l'échelle 1:100 ; les pièces sans photo sont présentées d'après le plan.</p>
   <div id="list"></div>
 </section>
 
@@ -288,26 +292,26 @@ button{font:inherit;color:inherit;cursor:pointer}
 <section class="story" id="histoire">
   <div class="wrap">
     <div>
-      <h2>Ce que racontent les lieux</h2>
+      <h2 data-t="st.h2a">Ce que racontent les lieux</h2>
       <ul class="tl">
-        <li><b>2005</b><span>Reprise de l'ancien hôtel du village, fermé depuis plus de dix ans : deux salles de restauration, un bar, des chambres avec simple lavabo et un grenier.</span></li>
-        <li><b>2005 à 2010</b><span>Rénovation complète : une salle d'eau dans chaque chambre, les combles aménagés, électricité, gaz et eau refaits, alarmes.</span></li>
-        <li><b>Juillet 2010</b><span>Ouverture, après le passage de la commission de sécurité (préfecture et pompiers).</span></li>
-        <li><b>Covid</b><span>Une salle est aménagée pour la restauration rapide ; elle est aujourd'hui disponible pour un nouveau projet.</span></li>
-        <li><b>Aujourd'hui</b><span>Bar, restaurant et chambres ouvrent d'avril à septembre. Fermeture l'hiver.</span></li>
+        <li data-t="st.t1"><b>2005</b><span>Reprise de l'ancien hôtel du village, fermé depuis plus de dix ans : deux salles de restauration, un bar, des chambres avec simple lavabo et un grenier.</span></li>
+        <li data-t="st.t2"><b>2005 à 2010</b><span>Rénovation complète : une salle d'eau dans chaque chambre, les combles aménagés, électricité, gaz et eau refaits, alarmes.</span></li>
+        <li data-t="st.t3"><b>Juillet 2010</b><span>Ouverture, après le passage de la commission de sécurité (préfecture et pompiers).</span></li>
+        <li data-t="st.t4"><b>Covid</b><span>Une salle est aménagée pour la restauration rapide ; elle est aujourd'hui disponible pour un nouveau projet.</span></li>
+        <li data-t="st.t5"><b>Aujourd'hui</b><span>Bar, restaurant et chambres ouvrent d'avril à septembre. Fermeture l'hiver.</span></li>
       </ul>
     </div>
     <div>
-      <h2>« Chaque matière ici vient de quelque part »</h2>
+      <h2 data-t="st.h2b">« Chaque matière ici vient de quelque part »</h2>
       <ul class="mat">
-        <li>Un sol récupéré dans les coursives du Théâtre national de l'Odéon, à Paris, reposé au rez-de-chaussée.</li>
-        <li>Des chaînages en granit du pays autour de la salle de restauration rapide.</li>
-        <li>Un plafond en dôme peint façon ciel, avec des lanternes de rue, dans la grande salle.</li>
-        <li>La pierre apparente de l'entrée et des niches de pierre dans les couloirs des chambres.</li>
-        <li>Une cuisine professionnelle complète, dont le matériel reste sur place.</li>
+        <li data-t="st.m1">Un sol récupéré dans les coursives du Théâtre national de l'Odéon, à Paris, reposé au rez-de-chaussée.</li>
+        <li data-t="st.m2">Des chaînages en granit du pays autour de la salle de restauration rapide.</li>
+        <li data-t="st.m3">Un plafond en dôme peint façon ciel, avec des lanternes de rue, dans la grande salle.</li>
+        <li data-t="st.m4">La pierre apparente de l'entrée et des niches de pierre dans les couloirs des chambres.</li>
+        <li data-t="st.m5">Une cuisine professionnelle complète, dont le matériel reste sur place.</li>
       </ul>
-      <p>Autour, le GR34 fait le tour de la presqu'île et amène beaucoup de randonneurs. L'été, la propriétaire dit refuser trois à quatre demandes par jour faute de place.</p>
-      <p class="note">Propos des propriétaires recueillis lors de la visite.</p>
+      <p data-t="st.p">Autour, le GR34 fait le tour de la presqu'île et amène beaucoup de randonneurs. L'été, la propriétaire dit refuser trois à quatre demandes par jour faute de place.</p>
+      <p data-t="st.note" class="note">Propos des propriétaires recueillis lors de la visite.</p>
     </div>
   </div>
 </section>
@@ -322,12 +326,40 @@ button{font:inherit;color:inherit;cursor:pointer}
 .src2 ul{margin:6px 0 0;padding-left:20px}
 </style>
 <section class="check wrap" id="contact">
-  <h2>Visiter ou en savoir plus</h2>
-  <p class="lead2">Pour organiser une visite sur place ou recevoir les plans et le dossier du bien :</p>
-  <p class="who"><b>Yassine Salah</b><a href="tel:+33769570050">07 69 57 00 50</a></p>
-  <div class="src2">Document de présentation non contractuel. Maquette reconstituée d'après les plans d'après travaux et une visite filmée en décembre 2026 : surfaces, cotes et mobilier sont indicatifs. Les photos sont extraites de la vidéo de visite.</div>
+  <h2 data-t="c.h2">Visiter ou en savoir plus</h2>
+  <p data-t="c.lead" class="lead2">Pour organiser une visite sur place ou recevoir les plans et le dossier du bien :</p>
+  <p class="who"><b>Yassine Salah</b><a href="tel:+33769570050" data-t="c.tel">07 69 57 00 50</a></p>
+  <div data-t="c.src" class="src2">Document de présentation non contractuel. Maquette reconstituée d'après les plans d'après travaux et une visite filmée en décembre 2026 : surfaces, cotes et mobilier sont indicatifs. Les photos sont extraites de la vidéo de visite.</div>
 </section>
 
+<script src="js/i18n.js"></script>
+<script>
+(function () {
+  var I = window.PLEUBIAN_I18N || {}, LANGS = ["fr", "en", "br"], md = document.querySelector('meta[name="description"]');
+  var FR = { t: {}, a: {}, title: document.title, desc: md ? md.content : "" };
+  document.querySelectorAll("[data-t]").forEach(function (el) { if (!(el.dataset.t in FR.t)) FR.t[el.dataset.t] = el.innerHTML; });
+  document.querySelectorAll("[data-ta]").forEach(function (el) { var p = el.dataset.ta.split(":"); FR.a[p[1]] = el.getAttribute(p[0]); });
+  function pick() {
+    var q = null; try { q = new URLSearchParams(location.search).get("lang"); } catch (e) {}
+    if (LANGS.indexOf(q) >= 0) return q;
+    try { var s = localStorage.getItem("pleubian-lang"); if (LANGS.indexOf(s) >= 0) return s; } catch (e) {}
+    var nl = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || "fr"];
+    for (var i = 0; i < nl.length; i++) { var c = String(nl[i]).toLowerCase().slice(0, 2); if (LANGS.indexOf(c) >= 0) return c; }
+    return "en";
+  }
+  function applyStatic(l) {
+    var D = l === "fr" ? null : I[l];
+    document.documentElement.lang = l;
+    document.querySelectorAll("[data-t]").forEach(function (el) { var v = D ? D.t[el.dataset.t] : FR.t[el.dataset.t]; if (v != null && el.innerHTML !== v) el.innerHTML = v; });
+    document.querySelectorAll("[data-ta]").forEach(function (el) { var p = el.dataset.ta.split(":"), v = D ? D.a[p[1]] : FR.a[p[1]]; if (v != null) el.setAttribute(p[0], v); });
+    document.title = D ? D.title : FR.title; if (md) md.content = D ? D.desc : FR.desc;
+    document.querySelectorAll(".langs [data-lang]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.lang === l)); });
+  }
+  var L = pick(); if (L !== "fr" && !I[L]) L = "fr";
+  applyStatic(L);
+  window.PLEUBIAN_LANG = { lang: L, applyStatic: applyStatic };
+})();
+</script>
 <script src="js/three.min.js"></script>
 <script src="js/OrbitControls.js"></script>
 <script>
@@ -398,15 +430,35 @@ const ORDER = ROOMS.filter(r => !r.nolist);
 const area = r => Math.round(r.r.reduce((s, q) => s + (q[2] - q[0]) * (q[3] - q[1]), 0));
 const esc = s => String(s).replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
 
+/* ---------- langues ---------- */
+const I18N = window.PLEUBIAN_I18N || {}, PL = window.PLEUBIAN_LANG || { lang: "fr", applyStatic: () => {} };
+const UI_FR = {"ext": " · extérieur", "plans": "d'après les plans", "know": "À savoir", "staffNote": "Les trois chambres des combles sont réservées au personnel : elles ne comptent pas parmi les chambres d'hôtes.", "tapRoom": "Touchez une pièce pour voir sa fiche.", "brief": "Le bien en bref", "briefMeta": "Hôtel-restaurant « Chez Brigitte et Staff », aujourd'hui exploité en bar, restaurant et chambres d'hôtes", "briefP": "Au rez-de-chaussée, le bar et deux salles de restaurant donnent sur la place, avec la cuisine professionnelle à l'arrière. Les étages réunissent cinq chambres d'hôtes avec salle d'eau, trois chambres pour le personnel sous les combles et un grand logement de fonction sur deux niveaux, compris dans la vente.", "strike": "Ce qui frappe à la visite", "strikeP": "Des matériaux qui ont une histoire, une rénovation complète menée de 2005 à 2010 et un équipement professionnel laissé sur place.", "tapAny": "Touchez une pièce sur la maquette ou dans la liste.", "annex": "Annexe hors vente", "seen": "Ce qu'on voit", "said": "Le mot de la propriétaire", "imgsrc": "Images extraites de la visite filmée. ", "areaNote": "Surface indicative, mesurée sur plan.", "prev": "Pièce précédente", "next": "Pièce suivante", "nogl": "La vue 3D n'a pas pu s'ouvrir sur cet appareil (WebGL indisponible). Toutes les pièces restent consultables dans la liste ci-dessous.", "place": "Place du Château", "neigh": "Maison voisine", "lvs": ["RDC", "1er", "2e"]};
+Object.values(CAT).forEach(c => c.fr = c.n);
+LV.forEach(x => x.fr = { n: x.n, a: x.a, d: x.d });
+ROOMS.forEach(r => r.fr = { n: r.n, seen: r.seen, said: r.said });
+let lang = "fr", relabel = () => {};
+const T = k => { const D = I18N[lang]; return D && D.ui && D.ui[k] != null ? D.ui[k] : UI_FR[k]; };
+function setData(l) {
+  if (l !== "fr" && !I18N[l]) l = "fr";
+  lang = l; const D = l === "fr" ? null : I18N[l];
+  Object.entries(CAT).forEach(([k, c]) => c.n = (D && D.cat[k]) || c.fr);
+  LV.forEach((x, i) => Object.assign(x, x.fr, D ? D.lv[i] : null));
+  ROOMS.forEach(r => { const o = (D && D.rooms[r.id]) || {}; r.n = o.n || r.fr.n; r.seen = o.seen || r.fr.seen; r.said = r.fr.said ? (o.said || r.fr.said) : undefined; r.s = o.s; });
+}
+setData(PL.lang);
+
 /* ---------- list ---------- */
 const list = document.getElementById("list");
+function renderList() {
 const groups = [[0, LV[0].n, LV[0].a], [1, LV[1].n, LV[1].a], [2, LV[2].n, LV[2].a]];
 list.innerHTML = groups.map(([g, n, a]) => {
   const rs = ORDER.filter(r => g === "a" ? r.annex : (r.l === g && !r.annex));
-  const sz = r => r.aTxt || (area(r) + " m²" + (r.c === "ext" ? " · extérieur" : ""));
+  const sz = r => r.aTxt || (area(r) + " m²" + (r.c === "ext" ? T("ext") : ""));
   const withImg = rs.filter(r => r.img), noImg = rs.filter(r => !r.img);
   return `<h3 class="lvl">${esc(n)}<small>${esc(a)}</small></h3><div class="grid">` + withImg.map(r => `<button class="card" data-id="${r.id}"><img loading="lazy" src="img/t/${r.img[0]}.jpg" alt=""><span>${esc(r.n)}<em>${esc(sz(r))}</em></span></button>`).join("") + `</div>` + (noImg.length ? `<div class="chips">` + noImg.map(r => `<button class="card" data-id="${r.id}" style="--c:${CAT[r.c].c}">${esc(r.n)}<em>${esc(sz(r))}</em></button>`).join("") + `</div>` : "");
 }).join("");
+}
+renderList();
 
 /* ---------- panel ---------- */
 const panel = document.getElementById("panel");
@@ -414,8 +466,8 @@ let cur = null, view = "all";
 function overview() {
   const l = typeof view === "number" ? LV[view] : null;
   panel.innerHTML = l
-    ? `<h2>${esc(l.n)}</h2><p class="meta">${esc(l.a)} d'après les plans</p><p>${esc(l.d)}</p>${view === 2 ? `<h3>À savoir</h3><p>Les trois chambres des combles sont réservées au personnel : elles ne comptent pas parmi les chambres d'hôtes.</p>` : ""}<p class="src">Touchez une pièce pour voir sa fiche.</p>`
-    : `<h2>Le bien en bref</h2><p class="meta">Hôtel-restaurant « Chez Brigitte et Staff », aujourd'hui exploité en bar, restaurant et chambres d'hôtes</p><p>Au rez-de-chaussée, le bar et deux salles de restaurant donnent sur la place, avec la cuisine professionnelle à l'arrière. Les étages réunissent cinq chambres d'hôtes avec salle d'eau, trois chambres pour le personnel sous les combles et un grand logement de fonction sur deux niveaux, compris dans la vente.</p><h3>Ce qui frappe à la visite</h3><p>Des matériaux qui ont une histoire, une rénovation complète menée de 2005 à 2010 et un équipement professionnel laissé sur place.</p><p class="src">Touchez une pièce sur la maquette ou dans la liste.</p>`;
+    ? `<h2>${esc(l.n)}</h2><p class="meta">${esc(l.a)} ${esc(T("plans"))}</p><p>${esc(l.d)}</p>${view === 2 ? `<h3>${esc(T("know"))}</h3><p>${esc(T("staffNote"))}</p>` : ""}<p class="src">${esc(T("tapRoom"))}</p>`
+    : `<h2>${esc(T("brief"))}</h2><p class="meta">${esc(T("briefMeta"))}</p><p>${esc(T("briefP"))}</p><h3>${esc(T("strike"))}</h3><p>${esc(T("strikeP"))}</p><p class="src">${esc(T("tapAny"))}</p>`;
 }
 function show(r) {
   cur = r;
@@ -423,11 +475,11 @@ function show(r) {
   panel.innerHTML = `${imgs.length ? `<div class="gal${imgs.length === 1 ? " one" : ""}">${imgs.map(i => `<img src="img/${i}.jpg" alt="${esc(r.n)}" decoding="async">`).join("")}</div>` : ""}
     <span class="chip" style="--c:${CAT[r.c].c}">${esc(CAT[r.c].n)}</span>
     <h2 style="margin-top:8px">${esc(r.n)}</h2>
-    <p class="meta">${r.annex ? "Annexe hors vente" : esc(LV[r.l].n)} · ${esc(r.aTxt || "≈ " + area(r) + " m²")}</p>
-    <h3>Ce qu'on voit</h3><p>${esc(r.seen)}</p>
-    ${r.said ? `<h3>Le mot de la propriétaire</h3><p class="said">${esc(r.said)}</p>` : ""}
-    <p class="src">${r.img ? "Images extraites de la visite filmée. " : ""}Surface indicative, mesurée sur plan.</p>
-    <div class="nav"><button data-step="-1">Pièce précédente</button><button data-step="1">Pièce suivante</button></div>`;
+    <p class="meta">${r.annex ? esc(T("annex")) : esc(LV[r.l].n)} · ${esc(r.aTxt || "≈ " + area(r) + " m²")}</p>
+    <h3>${esc(T("seen"))}</h3><p>${esc(r.seen)}</p>
+    ${r.said ? `<h3>${esc(T("said"))}</h3><p class="said">${esc(r.said)}</p>` : ""}
+    <p class="src">${r.img ? esc(T("imgsrc")) : ""}${esc(T("areaNote"))}</p>
+    <div class="nav"><button data-step="-1">${esc(T("prev"))}</button><button data-step="1">${esc(T("next"))}</button></div>`;
 }
 panel.addEventListener("click", e => {
   const b = e.target.closest("[data-step]"); if (!b || !cur) return;
@@ -446,7 +498,8 @@ let select = (r) => show(r);
 let renderer = null;
 if (window.THREE) { try { renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true }); } catch (e) { renderer = null; } }
 if (!renderer) {
-  document.getElementById("loading").textContent = "La vue 3D n'a pas pu s'ouvrir sur cet appareil (WebGL indisponible). Toutes les pièces restent consultables dans la liste ci-dessous.";
+  document.getElementById("loading").textContent = T("nogl");
+  relabel = () => { const el = document.getElementById("loading"); if (el) el.textContent = T("nogl"); };
   document.querySelector(".bar").style.display = "none";
   overview();
 }
@@ -676,6 +729,14 @@ else {
     0: [[6, 36, 16], [13.5, 0, -10]], 1: [[6, 30, 13], [11, 3.3, -6]], 2: [[6, 30, 12.5], [11, 6.3, -6.3]]
   };
   let tCam = null, tTgt = null;
+  function makeLabels(v) {
+    clearLabels();
+    if (v === "ext") { lab(T("place"), new THREE.Vector3(6, 0.3, -6.5), "ghost"); lab(T("neigh"), new THREE.Vector3(24.7, 6.8, 2.8), "ghost"); }
+    else if (v === "all") LV.forEach((l, i) => lab(`${T("lvs")[i]} · ${l.a}`, new THREE.Vector3(i === 2 ? 21.6 : 25, i * 7.2 + 0.9, i === 2 ? 3 : 0.4), "big"));
+    else ROOMS.filter(r => r.l === v && !r.annex && r.c !== "hors" && area(r) >= (box.clientWidth < 600 ? 11 : 5)).forEach(r => lab(short(r), r.anchor.clone().setY(LV[v].y + 1.4), "", r));
+    if (annexG.visible) ROOMS.filter(r => r.annex).forEach(r => lab(r.n, r.anchor.clone(), "ghost", r));
+  }
+  relabel = () => { makeLabels(view); highlight(); };
   function setView(v) {
     view = v;
     document.querySelectorAll(".bar [data-v]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.v === String(v))));
@@ -691,16 +752,12 @@ else {
     let f = port ? Math.min(1.6, Math.max(0.9, 0.8 / asp)) : Math.min(2.3, Math.max(1, 1.3 / asp));
     if (!port && asp < 0.9) { f = Math.min(f, v === "ext" ? 1.7 : 1.5); tTgt.x += 1.5; }
     tCam.sub(tTgt).multiplyScalar(f).add(tTgt);
-    clearLabels();
-    if (v === "ext") { lab("Place du Château", new THREE.Vector3(6, 0.3, -6.5), "ghost"); lab("Maison voisine", new THREE.Vector3(24.7, 6.8, 2.8), "ghost"); }
-    else if (ex) LV.forEach((l, i) => lab(`${["RDC", "1er", "2e"][i]} · ${l.a}`, new THREE.Vector3(i === 2 ? 21.6 : 25, i * 7.2 + 0.9, i === 2 ? 3 : 0.4), "big"));
-    else ROOMS.filter(r => r.l === v && !r.annex && r.c !== "hors" && area(r) >= (box.clientWidth < 600 ? 11 : 5)).forEach(r => lab(short(r.n), r.anchor.clone().setY(LV[v].y + 1.4), "", r));
-    if (annexG.visible) ROOMS.filter(r => r.annex).forEach(r => lab(r.n, r.anchor.clone(), "ghost", r));
+    makeLabels(v);
     if (!cur || (typeof v === "number" && cur.l !== v) ) { cur = null; overview(); }
     highlight();
   }
   const SHORT = { "Chambre du personnel (CH6)": "Personnel CH6", "Chambre du personnel (CH7)": "Personnel CH7", "Chambre du personnel (CH8)": "Personnel CH8", "Sanitaires public et personnel": "Sanitaires", "Salle des banquettes et du billard": "Salle du billard", "Salle de restauration rapide": "Restauration rapide", "Réserve et arrière-cuisine": "Réserve", "Cuisine professionnelle": "Cuisine", "Grande salle du dôme": "Salle du dôme", "Passage vers la cuisine": "Passage", "Plonge et laverie": "Plonge", "Couloir des chambres": "Couloir", "Couloir et escalier des combles": "Couloir", "Logement : séjour et cuisine": "Logement : séjour", "Logement : salle de bains balnéo": "Balnéo", "Logement : chambre parentale": "Chambre parentale", "Logement : bureau sous combles": "Bureau", "Logement : salle d'eau": "Salle d'eau", "Logement : salle de bains": "Salle de bains", "Logement : chambre et WC": "Chambre", "Logement : chambre": "Chambre" };
-  const short = n => SHORT[n] || n;
+  const short = r => lang === "fr" ? (SHORT[r.n] || r.n) : (r.s || r.n);
   let annexOn = false, furnOn = true;
   document.getElementById("furn").addEventListener("click", e => { furnOn = !furnOn; e.currentTarget.setAttribute("aria-pressed", String(furnOn)); FURN.forEach((f, i) => f.visible = furnOn && !(typeof view === "number" && i < view)); });
   document.querySelectorAll(".bar [data-v]").forEach(b => b.addEventListener("click", () => { const v = b.dataset.v; setView(isNaN(+v) ? v : +v); }));
@@ -746,6 +803,12 @@ else {
   cam.position.set(-17, 34, 34); ctl.target.set(12, 7.5, -8);
   setView("all"); size(); loop();
 }
+document.querySelectorAll(".langs [data-lang]").forEach(b => b.addEventListener("click", () => {
+  const l = b.dataset.lang; if (l === lang) return;
+  PL.applyStatic(l); setData(l); renderList(); cur ? show(cur) : overview(); relabel();
+  try { localStorage.setItem("pleubian-lang", l); } catch (e) {}
+  try { const u = new URL(location.href); if (l === "fr") u.searchParams.delete("lang"); else u.searchParams.set("lang", l); history.replaceState(null, "", u); } catch (e) {}
+}));
 }
 </script>
 <script>
