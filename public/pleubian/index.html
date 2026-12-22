@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Pleubian 3D">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="theme-color" content="#0b5d63">
+<meta name="theme-color" content="#cbdfeb">
 <meta name="description" content="Hôtel-restaurant à vendre à Pleubian (Côtes-d'Armor) : visite en 3D du bâtiment, pièce par pièce, avec photos.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Hôtel-restaurant à vendre à Pleubian · Visite 3D">
@@ -22,85 +22,223 @@
 <title>Hôtel-restaurant à vendre à Pleubian · Visite 3D</title>
 <meta name="claude:search" content="Maquette 3D interactive d'un hôtel-restaurant en pierre de trois niveaux, reconstituée à partir de plans d'architecte et de vidéos de visite. On fait tourner le bâtiment, on choisit un étage et on clique une pièce pour voir sa photo, sa surface et ce qu'on en sait. Fond clair, pièces colorées par usage, sur le principe d'une maison de poupée en coupe.">
 <style>
-@font-face{font-family:"Libre Caslon Text";font-weight:400;font-display:swap;src:url(fonts/libre-caslon-text-latin-400-normal.woff2) format("woff2")}
-@font-face{font-family:Inter;font-weight:400;font-display:swap;src:url(fonts/inter-latin-400-normal.woff2) format("woff2")}
-@font-face{font-family:Inter;font-weight:500;font-display:swap;src:url(fonts/inter-latin-500-normal.woff2) format("woff2")}
-@font-face{font-family:Inter;font-weight:600 700;font-display:swap;src:url(fonts/inter-latin-600-normal.woff2) format("woff2")}
-:root{color-scheme:light dark;--bg:#ffffff;--soft:#eef3f2;--ink:#14211f;--mute:#5b6a6c;--line:#d6e0de;--sea:#0b5d63;--view:#f7faf9;--resto:#c2572b;--serv:#6b777a;--ch:#2e8a8f;--staff:#5f7fa8;--priv:#d9a441;--circ:#a9c6c3;--ext:#b9c4a6}
-@media (prefers-color-scheme:dark){:root{--bg:#0f1719;--soft:#17242a;--ink:#e7eeec;--mute:#9fb0b1;--line:#2b3b40;--sea:#5cb8bd;--view:#0b1214}}
+@font-face{font-family:"Young Serif";font-weight:400;font-display:swap;src:url(fonts/young-serif-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Jost;font-weight:100 900;font-display:swap;src:url(fonts/jost-latin-wght-normal.woff2) format("woff2")}
+/* cuir des banquettes, ciel du dôme, carreau et cabochon du sol, lanterne */
+:root{color-scheme:light;--cuir:#6d1022;--ciel:#cbdfeb;--carreau:#e9eff2;--encre:#24161b;--ardoise:#535d64;--filet:#c9d4da;--lanterne:#f0b53c;
+--resto:#8e1f31;--serv:#7d878d;--ch:#2f94ab;--staff:#8099c4;--priv:#e3aa33;--circ:#c3ced3}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Libre Caslon Text",Georgia,serif;font-weight:400;line-height:1.08;margin:0}
-.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
-button{font:inherit;color:inherit;cursor:pointer}
-:focus-visible{outline:3px solid var(--sea);outline-offset:2px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--encre);font:18px/1.5 Jost,"Century Gothic",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4,p,ul,figure{margin:0}
+h1,h2,h3{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.08;letter-spacing:-.01em;text-wrap:balance}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0;text-align:left}
+.wrap{max-width:1360px;margin:0 auto;padding:0 32px}
+:focus-visible{outline:3px solid var(--encre);outline-offset:2px}
+@media(max-width:700px){body{font-size:17px}.wrap{padding:0 18px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ouverture */
+.open{background:var(--ciel);display:grid;grid-template-columns:minmax(380px,31vw) minmax(0,1fr);grid-template-rows:auto 1fr;min-height:min(100svh,940px)}
+.top{grid-column:1/-1;display:flex;align-items:center;gap:8px 30px;padding:18px 32px 0;font-size:16.5px}
+.top .kick{margin-right:auto}
+.top nav{display:flex;gap:24px}
+.top nav a{text-decoration:none;padding:10px 0;border-bottom:2px solid transparent}
+.top nav a:hover{border-color:currentColor}
+.langs{display:flex}
+.langs button{min-width:44px;min-height:44px;padding:0 10px;text-align:center;font-weight:500}
+.langs button[aria-pressed=true]{background:var(--encre);color:#fff}
+.say{padding:clamp(18px,4vh,52px) 6px 26px 32px;display:flex;flex-direction:column}
+.say h1{font-size:clamp(38px,min(4.1vw,7.6vh),64px);line-height:1.02;color:var(--cuir)}
+.say>p{margin:18px 0 26px;max-width:33ch}
+/* l'immeuble en coupe : la largeur de chaque niveau suit sa surface */
+.bar{margin-top:auto;max-width:400px;display:grid;gap:3px}
+.bar .lift{display:grid;gap:3px;justify-items:start}
+.lift button{position:relative;display:flex;justify-content:space-between;align-items:center;gap:12px;width:var(--w);min-width:max-content;min-height:54px;padding:0 16px;color:var(--encre);z-index:0}
+.lift button::before{content:"";position:absolute;inset:0;background:#fff;z-index:-1;transition:background .15s}
+.lift button[data-v="2"]::before{clip-path:polygon(9px 0,calc(100% - 9px) 0,100% 100%,0 100%)}
+.lift small{font-size:16px;color:var(--ardoise);white-space:nowrap}
+.lift button:hover::before{background:#f3f8fb}
+.lift button[aria-pressed=true]{color:#fff}
+.lift button[aria-pressed=true]::before{background:var(--cuir)}
+.lift button[aria-pressed=true] small{color:#fff}
+.opts{display:flex;flex-wrap:wrap;gap:0 22px;margin-top:8px}
+.opts button{min-height:44px;border-bottom:2px solid transparent;font-size:17px}
+.opts [data-v][aria-pressed=true]{border-color:var(--cuir);color:var(--cuir);font-weight:500}
+#furn{display:flex;align-items:center;gap:8px}
+#furn::before{content:"";width:16px;height:16px;border:2px solid var(--encre);box-shadow:inset 0 0 0 2px var(--ciel)}
+#furn[aria-pressed=true]::before{background:var(--cuir)}
+.scene{position:relative;min-height:560px}
+#view{position:absolute;inset:0;overflow:hidden;touch-action:none;cursor:grab}
+#view:active{cursor:grabbing}
+#view canvas{display:block;width:100%;height:100%}
+#labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.lab{position:absolute;transform:translate(-50%,-50%);font-size:14px;line-height:1.25;font-weight:500;background:#fff;padding:2px 7px;white-space:nowrap}
+.lab.on{background:var(--cuir);color:#fff}
+.lab.big{font-size:16px;padding:4px 10px;background:var(--encre);color:#fff}
+.lab.ghost{color:var(--ardoise)}
+#loading{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center}
+.under{position:absolute;left:24px;right:24px;bottom:16px;pointer-events:none;font-size:15px;line-height:1.4}
+.key{display:flex;flex-wrap:wrap;gap:2px 18px}
+.key span::before,.kind::before{content:"";display:inline-block;width:12px;height:12px;margin-right:7px;vertical-align:-1px;background:var(--c)}
+.hint{color:#3f4a51;margin-top:4px}
+
+/* fiche de pièce */
+#panel{position:absolute;right:24px;top:20px;width:344px;max-height:calc(100% - 110px);overflow-y:auto;background:#fff;padding:22px;scrollbar-width:thin}
+#panel.off{display:none}
+#panel h2{font-size:29px;padding-right:44px}
+#panel .gal+.kind{margin-top:14px}
+#panel .x{position:absolute;right:0;top:0;width:48px;height:48px;text-align:center;font-size:26px;line-height:48px;background:#fff;z-index:2}
+#panel .x:hover{background:var(--encre);color:#fff}
+.gal{display:flex;gap:3px;overflow-x:auto;scroll-snap-type:x mandatory;margin:-22px -22px 0}
+.gal img{flex:none;width:88%;aspect-ratio:1;object-fit:cover;scroll-snap-align:start;background:var(--carreau)}
+.gal.one img{width:100%;aspect-ratio:1}
+.kind{display:block;font-size:15.5px;margin-bottom:4px}
+.meta{font-size:16px;color:var(--ardoise);margin:4px 0 12px}
+#panel h3{font:600 16px/1.4 Jost,sans-serif;letter-spacing:0;margin:14px 0 2px}
+#panel p{font-size:16.5px;line-height:1.45}
+.src{color:var(--ardoise);font-size:15px!important;margin-top:14px}
+.nav{display:grid;grid-template-columns:1fr 1fr;gap:3px;margin-top:16px}
+.nav button{min-height:48px;padding:6px 12px;background:var(--carreau);font-size:15.5px;line-height:1.2}
+.nav button:hover{background:var(--encre);color:#fff}
+@media(max-width:1100px) and (min-width:901px){.top nav{display:none}#panel{width:310px}}
+@media(max-width:900px){
+ .open{display:block;min-height:0}
+ .top{padding:12px 18px 0;gap:14px;align-items:flex-start}.top nav{display:none}.top .kick{font-size:15px;line-height:1.3;padding-top:3px}.langs{flex:none}
+ .say{padding:24px 18px 14px}.say h1{font-size:clamp(36px,10.6vw,60px)}.say>p{margin:14px 0 20px}.bar{max-width:none}
+ .scene{min-height:0}#view{position:relative;height:min(54svh,440px)}
+ .under{position:static;padding:10px 18px 20px}
+ #panel{position:relative;right:auto;top:auto;width:auto;max-height:none;scroll-margin-top:8px}
+ .lab{font-size:12.5px;padding:1px 5px}.lab.big{font-size:14.5px}
+}
+
+/* en bref */
+.brief{padding-top:clamp(48px,7vw,96px);padding-bottom:clamp(48px,7vw,96px);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:36px clamp(36px,7vw,110px)}
+.brief h2{font-size:clamp(30px,3.4vw,46px);margin-bottom:18px}
+.brief .big{font-size:clamp(19px,1.65vw,23px);line-height:1.5}
+.brief .more{margin-top:16px;color:var(--ardoise)}
+.facts{align-self:end}
+.facts div{padding:14px 0;border-top:2px solid var(--encre);line-height:1.35}
+.facts b{display:block;font:400 clamp(27px,2.5vw,36px)/1.15 "Young Serif",Georgia,serif}
+@media(max-width:800px){.brief{grid-template-columns:minmax(0,1fr)}}
+
+/* environs, du plus proche au plus loin */
+.env-head{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px clamp(32px,5vw,80px);align-items:end}
+.env h2{font-size:clamp(34px,4.7vw,68px);line-height:1.03}
+.env-map{margin:clamp(24px,4vw,52px) 0 clamp(36px,5vw,72px)}
+.env-map .sc{overflow-x:auto}
+.env-map svg{display:block;width:100%;height:auto;min-width:596px;font-family:Jost,sans-serif}
+.env-map p{font-size:15px;color:var(--ardoise);margin-top:8px}
+.site{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:22px clamp(20px,2.6vw,40px);margin-bottom:clamp(52px,7vw,104px)}
+.site figure{grid-column:1/-1;position:relative;background:var(--ciel);height:min(74vh,720px);overflow:hidden}
+.site.full figure{margin:0 calc(50% - 50vw);width:100vw}
+.site img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.site figcaption{position:absolute;right:0;bottom:0;background:#fff;font-size:13.5px;line-height:1.3;padding:5px 9px}
+.site h3{font-size:clamp(31px,3.3vw,50px);line-height:1.06}
+.site .when{display:block;color:var(--cuir)}
+.site .hd{grid-column:span 5}.site .bd{grid-column:span 7}
+.site .num{margin-top:14px;font-size:17px;line-height:1.35}
+.site .num b{font:400 26px/1.2 "Young Serif",Georgia,serif;margin-right:6px}
+.site .sub{font-weight:600;margin-bottom:4px}
+.site .env-tags{list-style:none;padding:0;margin:16px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:4px 20px}
+.env-tags li{padding-left:22px;position:relative}
+.env-tags li::before,.mat li::before{content:"";position:absolute;left:3px;top:.55em;width:8px;height:8px;background:currentColor;transform:rotate(45deg)}
+.env-why b{font-weight:600}.env-why b::after{content:". "}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(20px,2.6vw,40px)}
+.pair .site{align-content:start}.pair figure{height:auto;aspect-ratio:5/4}
+.pair .hd,.pair .bd{grid-column:1/-1}
+.env-src{font-size:15px;color:var(--ardoise);max-width:100ch;padding-bottom:clamp(48px,6vw,88px)}
+@media(max-width:800px){.env-head,.pair{grid-template-columns:minmax(0,1fr)}.site figure,.pair figure{height:auto;aspect-ratio:4/5;margin:0 -18px;width:auto}.site.full figure{margin:0 -18px;width:auto}.pair figure{aspect-ratio:1}.site .hd,.site .bd{grid-column:1/-1}}
+
+/* pièce par pièce : le damier */
+.rooms{padding-top:clamp(48px,6vw,88px);padding-bottom:clamp(40px,6vw,88px);border-top:2px solid var(--encre)}
+.rooms>h2{font-size:clamp(34px,4.7vw,68px)}
+.rooms>.lead{max-width:62ch;margin:16px 0 clamp(28px,4vw,52px)}
+.level{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:20px clamp(24px,4vw,64px);margin-bottom:clamp(36px,5vw,72px)}
+.lvl{position:sticky;top:24px;align-self:start}
+.lvl h3{font-size:clamp(26px,2.3vw,34px)}
+.lvl b{display:block;font-weight:500;margin:4px 0 10px;color:var(--cuir);font-size:20px}
+.lvl p{font-size:17px;color:var(--ardoise)}
+.floor{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:2px;overflow:hidden;background:#fff}
+.tile{position:relative;aspect-ratio:1;display:flex;flex-direction:column;justify-content:flex-end;padding:12px 14px 14px;background:var(--carreau);line-height:1.18;font-weight:500;font-size:16.5px}
+.tile::after{content:"";position:absolute;right:-10px;bottom:-10px;width:18px;height:18px;background:var(--encre);transform:rotate(45deg);z-index:2;pointer-events:none}
+.tile em{font-style:normal;font-weight:400;font-size:15px;margin-top:3px}
+.tile.p{color:#fff;background:var(--encre)}
+.tile.p img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tile.p span{position:absolute;inset:auto 0 0;padding:52px 14px 14px;background:linear-gradient(transparent,rgba(36,22,27,.74) 46%,rgba(36,22,27,.9))}
+.tile.p em{display:block}
+button.tile:not(.p):hover{background:var(--cuir);color:#fff}
+.tile:focus-visible{outline:4px solid var(--lanterne);outline-offset:-4px;z-index:3}
+@media(max-width:900px){.level{grid-template-columns:minmax(0,1fr)}.lvl{position:static}}
+@media(max-width:600px){.floor{margin:0 -18px}.tile{padding:8px 9px 11px;font-size:14px}.tile em{font-size:13px}.tile.p span{padding:34px 9px 11px}.tile::after{width:13px;height:13px;right:-7.5px;bottom:-7.5px}}
+
+/* histoire */
+.story{background:var(--cuir);color:#fff}
+.story .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:0 clamp(32px,6vw,96px);align-items:stretch}
+.story figure{position:relative;min-height:560px;margin-left:calc(min(0px,(1296px - 100vw)/2) - 32px)}
+.story img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
+.story .tx{padding:clamp(48px,7vw,104px) 0}
+.story h2{font-size:clamp(34px,4.3vw,62px);line-height:1.04}
+.mat{list-style:none;padding:0;margin:28px 0;display:grid;gap:10px}
+.mat li{padding-left:26px;position:relative}
+.note{font-size:16px;margin-top:10px;color:#f1d5da}
+.time{padding-top:clamp(36px,5vw,64px);padding-bottom:clamp(48px,6vw,88px)}
+.time h2{font-size:clamp(28px,2.8vw,40px);margin-bottom:26px}
+.tl{list-style:none;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px clamp(18px,2vw,32px)}
+.tl li{border-top:2px solid #fff;padding-top:12px;font-size:17px;line-height:1.42}
+.tl b{display:block;font:400 25px/1.2 "Young Serif",Georgia,serif;margin-bottom:8px}
+@media(max-width:1000px){.tl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:800px){.story .in{grid-template-columns:minmax(0,1fr)}.story figure{margin:0 -18px;min-height:0;aspect-ratio:1}.story .tx{padding:36px 0 20px}}
+@media(max-width:560px){.tl{grid-template-columns:minmax(0,1fr)}}
+
+/* projet */
+.proj{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px clamp(32px,6vw,96px);padding-top:clamp(48px,7vw,104px);padding-bottom:clamp(48px,7vw,104px)}
+.proj h2{font-size:clamp(34px,4.3vw,62px)}
+.proj .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:30px clamp(24px,3vw,48px)}
+.proj .g b{display:block;font:400 24px/1.2 "Young Serif",Georgia,serif;margin-bottom:6px}
+@media(max-width:800px){.proj{grid-template-columns:minmax(0,1fr)}}
+
+/* contact */
+.check{background:var(--ciel);padding:clamp(48px,7vw,104px) 0 36px}
+.check h2{font-size:clamp(28px,2.8vw,40px)}
+.lead2{margin-top:10px}
+.who{display:flex;flex-wrap:wrap;align-items:center;gap:14px 34px;margin:22px 0 clamp(40px,6vw,80px)}
+.who .tel{font:400 clamp(40px,7.4vw,112px)/1 "Young Serif",Georgia,serif;letter-spacing:-.02em;color:var(--cuir);text-decoration:none;white-space:nowrap}
+.who .tel:hover{color:var(--encre)}
+.who .wa{background:var(--cuir);color:#fff;text-decoration:none;font-weight:500;padding:15px 26px;min-height:54px}
+.who .wa:hover{background:var(--encre)}
+.who b{font-weight:500;flex-basis:100%;font-size:21px;margin-bottom:-6px}
+.src2{font-size:15px;line-height:1.45;max-width:110ch;color:#3f4a51}
 </style>
 </head>
 <body>
 
-<style>
-.top{padding-top:28px;padding-bottom:18px}
-.langs{float:right;display:flex;gap:4px;margin:0 0 8px 14px}
-.langs button{min-height:44px;min-width:48px;padding:0 12px;border:1px solid var(--line);background:var(--bg);border-radius:999px;font-size:13.5px;font-weight:600;color:var(--mute)}
-.langs button[aria-pressed=true]{background:var(--sea);border-color:var(--sea);color:#fff}
-.top h1{font-size:clamp(32px,4.6vw,50px);color:var(--ink)}
-.top p{max-width:68ch;margin:10px 0 0;color:var(--mute);font-size:17px}
-.top .kick{margin:0 0 8px;font-size:14px;font-weight:600;color:var(--sea);letter-spacing:.02em}
-.facts{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:16px}
-.facts div{font-size:14px;color:var(--mute)}
-.facts b{display:block;font-size:22px;color:var(--ink);font-weight:600}
-@media(max-width:600px){.facts .fl{display:none}.bar .sep{display:none}.top p{font-size:16px}.bar .l{display:none}}
-@media(min-width:601px){.bar .s{display:none}}
-</style>
-<header class="top wrap">
-  <div class="langs" role="group" aria-label="Langue · Language · Yezh"><button data-lang="fr" aria-label="Français" aria-pressed="true">FR</button><button data-lang="en" aria-label="English" aria-pressed="false">EN</button><button data-lang="br" aria-label="Brezhoneg" aria-pressed="false">BZH</button></div>
-  <p data-t="h.kick" class="kick">À vendre · 7 place du Château, 22610 Pleubian · Côtes-d'Armor</p>
-  <h1 data-t="h.title">L'hôtel-restaurant de Pleubian, en 3D</h1>
-  <p data-t="h.lead">Bar, restaurant, chambres d'hôtes et logement de fonction, au cœur de la presqu'île, entre le Sillon de Talbert, l'île de Bréhat, Paimpol et la Côte de Granit Rose. Choisissez un niveau, faites tourner la maquette et touchez une pièce pour la découvrir. <a href="#autour" style="color:var(--sea);font-weight:600">Découvrir les environs</a></p>
-  <div class="facts">
-    <div data-t="f1"><b>807,5 m²</b>bâtis sur 3 niveaux</div>
-    <div data-t="f2" class="fl"><b>393 m²</b>au rez-de-chaussée</div>
-    <div data-t="f3" class="fl"><b>249,5 m²</b>au 1er étage</div>
-    <div data-t="f4" class="fl"><b>165 m²</b>sous les combles</div>
-    <div data-t="f5"><b>5 chambres d'hôtes</b>avec salle d'eau, plus 3 pour le personnel</div>
-    <div data-t="f6"><b>Avril à septembre</b>bar, restaurant et chambres</div>
-  </div>
-</header>
-
-<style>
-.stage{background:var(--soft)}
-.stage .wrap{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:20px;padding-top:18px;padding-bottom:22px}
-@media(max-width:900px){.stage .wrap{grid-template-columns:minmax(0,1fr)}}
-.bar{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
-.bar button{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:9px 14px;min-height:44px;font-size:15px}
-.bar button[aria-pressed=true]{background:var(--sea);border-color:var(--sea);color:#fff}
-.bar .sep{flex:1 0 10px}
-#view{position:relative;height:clamp(380px,62vh,660px);border-radius:14px;overflow:hidden;background:var(--view);border:1px solid var(--line);touch-action:none}
-#view canvas{display:block;width:100%;height:100%}
-#labels{position:absolute;inset:0;pointer-events:none}
-.lab{position:absolute;transform:translate(-50%,-50%);font-size:12.5px;font-weight:600;color:#14211f;background:rgba(255,255,255,.86);padding:2px 7px;border-radius:6px;white-space:nowrap;pointer-events:none}
-@media(max-width:600px){.lab{font-size:11.5px;padding:1px 5px}}
-.lab.big{font-size:14px;background:rgba(11,93,99,.92);color:#fff}
-.lab.ghost{background:rgba(255,255,255,.7);color:#5b6a6c;font-weight:500}
-#loading{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;color:var(--mute);font-size:15px}
-.hint{font-size:13px;color:var(--mute);margin-top:8px}
-.key{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:8px;font-size:13.5px;color:var(--mute)}
-.key span::before{content:"";display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
-</style>
-<section class="stage" id="maquette">
-  <div class="wrap">
-    <div>
-      <div class="bar" role="group" data-ta="aria-label:barlabel" aria-label="Vue">
+<section class="open" id="maquette">
+  <header class="top">
+    <p class="kick" data-t="h.kick">7 place du Château, 22610 Pleubian, Côtes-d'Armor</p>
+    <nav><a href="#autour" data-t="n.env">Environs</a><a href="#pieces" data-t="n.rooms">Pièces</a><a href="#histoire" data-t="n.story">Histoire</a><a href="#contact" data-t="n.visit">Visiter</a></nav>
+    <div class="langs" role="group" aria-label="Langue, Language, Yezh"><button data-lang="fr" aria-label="Français" aria-pressed="true">FR</button><button data-lang="en" aria-label="English" aria-pressed="false">EN</button><button data-lang="br" aria-label="Brezhoneg" aria-pressed="false">BZH</button></div>
+  </header>
+  <div class="say">
+    <h1 data-t="h.title">Un hôtel-restaurant à vendre sur la place de Pleubian</h1>
+    <p data-t="h.lead">Bar, restaurant, cinq chambres d'hôtes et logement de fonction. Choisissez un niveau, faites tourner la maquette et touchez une pièce pour la visiter.</p>
+    <div class="bar" role="group" data-ta="aria-label:barlabel" aria-label="Vue">
+      <div class="lift">
+        <button data-v="2" style="--w:42%" data-t="b.2"><span>2e étage</span><small>165 m²</small></button>
+        <button data-v="1" style="--w:63.5%" data-t="b.1"><span>1er étage</span><small>249,5 m²</small></button>
+        <button data-v="0" style="--w:100%" data-t="b.0"><span>Rez-de-chaussée</span><small>393 m²</small></button>
+      </div>
+      <div class="opts">
+        <button data-v="all" data-t="b.all">Tous les niveaux</button>
         <button data-v="ext" data-t="b.ext">Extérieur</button>
-        <button data-v="all" data-t="b.all"><span class="l">Tous les niveaux</span><span class="s">Tout</span></button>
-        <button data-v="0" data-t="b.0"><span class="l">Rez-de-chaussée</span><span class="s">RDC</span></button>
-        <button data-v="1" data-t="b.1"><span class="l">1er étage</span><span class="s">1er</span></button>
-        <button data-v="2" data-t="b.2"><span class="l">2e étage</span><span class="s">2e</span></button>
-        <span class="sep"></span>
         <button id="furn" aria-pressed="true" data-t="b.furn">Meubles</button>
       </div>
-      <div id="view"><div id="loading">Chargement de la maquette…</div><div id="labels"></div></div>
+    </div>
+  </div>
+  <div class="scene">
+    <div id="view"><div id="loading">Chargement de la maquette…</div><div id="labels"></div></div>
+    <div class="under">
       <div class="key">
         <span style="--c:var(--resto)" data-t="k1">Bar et restaurant</span>
         <span style="--c:var(--serv)" data-t="k2">Cuisine et service</span>
@@ -111,226 +249,133 @@ button{font:inherit;color:inherit;cursor:pointer}
       </div>
       <p data-t="hint" class="hint">Faites glisser pour tourner, pincez ou utilisez la molette pour zoomer. Surfaces, cotes et mobilier indicatifs.</p>
     </div>
-
-<style>
-#panel{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:18px;align-self:start;position:sticky;top:12px}
-@media(max-width:900px){#panel{position:static}}
-#panel h2{font-size:28px}
-.meta{font-size:14px;color:var(--mute);margin:6px 0 12px}
-.chip{display:inline-block;font-size:12.5px;font-weight:600;padding:2px 9px;border-radius:999px;color:#fff;background:var(--c);margin-right:6px}
-.gal{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 0 12px;border-radius:10px}
-.gal img{flex:none;width:min(100%,290px);aspect-ratio:3/4;object-fit:cover;border-radius:10px;scroll-snap-align:start;background:var(--soft)}
-.gal.one img{width:100%;aspect-ratio:4/3}
-#panel h3{font-family:Inter,sans-serif;font-size:13px;font-weight:600;color:var(--sea);margin:14px 0 4px}
-#panel p{margin:0;font-size:15.5px}
-#panel .meta{margin:6px 0 12px;font-size:14px}
-.said{border-left:3px solid var(--resto);padding-left:10px}
-.src{font-size:13px;color:var(--mute);margin-top:12px!important}
-.nav{display:flex;gap:8px;margin-top:14px}
-.nav button{flex:1;min-height:44px;border:1px solid var(--line);background:var(--soft);border-radius:10px}
-</style>
-    <aside id="panel" aria-live="polite"></aside>
+    <aside id="panel" class="off" aria-live="polite"></aside>
   </div>
 </section>
 
-<style>
-.env{background:#0d2a2e;color:#e9f1ef;padding:48px 0 40px;margin-top:0}
-.env a{color:#f0c08a}
-.env .kick{margin:0;color:#f0c08a;font-weight:600;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
-.env h2{font-size:clamp(30px,4.2vw,48px);margin:10px 0 12px;color:#fff;max-width:24ch}
-.env .lead{color:#b8cbc7;max-width:66ch;font-size:17px;margin:0}
-.env-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:rgba(255,255,255,.14);border-radius:14px;overflow:hidden;margin:28px 0 8px}
-.env-stats div{background:#0f3236;padding:16px 16px 14px}
-.env-stats b{display:block;font-family:"Libre Caslon Text",Georgia,serif;font-weight:400;font-size:clamp(28px,3.4vw,40px);color:#f0c08a;line-height:1.05}
-.env-stats span{display:block;font-size:13.5px;color:#b8cbc7;margin-top:6px}
-@media(max-width:760px){.env-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.env-map{margin:18px 0 6px;border-radius:14px;background:radial-gradient(120% 140% at 69% 38%,#14444a 0%,#0f3236 55%,#0d2a2e 100%);border:1px solid rgba(255,255,255,.1)}
-.env-map .sc{overflow-x:auto;-webkit-overflow-scrolling:touch}
-.env-map svg{display:block;width:100%;height:auto;min-width:600px}
-.env-map p{margin:0;padding:0 16px 12px;font-size:12.5px;color:#8fa9a5}
-.env-list{display:grid;gap:22px;margin-top:30px}
-.env-card{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);background:#0f3236;border:1px solid rgba(255,255,255,.1);border-radius:18px;overflow:hidden}
-.env-card:nth-child(even) figure{order:2}
-@media(max-width:860px){.env-card{grid-template-columns:minmax(0,1fr)}.env-card:nth-child(even) figure{order:0}}
-.env-card figure{margin:0;position:relative;min-height:280px;background:#123a3f}
-.env-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-@media(max-width:860px){.env-card figure{min-height:0;aspect-ratio:16/10}}
-.env-card .when{position:absolute;left:14px;top:14px;background:rgba(255,255,255,.94);color:#0d2a2e;font-weight:600;font-size:13.5px;padding:7px 12px;border-radius:999px}
-.env-card figcaption{position:absolute;right:0;bottom:0;background:rgba(0,0,0,.55);color:#e9f1ef;font-size:11px;padding:4px 8px;border-top-left-radius:8px}
-.env-card figcaption a{color:#e9f1ef}
-.env-card .txt{padding:24px 24px 22px}
-.env-card h3{font-family:"Libre Caslon Text",Georgia,serif;font-weight:400;font-size:clamp(26px,2.6vw,34px);margin:0;color:#fff;line-height:1.1}
-.env-card .sub{margin:6px 0 12px;color:#f0c08a;font-size:14px;font-weight:600}
-.env-card p{margin:0 0 12px;color:#d3e0dd;font-size:15.5px}
-.env-tags{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 14px;padding:0;list-style:none}
-.env-tags li{border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:5px 11px;font-size:13px;color:#e9f1ef}
-.env-why{background:rgba(255,255,255,.06);border-radius:12px;padding:12px 14px;font-size:15px;color:#e9f1ef}
-.env-why b{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#f0c08a;margin-bottom:3px}
-.env-src{margin:26px 0 0;font-size:12.5px;color:#8fa9a5;max-width:110ch}
-</style>
+<section class="brief wrap">
+  <div id="brief"></div>
+  <div class="facts">
+    <div data-t="f1"><b>807,5 m²</b>bâtis sur 3 niveaux</div>
+    <div data-t="f5"><b>5 chambres d'hôtes</b>avec salle d'eau, plus 3 pour le personnel</div>
+    <div data-t="f6"><b>Avril à septembre</b>bar, restaurant et chambres</div>
+  </div>
+</section>
+
 <section class="env" id="autour">
   <div class="wrap">
-    <p data-t="e.kick" class="kick">Autour du bien</p>
-    <h2 data-t="e.h2">Quatre sites que la France entière vient voir, autour de la place du Château</h2>
-    <p data-t="e.lead" class="lead">Le Sillon de Talbert sur la commune, Paimpol et l'embarcadère de Bréhat à moins d'une demi-heure, la Côte de Granit Rose à 35 minutes : des centaines de milliers de visiteurs viennent chaque année sur ces sites, autant de clients possibles pour le bar, la table et les chambres. Et la fréquentation progresse : d'avril à septembre 2026, campings, hôtels et autres hébergements collectifs des Côtes-d'Armor ont compté 4,1 millions de nuitées, 8,1 % de plus qu'en 2025.</p>
-    <div class="env-stats">
-      <div data-t="e.s1"><b>100 000</b><span>visiteurs par an au Sillon de Talbert</span></div>
-      <div data-t="e.s2"><b>400 000</b><span>visiteurs par an sur l'île de Bréhat</span></div>
-      <div data-t="e.s3"><b>903 300</b><span>passages à Ploumanac'h en 2025</span></div>
-      <div data-t="e.s4"><b>160 000</b><span>visiteurs au Festival du chant de marin de Paimpol</span></div>
+    <div class="env-head">
+      <h2 data-t="e.h2">Quatre sites que la France entière vient voir, autour de la place du Château</h2>
+      <p data-t="e.lead" class="lead">Le Sillon de Talbert sur la commune, Paimpol et l'embarcadère de Bréhat à moins d'une demi-heure, la Côte de Granit Rose à 35 minutes : des centaines de milliers de visiteurs viennent chaque année sur ces sites, autant de clients possibles pour le bar, la table et les chambres. Et la fréquentation progresse : d'avril à septembre 2026, campings, hôtels et autres hébergements collectifs des Côtes-d'Armor ont compté 4,1 millions de nuitées, 8,1 % de plus qu'en 2025.</p>
     </div>
     <div class="env-map">
-      <div class="sc"><svg viewBox="0 0 720 250" role="img" data-ta="aria-label:e.maparia" aria-label="Schéma des distances depuis Pleubian : Sillon de Talbert au nord, île de Bréhat à l'est, Paimpol au sud-est, Côte de Granit Rose à l'ouest.">
-        <defs><clipPath id="envclip"><rect width="720" height="250"/></clipPath></defs>
-        <g clip-path="url(#envclip)" fill="none" stroke="rgba(255,255,255,.16)" stroke-dasharray="3 6">
-          <circle cx="500" cy="95" r="180"/><circle cx="500" cy="95" r="360"/><circle cx="500" cy="95" r="540"/>
-        </g>
-        <g font-family="Inter,sans-serif" font-size="12" fill="#8fa9a5"><text x="326" y="90">10 km</text><text x="146" y="90">20 km</text></g>
-        <g stroke="#f0c08a" stroke-width="1.6" opacity=".75">
-          <line x1="500" y1="95" x2="565" y2="34"/><line x1="500" y1="95" x2="660" y2="140"/><line x1="660" y1="140" x2="685" y2="82" stroke-dasharray="4 4"/><line x1="500" y1="95" x2="621" y2="221"/><line x1="500" y1="95" x2="37" y2="118"/>
-        </g>
-        <g font-family="Inter,sans-serif" font-size="16" fill="#fff" font-weight="600">
-          <circle cx="565" cy="34" r="6" fill="#f0c08a" stroke="none"/><text x="577" y="31" data-t="m.sillon">Sillon de Talbert</text>
-          <circle cx="685" cy="82" r="6" fill="#f0c08a" stroke="none"/><text x="612" y="68" data-t="m.brehat">Île de Bréhat</text>
-          <circle cx="660" cy="140" r="4" fill="#b8cbc7" stroke="none"/><text x="676" y="160" text-anchor="end" font-size="12.5" font-weight="400" fill="#b8cbc7" data-t="m.arc">Embarcadère de l'Arcouest</text>
-          <circle cx="621" cy="221" r="6" fill="#f0c08a" stroke="none"/><text x="634" y="226" data-t="m.paimpol">Paimpol</text>
-          <circle cx="37" cy="118" r="6" fill="#f0c08a" stroke="none"/><text x="22" y="146" data-t="m.plou">Ploumanac'h</text><text x="22" y="164" font-size="12.5" font-weight="400" fill="#b8cbc7" data-t="m.cgr">Côte de Granit Rose</text>
-          <circle cx="500" cy="95" r="10" fill="#fff" stroke="#f0c08a" stroke-width="3"/><text x="404" y="128" data-t="m.me">Pleubian, le bien</text>
-        </g>
-        <g font-family="Inter,sans-serif" font-size="13" fill="#f0c08a"><text x="512" y="60">5 min</text><text x="588" y="118">25 min</text><text x="640" y="104">+10 min</text><text x="530" y="184">17 min</text><text x="250" y="98">35 min</text></g>
+      <div class="sc"><svg viewBox="0 0 860 250" role="img" data-ta="aria-label:e.maparia" aria-label="Schéma des distances depuis Pleubian : Sillon de Talbert au nord, île de Bréhat à l'est, Paimpol au sud-est, Côte de Granit Rose à l'ouest.">
+        <defs><clipPath id="envclip"><rect width="860" height="250"/></clipPath></defs>
+        <g clip-path="url(#envclip)" fill="none" stroke="#a9bdc8" stroke-dasharray="1.5 5"><circle cx="500" cy="95" r="180"/><circle cx="500" cy="95" r="360"/></g>
+        <g font-size="13" fill="#535d64"><text x="327" y="62">10 km</text><text x="149" y="62">20 km</text></g>
+        <g stroke="#6d1022" stroke-width="1.8"><line x1="500" y1="95" x2="565" y2="34"/><line x1="500" y1="95" x2="660" y2="140"/><line x1="660" y1="140" x2="685" y2="82" stroke-dasharray="4 4"/><line x1="500" y1="95" x2="621" y2="221"/><line x1="500" y1="95" x2="37" y2="118"/></g>
+        <g fill="#6d1022"><circle cx="565" cy="34" r="6"/><circle cx="685" cy="82" r="6"/><circle cx="621" cy="221" r="6"/><circle cx="37" cy="118" r="6"/><circle cx="660" cy="140" r="4.5" fill="#535d64"/><circle cx="500" cy="95" r="10" fill="#f0b53c" stroke="#24161b" stroke-width="3"/></g>
+        <g font-size="18" font-weight="500" fill="#24161b"><text x="579" y="39" data-t="m.sillon">Sillon de Talbert</text><text x="699" y="87" data-t="m.brehat">Île de Bréhat</text><text x="635" y="227" data-t="m.paimpol">Paimpol</text><text x="30" y="147" data-t="m.plou">Ploumanac'h</text><text x="482" y="130" text-anchor="end" data-t="m.me">Pleubian, le bien</text></g>
+        <g font-size="14" fill="#535d64"><text x="674" y="148" data-t="m.arc">Embarcadère de l'Arcouest</text><text x="30" y="166" data-t="m.cgr">Côte de Granit Rose</text></g>
+        <g font-size="16" font-weight="500" fill="#6d1022"><text x="521" y="59" text-anchor="end">5 min</text><text x="590" y="107">25 min</text><text x="683" y="118">+10 min</text><text x="551" y="172" text-anchor="end">17 min</text><text x="250" y="97">35 min</text></g>
       </svg></div>
       <p data-t="e.mapnote">Schéma indicatif, positions à l'échelle depuis Pleubian ; temps de trajet en voiture.</p>
     </div>
-    <div class="env-list">
-      <article class="env-card">
-        <figure>
-          <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Kitesurfer_vor_dem_Sillon_de_Talbert_in_Pleubian_06.jpg/960px-Kitesurfer_vor_dem_Sillon_de_Talbert_in_Pleubian_06.jpg" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Kitesurfer_vor_dem_Sillon_de_Talbert_in_Pleubian_06.jpg/960px-Kitesurfer_vor_dem_Sillon_de_Talbert_in_Pleubian_06.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Kitesurfer_vor_dem_Sillon_de_Talbert_in_Pleubian_06.jpg/1920px-Kitesurfer_vor_dem_Sillon_de_Talbert_in_Pleubian_06.jpg 1920w" sizes="(max-width:860px) 100vw, 640px" data-ta="alt:c1.alt" alt="Kitesurf devant le Sillon de Talbert, à Pleubian">
-          <span data-t="c1.when" class="when">Sur la commune</span>
-          <figcaption><span data-t="ph">Photo</span> <a href="https://commons.wikimedia.org/wiki/File:Kitesurfer_vor_dem_Sillon_de_Talbert_in_Pleubian_06.jpg" target="_blank" rel="noopener">JensKunstfreund</a>, CC BY-SA 4.0</figcaption>
-        </figure>
-        <div class="txt">
-          <h3 data-t="c1.h3">Le Sillon de Talbert</h3>
-          <p data-t="c1.sub" class="sub">Réserve naturelle régionale, à Pleubian</p>
-          <p data-t="c1.p">La plus grande flèche de galets de France s'avance sur 3,2 km dans la mer, au bout de la presqu'île. Classée réserve naturelle régionale depuis 2006, elle attire près de 100 000 visiteurs chaque année.</p>
-          <ul data-t="c1.tags" class="env-tags"><li>Randonnée sur le cordon</li><li>Kitesurf</li><li>Observation des oiseaux</li><li>Sorties guidées par la réserve</li></ul>
-          <div data-t="c1.why" class="env-why"><b>Pour le bien</b>Le bar et la table du bourg sont à quelques minutes du site : une halte naturelle avant ou après la balade, et une première raison de rester dormir.</div>
-        </div>
-      </article>
-      <article class="env-card">
-        <figure>
-          <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/Br%C3%A9hat_StMichel_Nw.jpg/960px-Br%C3%A9hat_StMichel_Nw.jpg" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/Br%C3%A9hat_StMichel_Nw.jpg/960px-Br%C3%A9hat_StMichel_Nw.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/Br%C3%A9hat_StMichel_Nw.jpg/1920px-Br%C3%A9hat_StMichel_Nw.jpg 1920w" sizes="(max-width:860px) 100vw, 640px" data-ta="alt:c2.alt" alt="L'archipel de Bréhat vu depuis la chapelle Saint-Michel">
-          <span data-t="c2.when" class="when">25 min + 10 min de bateau</span>
-          <figcaption><span data-t="ph">Photo</span> <a href="https://commons.wikimedia.org/wiki/File:Br%C3%A9hat_StMichel_Nw.jpg" target="_blank" rel="noopener">JLPC</a>, CC BY-SA 3.0</figcaption>
-        </figure>
-        <div class="txt">
-          <h3 data-t="c2.h3">L'île de Bréhat</h3>
-          <p data-t="c2.sub" class="sub">L'île aux fleurs, sans voiture</p>
-          <p data-t="c2.p">Premier site classé de France dès 1907, Bréhat reçoit environ 400 000 visiteurs par an. Le succès est tel que la commune a instauré, depuis 2023, une jauge en semaine au cœur de l'été : 4 700 visiteurs par jour lors de sa mise en place.</p>
-          <ul data-t="c2.tags" class="env-tags"><li>Tour de l'île à pied</li><li>Phare du Paon</li><li>Chapelle Saint-Michel</li><li>Vélo</li></ul>
-          <div data-t="c2.why" class="env-why"><b>Pour le bien</b>Dormir sur la presqu'île permet de prendre un bateau tôt le matin, avant l'affluence. L'embarcadère est à environ 25 minutes en voiture.</div>
-        </div>
-      </article>
-      <article class="env-card">
-        <figure>
-          <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Phare_de_Ploumanac%27h_04.jpg/960px-Phare_de_Ploumanac%27h_04.jpg" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Phare_de_Ploumanac%27h_04.jpg/960px-Phare_de_Ploumanac%27h_04.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Phare_de_Ploumanac%27h_04.jpg/1920px-Phare_de_Ploumanac%27h_04.jpg 1920w" sizes="(max-width:860px) 100vw, 640px" data-ta="alt:c3.alt" alt="Le phare de Ploumanac'h au coucher du soleil, sur la Côte de Granit Rose">
-          <span data-t="c3.when" class="when">35 min</span>
-          <figcaption><span data-t="ph">Photo</span> <a href="https://commons.wikimedia.org/wiki/File:Phare_de_Ploumanac%27h_04.jpg" target="_blank" rel="noopener">Stephan Sprinz</a>, CC BY 4.0</figcaption>
-        </figure>
-        <div class="txt">
-          <h3 data-t="c3.h3">La Côte de Granit Rose</h3>
-          <p data-t="c3.sub" class="sub">Ploumanac'h et le sentier des douaniers</p>
-          <p data-t="c3.p">Chaos de granit rose, phare de Ploumanac'h et sentier des douaniers sur le GR34 : Ploumanac'h a été élu Village préféré des Français en 2015, et 903 300 passages y ont été comptés en 2025.</p>
-          <ul data-t="c3.tags" class="env-tags"><li>Sentier des douaniers</li><li>Excursions aux Sept-Îles</li><li>Balades à vélo</li><li>Plage de Trestraou</li></ul>
-          <div data-t="c3.why" class="env-why"><b>Pour le bien</b>Une destination de renommée nationale à 35 minutes : Pleubian offre une base plus calme pour rayonner sur tout le Trégor.</div>
-        </div>
-      </article>
-      <article class="env-card">
-        <figure>
-          <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/PAI001.jpg/960px-PAI001.jpg" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/PAI001.jpg/960px-PAI001.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/d/d7/PAI001.jpg 1717w" sizes="(max-width:860px) 100vw, 640px" data-ta="alt:c4.alt" alt="Bateaux de pêche dans le bassin du port de Paimpol">
-          <span data-t="c4.when" class="when">17 min</span>
-          <figcaption><span data-t="ph">Photo</span> <a href="https://commons.wikimedia.org/wiki/File:PAI001.jpg" target="_blank" rel="noopener">Brieg</a>, CC BY-SA 3.0</figcaption>
-        </figure>
-        <div class="txt">
-          <h3 data-t="c4.h3">Paimpol et son port</h3>
-          <p data-t="c4.sub" class="sub">La cité des Islandais</p>
-          <p data-t="c4.p">D'ici partaient autrefois les navires vers les bancs de morue d'Islande ; le port, devenu port de plaisance, en garde l'âme. Tous les deux ans en août, le Festival du chant de marin y réunit environ 160 000 visiteurs, plus de 160 groupes et 200 bateaux du patrimoine.</p>
-          <ul data-t="c4.tags" class="env-tags"><li>Festival du chant de marin</li><li>Abbaye maritime de Beauport</li><li>Port de plaisance</li><li>GR34 en bord de mer</li></ul>
-          <div data-t="c4.why" class="env-why"><b>Pour le bien</b>Prochaine édition du festival du 6 au 8 août 2027, en pleine saison. L'abbaye de Beauport, deux étoiles au Guide Michelin, est aux portes de la ville.</div>
-        </div>
-      </article>
+    <article class="site full">
+      <figure><img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Kitesurfer_vor_dem_Sillon_de_Talbert_in_Pleubian_06.jpg/960px-Kitesurfer_vor_dem_Sillon_de_Talbert_in_Pleubian_06.jpg" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Kitesurfer_vor_dem_Sillon_de_Talbert_in_Pleubian_06.jpg/960px-Kitesurfer_vor_dem_Sillon_de_Talbert_in_Pleubian_06.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Kitesurfer_vor_dem_Sillon_de_Talbert_in_Pleubian_06.jpg/1920px-Kitesurfer_vor_dem_Sillon_de_Talbert_in_Pleubian_06.jpg 1920w" sizes="100vw" data-ta="alt:c1.alt" alt="Kitesurf devant le Sillon de Talbert, à Pleubian"><figcaption><span data-t="ph">Photo</span> <a href="https://commons.wikimedia.org/wiki/File:Kitesurfer_vor_dem_Sillon_de_Talbert_in_Pleubian_06.jpg" target="_blank" rel="noopener">JensKunstfreund</a>, CC BY-SA 4.0</figcaption></figure>
+      <div class="hd">
+        <h3><span data-t="c1.h3">Le Sillon de Talbert</span><span class="when" data-t="c1.when">Sur la commune, à 5 min</span></h3>
+        <p class="num" data-t="e.s1"><b>100 000</b><span>visiteurs par an au Sillon de Talbert</span></p>
+      </div>
+      <div class="bd">
+        <p data-t="c1.sub" class="sub">Réserve naturelle régionale, à Pleubian</p>
+        <p data-t="c1.p">La plus grande flèche de galets de France s'avance sur 3,2 km dans la mer, au bout de la presqu'île. Classée réserve naturelle régionale depuis 2006, elle attire près de 100 000 visiteurs chaque année.</p>
+        <ul data-t="c1.tags" class="env-tags"><li>Randonnée sur le cordon</li><li>Kitesurf</li><li>Observation des oiseaux</li><li>Sorties guidées par la réserve</li></ul>
+        <p data-t="c1.why" class="env-why"><b>Pour le bien</b>Le bar et la table du bourg sont à quelques minutes du site : une halte naturelle avant ou après la balade, et une première raison de rester dormir.</p>
+      </div>
+    </article>
+    <div class="pair">
+    <article class="site">
+      <figure><img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/PAI001.jpg/960px-PAI001.jpg" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/PAI001.jpg/960px-PAI001.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/d/d7/PAI001.jpg 1717w" sizes="(max-width:800px) 100vw, 50vw" data-ta="alt:c4.alt" alt="Bateaux de pêche dans le bassin du port de Paimpol"><figcaption><span data-t="ph">Photo</span> <a href="https://commons.wikimedia.org/wiki/File:PAI001.jpg" target="_blank" rel="noopener">Brieg</a>, CC BY-SA 3.0</figcaption></figure>
+      <div class="hd">
+        <h3><span data-t="c4.h3">Paimpol et son port</span><span class="when" data-t="c4.when">17 min</span></h3>
+        <p class="num" data-t="e.s4"><b>160 000</b><span>visiteurs au Festival du chant de marin de Paimpol</span></p>
+      </div>
+      <div class="bd">
+        <p data-t="c4.sub" class="sub">La cité des Islandais</p>
+        <p data-t="c4.p">D'ici partaient autrefois les navires vers les bancs de morue d'Islande ; le port, devenu port de plaisance, en garde l'âme. Tous les deux ans en août, le Festival du chant de marin y réunit environ 160 000 visiteurs, plus de 160 groupes et 200 bateaux du patrimoine.</p>
+        <ul data-t="c4.tags" class="env-tags"><li>Festival du chant de marin</li><li>Abbaye maritime de Beauport</li><li>Port de plaisance</li><li>GR34 en bord de mer</li></ul>
+        <p data-t="c4.why" class="env-why"><b>Pour le bien</b>Prochaine édition du festival du 6 au 8 août 2027, en pleine saison. L'abbaye de Beauport, deux étoiles au Guide Michelin, est aux portes de la ville.</p>
+      </div>
+    </article>
+    <article class="site">
+      <figure><img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/Br%C3%A9hat_StMichel_Nw.jpg/960px-Br%C3%A9hat_StMichel_Nw.jpg" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/Br%C3%A9hat_StMichel_Nw.jpg/960px-Br%C3%A9hat_StMichel_Nw.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/Br%C3%A9hat_StMichel_Nw.jpg/1920px-Br%C3%A9hat_StMichel_Nw.jpg 1920w" sizes="(max-width:800px) 100vw, 50vw" data-ta="alt:c2.alt" alt="L'archipel de Bréhat vu depuis la chapelle Saint-Michel"><figcaption><span data-t="ph">Photo</span> <a href="https://commons.wikimedia.org/wiki/File:Br%C3%A9hat_StMichel_Nw.jpg" target="_blank" rel="noopener">JLPC</a>, CC BY-SA 3.0</figcaption></figure>
+      <div class="hd">
+        <h3><span data-t="c2.h3">L'île de Bréhat</span><span class="when" data-t="c2.when">25 min + 10 min de bateau</span></h3>
+        <p class="num" data-t="e.s2"><b>400 000</b><span>visiteurs par an sur l'île de Bréhat</span></p>
+      </div>
+      <div class="bd">
+        <p data-t="c2.sub" class="sub">L'île aux fleurs, sans voiture</p>
+        <p data-t="c2.p">Premier site classé de France dès 1907, Bréhat reçoit environ 400 000 visiteurs par an. Le succès est tel que la commune a instauré, depuis 2023, une jauge en semaine au cœur de l'été : 4 700 visiteurs par jour lors de sa mise en place.</p>
+        <ul data-t="c2.tags" class="env-tags"><li>Tour de l'île à pied</li><li>Phare du Paon</li><li>Chapelle Saint-Michel</li><li>Vélo</li></ul>
+        <p data-t="c2.why" class="env-why"><b>Pour le bien</b>Dormir sur la presqu'île permet de prendre un bateau tôt le matin, avant l'affluence. L'embarcadère est à environ 25 minutes en voiture.</p>
+      </div>
+    </article>
     </div>
+    <article class="site full">
+      <figure><img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Phare_de_Ploumanac%27h_04.jpg/960px-Phare_de_Ploumanac%27h_04.jpg" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Phare_de_Ploumanac%27h_04.jpg/960px-Phare_de_Ploumanac%27h_04.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Phare_de_Ploumanac%27h_04.jpg/1920px-Phare_de_Ploumanac%27h_04.jpg 1920w" sizes="100vw" data-ta="alt:c3.alt" alt="Le phare de Ploumanac'h au coucher du soleil, sur la Côte de Granit Rose"><figcaption><span data-t="ph">Photo</span> <a href="https://commons.wikimedia.org/wiki/File:Phare_de_Ploumanac%27h_04.jpg" target="_blank" rel="noopener">Stephan Sprinz</a>, CC BY 4.0</figcaption></figure>
+      <div class="hd">
+        <h3><span data-t="c3.h3">La Côte de Granit Rose</span><span class="when" data-t="c3.when">35 min</span></h3>
+        <p class="num" data-t="e.s3"><b>903 300</b><span>passages à Ploumanac'h en 2025</span></p>
+      </div>
+      <div class="bd">
+        <p data-t="c3.sub" class="sub">Ploumanac'h et le sentier des douaniers</p>
+        <p data-t="c3.p">Chaos de granit rose, phare de Ploumanac'h et sentier des douaniers sur le GR34 : Ploumanac'h a été élu Village préféré des Français en 2015, et 903 300 passages y ont été comptés en 2025.</p>
+        <ul data-t="c3.tags" class="env-tags"><li>Sentier des douaniers</li><li>Excursions aux Sept-Îles</li><li>Balades à vélo</li><li>Plage de Trestraou</li></ul>
+        <p data-t="c3.why" class="env-why"><b>Pour le bien</b>Une destination de renommée nationale à 35 minutes : Pleubian offre une base plus calme pour rayonner sur tout le Trégor.</p>
+      </div>
+    </article>
     <p data-t="e.src" class="env-src">Sources : <a href="https://www.insee.fr/fr/statistiques/9178515" target="_blank" rel="noopener">Insee</a> (nuitées 2026), Région Bretagne (<a href="https://www.bretagne.bzh/app/uploads/5706_Plaq_RNR_Sillon-Talbert_2024_A5-web.pdf" target="_blank" rel="noopener">Sillon de Talbert</a>, <a href="https://www.bretagne.bzh/app/uploads/186-CP-regulation-touristes-Ile-de-Brehat.pdf" target="_blank" rel="noopener">Bréhat</a>), Réserves naturelles de France, FFRandonnée, office de tourisme de Perros-Guirec cité par <a href="https://www.breizh-info.com/2026/08/19/263326/gr34-le-sentier-des-douaniers-victime-de-son-succes/" target="_blank" rel="noopener">Breizh-info</a>, Gendarmerie nationale et Festivals en France (Chant de marin), Tourisme Bretagne, Département des Côtes-d'Armor (Beauport), Rome2rio (temps de trajet). Photos : Wikimedia Commons, sous licences libres, auteurs crédités sur chaque image.</p>
   </div>
 </section>
 
-<style>
-.rooms{padding-top:34px;padding-bottom:8px}
-.rooms h2{font-size:clamp(28px,3.4vw,38px);margin-bottom:6px}
-.rooms .lead{color:var(--mute);margin:0 0 18px;max-width:70ch}
-.lvl{margin:22px 0 8px;font-size:20px;font-family:"Libre Caslon Text",Georgia,serif}
-.lvl small{font-family:Inter,sans-serif;font-size:14px;color:var(--mute);margin-left:8px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
-.card{display:flex;flex-direction:column;text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:12px;overflow:hidden;padding:0}
-.card img{width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--soft)}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.chips button{display:flex;flex-direction:row;align-items:center;gap:8px;min-height:44px;border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:6px 14px;font-size:14px}
-.chips button::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--c);flex:none}
-.chips em{font-style:normal;color:var(--mute)}
-.card span{padding:8px 10px 10px;font-size:14.5px;font-weight:600}
-.card em{display:block;font-style:normal;font-weight:400;color:var(--mute);font-size:13px}
-</style>
 <section class="rooms wrap" id="pieces">
   <h2 data-t="r.h2">Pièce par pièce</h2>
   <p data-t="r.lead" class="lead">Chaque pièce des plans, avec ce que montrent les vidéos. Les surfaces sont mesurées sur les plans à l'échelle 1:100 ; les pièces sans photo sont présentées d'après le plan.</p>
   <div id="list"></div>
 </section>
 
-<style>
-.story{background:var(--soft);margin-top:34px;padding:34px 0}
-.story .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:34px}
-@media(max-width:800px){.story .wrap{grid-template-columns:minmax(0,1fr)}}
-.story h2{font-size:clamp(26px,3vw,34px);margin-bottom:14px}
-.tl{list-style:none;margin:0;padding:0}
-.tl li{display:grid;grid-template-columns:112px minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid var(--line)}
-.tl b{color:var(--resto);font-weight:600}
-.mat{margin:0;padding-left:20px}
-.mat li{margin:0 0 9px}
-.note{font-size:13px;color:var(--mute);margin-top:12px}
-</style>
 <section class="story" id="histoire">
   <div class="wrap">
-    <div>
+    <div class="in">
+      <figure><img loading="lazy" src="img/cheminee.jpg" data-ta="alt:st.alt" alt="Cheminée de la grande salle et mosaïque « Brigitte et Staff » incrustée dans le sol"></figure>
+      <div class="tx">
+        <h2 data-t="st.h2b">« Chaque matière ici vient de quelque part »</h2>
+        <ul class="mat">
+          <li data-t="st.m0">« Brigitte et Staff » en mosaïque, incrusté dans le sol devant la cheminée.</li>
+          <li data-t="st.m1">Un sol récupéré dans les coursives du Théâtre national de l'Odéon, à Paris, reposé au rez-de-chaussée.</li>
+          <li data-t="st.m2">Des chaînages en granit du pays autour de la salle de restauration rapide.</li>
+          <li data-t="st.m3">Un plafond en dôme peint façon ciel, avec des lanternes de rue, dans la grande salle.</li>
+          <li data-t="st.m4">La pierre apparente de l'entrée et des niches de pierre dans les couloirs des chambres.</li>
+          <li data-t="st.m5">Une cuisine professionnelle complète, dont le matériel reste sur place.</li>
+        </ul>
+        <p data-t="st.p">Autour, le GR34 fait le tour de la presqu'île et amène beaucoup de randonneurs. L'été, la propriétaire dit refuser trois à quatre demandes par jour faute de place.</p>
+        <p data-t="st.note" class="note">Propos des propriétaires recueillis lors de la visite.</p>
+      </div>
+    </div>
+    <div class="time">
       <h2 data-t="st.h2a">Ce que racontent les lieux</h2>
-      <ul class="tl">
+      <ol class="tl">
         <li data-t="st.t1"><b>2005</b><span>Reprise de l'ancien hôtel du village, fermé depuis plus de dix ans : deux salles de restauration, un bar, des chambres avec simple lavabo et un grenier.</span></li>
         <li data-t="st.t2"><b>2005 à 2010</b><span>Rénovation complète : une salle d'eau dans chaque chambre, les combles aménagés, électricité, gaz et eau refaits, alarmes.</span></li>
         <li data-t="st.t3"><b>Juillet 2010</b><span>Ouverture, après le passage de la commission de sécurité (préfecture et pompiers).</span></li>
         <li data-t="st.t4"><b>Covid</b><span>Une salle est aménagée pour la restauration rapide ; elle est aujourd'hui disponible pour un nouveau projet.</span></li>
         <li data-t="st.t5"><b>Aujourd'hui</b><span>Bar, restaurant et chambres ouvrent d'avril à septembre. Fermeture l'hiver.</span></li>
-      </ul>
-    </div>
-    <div>
-      <h2 data-t="st.h2b">« Chaque matière ici vient de quelque part »</h2>
-      <ul class="mat">
-        <li data-t="st.m1">Un sol récupéré dans les coursives du Théâtre national de l'Odéon, à Paris, reposé au rez-de-chaussée.</li>
-        <li data-t="st.m2">Des chaînages en granit du pays autour de la salle de restauration rapide.</li>
-        <li data-t="st.m3">Un plafond en dôme peint façon ciel, avec des lanternes de rue, dans la grande salle.</li>
-        <li data-t="st.m4">La pierre apparente de l'entrée et des niches de pierre dans les couloirs des chambres.</li>
-        <li data-t="st.m5">Une cuisine professionnelle complète, dont le matériel reste sur place.</li>
-      </ul>
-      <p data-t="st.p">Autour, le GR34 fait le tour de la presqu'île et amène beaucoup de randonneurs. L'été, la propriétaire dit refuser trois à quatre demandes par jour faute de place.</p>
-      <p data-t="st.note" class="note">Propos des propriétaires recueillis lors de la visite.</p>
+      </ol>
     </div>
   </div>
 </section>
 
-<style>
-.proj{padding-top:34px}
-.proj h2{font-size:clamp(26px,3vw,34px);margin-bottom:14px}
-.proj .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px 28px}
-.proj .g div{border-top:1px solid var(--line);padding-top:12px;color:var(--mute)}
-.proj .g b{display:block;color:var(--ink);font-weight:600;font-size:17px;margin-bottom:4px}
-</style>
 <section class="proj wrap" id="projet">
   <h2 data-t="p.h2">Ce que le lieu permet</h2>
   <div class="g">
@@ -341,21 +386,13 @@ button{font:inherit;color:inherit;cursor:pointer}
   </div>
 </section>
 
-<style>
-.check{padding-top:34px;padding-bottom:34px}
-.check h2{font-size:clamp(26px,3vw,34px);margin-bottom:6px}
-.lead2{color:var(--mute);margin:0 0 12px;max-width:70ch}
-.who{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;margin:0;font-size:20px}
-.who a{color:var(--sea);font-weight:600;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:10px 18px;min-height:44px;display:inline-flex;align-items:center}
-.src2{font-size:14px;color:var(--mute);border-top:1px solid var(--line);margin-top:26px;padding-top:14px}
-.src2 a{color:var(--sea)}
-.src2 ul{margin:6px 0 0;padding-left:20px}
-</style>
-<section class="check wrap" id="contact">
-  <h2 data-t="c.h2">Visiter ou en savoir plus</h2>
-  <p data-t="c.lead" class="lead2">Pour organiser une visite sur place ou recevoir les plans et le dossier du bien :</p>
-  <p class="who"><b>Yassine Salah</b><a href="tel:+33769570050" data-t="c.tel">07 69 57 00 50</a><a href="https://wa.me/33769570050" target="_blank" rel="noopener">WhatsApp</a></p>
-  <div data-t="c.src" class="src2">Document de présentation non contractuel. Maquette reconstituée d'après les plans d'après travaux et une visite filmée en décembre 2026 : surfaces, cotes et mobilier sont indicatifs. Les photos du bâtiment sont extraites de la vidéo de visite. Les informations sur les risques auxquels ce bien est exposé sont disponibles sur le site Géorisques : <a href="https://www.georisques.gouv.fr" target="_blank" rel="noopener">www.georisques.gouv.fr</a>.</div>
+<section class="check" id="contact">
+  <div class="wrap">
+    <h2 data-t="c.h2">Visiter ou en savoir plus</h2>
+    <p data-t="c.lead" class="lead2">Pour organiser une visite sur place ou recevoir les plans et le dossier du bien :</p>
+    <p class="who"><b>Yassine Salah</b><a class="tel" href="tel:+33769570050" data-t="c.tel">07 69 57 00 50</a><a class="wa" href="https://wa.me/33769570050" target="_blank" rel="noopener">WhatsApp</a></p>
+    <div data-t="c.src" class="src2">Document de présentation non contractuel. Maquette reconstituée d'après les plans d'après travaux et une visite filmée en décembre 2026 : surfaces, cotes et mobilier sont indicatifs. Les photos du bâtiment sont extraites de la vidéo de visite. Les informations sur les risques auxquels ce bien est exposé sont disponibles sur le site Géorisques : <a href="https://www.georisques.gouv.fr" target="_blank" rel="noopener">www.georisques.gouv.fr</a>.</div>
+  </div>
 </section>
 
 <script src="js/i18n.js"></script>
@@ -392,13 +429,13 @@ button{font:inherit;color:inherit;cursor:pointer}
 {
 const R = (x0, z0, x1, z1) => [x0, z0, x1, z1];
 const CAT = {
-  resto: { c: "#c2572b", n: "Bar et restaurant" },
-  serv: { c: "#6b777a", n: "Cuisine et service" },
-  ch: { c: "#2e8a8f", n: "Chambre d'hôtes" },
-  staff: { c: "#5f7fa8", n: "Chambre du personnel" },
-  priv: { c: "#d9a441", n: "Logement de fonction" },
-  circ: { c: "#a9c6c3", n: "Circulation et sanitaires" },
-  ext: { c: "#b9c4a6", n: "Extérieur" },
+  resto: { c: "#8e1f31", n: "Bar et restaurant" },
+  serv: { c: "#7d878d", n: "Cuisine et service" },
+  ch: { c: "#2f94ab", n: "Chambre d'hôtes" },
+  staff: { c: "#8099c4", n: "Chambre du personnel" },
+  priv: { c: "#e3aa33", n: "Logement de fonction" },
+  circ: { c: "#c3ced3", n: "Circulation et sanitaires" },
+  ext: { c: "#a9c3b0", n: "Extérieur" },
   annex: { c: "#c9bfb2", n: "Annexe hors vente" },
   hors: { c: "#b5b5b5", n: "Hors du bien" }
 };
@@ -458,7 +495,7 @@ const esc = s => String(s).replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;"
 
 /* ---------- langues ---------- */
 const I18N = window.PLEUBIAN_I18N || {}, PL = window.PLEUBIAN_LANG || { lang: "fr", applyStatic: () => {} };
-const UI_FR = {"ext": " · extérieur", "plans": "d'après les plans", "know": "À savoir", "staffNote": "Les trois chambres des combles sont réservées au personnel : elles ne comptent pas parmi les chambres d'hôtes.", "tapRoom": "Touchez une pièce pour voir sa fiche.", "brief": "Le bien en bref", "briefMeta": "Hôtel-restaurant « Chez Brigitte et Staff », aujourd'hui exploité en bar, restaurant et chambres d'hôtes", "briefP": "Au rez-de-chaussée, le bar et la grande salle du dôme donnent sur la place ; une seconde salle de restaurant la prolonge, avec la cuisine professionnelle à l'arrière. Les étages réunissent cinq chambres d'hôtes avec salle d'eau, trois chambres pour le personnel sous les combles et un grand logement de fonction sur deux niveaux, compris dans la vente.", "strike": "Ce qui frappe à la visite", "strikeP": "Des matériaux qui ont une histoire, une rénovation complète menée de 2005 à 2010 et un équipement professionnel laissé sur place.", "tapAny": "Touchez une pièce sur la maquette ou dans la liste.", "annex": "Annexe hors vente", "seen": "Ce qu'on voit", "said": "Le mot de la propriétaire", "imgsrc": "Images extraites de la visite filmée. ", "areaNote": "Surface indicative, mesurée sur plan.", "prev": "Pièce précédente", "next": "Pièce suivante", "nogl": "La vue 3D n'a pas pu s'ouvrir sur cet appareil (WebGL indisponible). Toutes les pièces restent consultables dans la liste ci-dessous.", "place": "Place du Château", "neigh": "Maison voisine", "lvs": ["RDC", "1er", "2e"]};
+const UI_FR = {"close": "Fermer la fiche", "ext": ", extérieur", "plans": "d'après les plans", "know": "À savoir", "staffNote": "Les trois chambres des combles sont réservées au personnel : elles ne comptent pas parmi les chambres d'hôtes.", "tapRoom": "Touchez une pièce pour voir sa fiche.", "brief": "Le bien en bref", "briefMeta": "Hôtel-restaurant « Chez Brigitte et Staff », aujourd'hui exploité en bar, restaurant et chambres d'hôtes", "briefP": "Au rez-de-chaussée, le bar et la grande salle du dôme donnent sur la place ; une seconde salle de restaurant la prolonge, avec la cuisine professionnelle à l'arrière. Les étages réunissent cinq chambres d'hôtes avec salle d'eau, trois chambres pour le personnel sous les combles et un grand logement de fonction sur deux niveaux, compris dans la vente.", "strike": "Ce qui frappe à la visite", "strikeP": "Des matériaux qui ont une histoire, une rénovation complète menée de 2005 à 2010 et un équipement professionnel laissé sur place.", "tapAny": "Touchez une pièce sur la maquette ou dans la liste.", "annex": "Annexe hors vente", "seen": "Ce qu'on voit", "said": "Le mot de la propriétaire", "imgsrc": "Images extraites de la visite filmée. ", "areaNote": "Surface indicative, mesurée sur plan.", "prev": "Pièce précédente", "next": "Pièce suivante", "nogl": "La vue 3D n'a pas pu s'ouvrir sur cet appareil (WebGL indisponible). Toutes les pièces restent consultables dans la liste ci-dessous.", "place": "Place du Château", "neigh": "Maison voisine", "lvs": ["RDC", "1er", "2e"]};
 Object.values(CAT).forEach(c => c.fr = c.n);
 LV.forEach(x => x.fr = { n: x.n, a: x.a, d: x.d });
 ROOMS.forEach(r => r.fr = { n: r.n, seen: r.seen, said: r.said });
@@ -475,47 +512,65 @@ setData(PL.lang);
 
 /* ---------- list ---------- */
 const list = document.getElementById("list");
+const SHORT = { "Chambre du personnel (CH6)": "Personnel CH6", "Chambre du personnel (CH7)": "Personnel CH7", "Chambre du personnel (CH8)": "Personnel CH8", "Sanitaires public et personnel": "Sanitaires", "Salle des banquettes et du billard": "Salle du billard", "Salle de restauration rapide": "Restauration rapide", "Réserve et arrière-cuisine": "Réserve", "Cuisine professionnelle": "Cuisine", "Grande salle du dôme": "Salle du dôme", "Passage vers la cuisine": "Passage", "Plonge et laverie": "Plonge", "Couloir des chambres": "Couloir", "Couloir et escalier des combles": "Couloir", "Logement : séjour et cuisine": "Logement : séjour", "Logement : salle de bains balnéo": "Balnéo", "Logement : chambre parentale": "Chambre parentale", "Logement : bureau sous combles": "Bureau", "Logement : salle d'eau": "Salle d'eau", "Logement : salle de bains": "Salle de bains", "Logement : chambre et WC": "Chambre", "Logement : chambre": "Chambre" };
+const short = r => lang === "fr" ? (SHORT[r.n] || r.n) : (r.s || r.n);
+const tileName = r => r.c === "priv" ? r.n : short(r);
+const nCols = () => innerWidth <= 600 ? 3 : 5;
+let cols = nCols();
 function renderList() {
-const groups = [[0, LV[0].n, LV[0].a], [1, LV[1].n, LV[1].a], [2, LV[2].n, LV[2].a]];
-list.innerHTML = groups.map(([g, n, a]) => {
-  const rs = ORDER.filter(r => g === "a" ? r.annex : (r.l === g && !r.annex));
   const sz = r => r.aTxt || (area(r) + " m²" + (r.c === "ext" ? T("ext") : ""));
-  const withImg = rs.filter(r => r.img), noImg = rs.filter(r => !r.img);
-  return `<h3 class="lvl">${esc(n)}<small>${esc(a)}</small></h3><div class="grid">` + withImg.map(r => `<button class="card" data-id="${r.id}"><img loading="lazy" src="img/t/${r.img[0]}.jpg" alt=""><span>${esc(r.n)}<em>${esc(sz(r))}</em></span></button>`).join("") + `</div>` + (noImg.length ? `<div class="chips">` + noImg.map(r => `<button class="card" data-id="${r.id}" style="--c:${CAT[r.c].c}">${esc(r.n)}<em>${esc(sz(r))}</em></button>`).join("") + `</div>` : "");
-}).join("");
+  list.innerHTML = LV.map((l, g) => {
+    const rs = ORDER.filter(r => r.l === g && !r.annex), P = rs.filter(r => r.img), Q = rs.filter(r => !r.img);
+    const first = P.length >= Q.length ? P : Q, second = first === P ? Q : P, cells = [];
+    /* nombre impair de colonnes : une photo sur deux donne un vrai damier */
+    for (let i = 0, a = 0, b = 0; a < first.length || b < second.length || i % cols; i++) {
+      const r = i % 2 ? second[b++] : first[a++];
+      cells.push(!r ? `<div class="tile" aria-hidden="true"></div>` : r.img
+        ? `<button class="tile p" data-id="${r.id}"><img loading="lazy" src="img/t/${r.img[0]}.jpg" alt=""><span>${esc(tileName(r))}<em>${esc(sz(r))}</em></span></button>`
+        : `<button class="tile" data-id="${r.id}">${esc(tileName(r))}<em>${esc(sz(r))}</em></button>`);
+    }
+    return `<div class="level"><div class="lvl"><h3>${esc(l.n)}</h3><b>${esc(l.a)}</b><p>${esc(l.d)}</p></div><div class="floor" style="--n:${cols}">${cells.join("")}</div></div>`;
+  }).join("");
 }
+addEventListener("resize", () => { const n = nCols(); if (n !== cols) { cols = n; renderList(); } });
+const briefEl = document.getElementById("brief");
+function renderBrief() { briefEl.innerHTML = `<h2>${esc(T("brief"))}</h2><p class="big">${esc(T("briefP"))}</p><p class="more">${esc(T("strikeP"))}</p>`; }
+renderBrief();
 renderList();
 
 /* ---------- panel ---------- */
 const panel = document.getElementById("panel");
 let cur = null, view = "all";
+const X = () => `<button class="x" aria-label="${esc(T("close"))}">×</button>`;
 function overview() {
   const l = typeof view === "number" ? LV[view] : null;
-  panel.innerHTML = l
-    ? `<h2>${esc(l.n)}</h2><p class="meta">${esc(l.a)} ${esc(T("plans"))}</p><p>${esc(l.d)}</p>${view === 2 ? `<h3>${esc(T("know"))}</h3><p>${esc(T("staffNote"))}</p>` : ""}<p class="src">${esc(T("tapRoom"))}</p>`
-    : `<h2>${esc(T("brief"))}</h2><p class="meta">${esc(T("briefMeta"))}</p><p>${esc(T("briefP"))}</p><h3>${esc(T("strike"))}</h3><p>${esc(T("strikeP"))}</p><p class="src">${esc(T("tapAny"))}</p>`;
+  panel.classList.toggle("off", !l);
+  panel.innerHTML = l ? `${X()}<h2>${esc(l.n)}</h2><p class="meta">${esc(l.a)} ${esc(T("plans"))}</p><p>${esc(l.d)}</p>${view === 2 ? `<h3>${esc(T("know"))}</h3><p>${esc(T("staffNote"))}</p>` : ""}<p class="src">${esc(T("tapRoom"))}</p>` : "";
 }
 function show(r) {
   cur = r;
   const imgs = r.img || [];
-  panel.innerHTML = `${imgs.length ? `<div class="gal${imgs.length === 1 ? " one" : ""}">${imgs.map(i => `<img src="img/${i}.jpg" alt="${esc(r.n)}" decoding="async">`).join("")}</div>` : ""}
-    <span class="chip" style="--c:${CAT[r.c].c}">${esc(CAT[r.c].n)}</span>
-    <h2 style="margin-top:8px">${esc(r.n)}</h2>
-    <p class="meta">${r.annex ? esc(T("annex")) : esc(LV[r.l].n)} · ${esc(r.aTxt || "≈ " + area(r) + " m²")}</p>
+  panel.classList.remove("off");
+  panel.innerHTML = `${X()}${imgs.length ? `<div class="gal${imgs.length === 1 ? " one" : ""}">${imgs.map(i => `<img src="img/${i}.jpg" alt="${esc(r.n)}" decoding="async">`).join("")}</div>` : ""}
+    <span class="kind" style="--c:${CAT[r.c].c}">${esc(CAT[r.c].n)}</span>
+    <h2>${esc(r.n)}</h2>
+    <p class="meta">${r.annex ? esc(T("annex")) : esc(LV[r.l].n)}, ${esc(r.aTxt || "≈ " + area(r) + " m²")}</p>
     <h3>${esc(T("seen"))}</h3><p>${esc(r.seen)}</p>
     ${r.said ? `<h3>${esc(T("said"))}</h3><p class="said">${esc(r.said)}</p>` : ""}
     <p class="src">${r.img ? esc(T("imgsrc")) : ""}${esc(T("areaNote"))}</p>
     <div class="nav"><button data-step="-1">${esc(T("prev"))}</button><button data-step="1">${esc(T("next"))}</button></div>`;
 }
+let closeSheet = () => { cur = null; view = "all"; overview(); };
 panel.addEventListener("click", e => {
+  if (e.target.closest(".x")) { closeSheet(); return; }
   const b = e.target.closest("[data-step]"); if (!b || !cur) return;
   const i = ORDER.indexOf(cur), n = ORDER[(i + +b.dataset.step + ORDER.length) % ORDER.length];
-  select(n, true);
+  select(n, true); panel.scrollTop = 0;
 });
 list.addEventListener("click", e => {
-  const b = e.target.closest(".card"); if (!b) return;
+  const b = e.target.closest("button.tile"); if (!b) return;
   select(ROOMS.find(r => r.id === b.dataset.id), true);
-  (matchMedia("(max-width:900px)").matches ? panel : document.getElementById("maquette")).scrollIntoView({ behavior: "smooth", block: "start" });
+  (matchMedia("(max-width:900px)").matches ? box : document.getElementById("maquette")).scrollIntoView({ behavior: "smooth", block: "start" });
 });
 
 /* ---------- 3D ---------- */
@@ -526,7 +581,7 @@ if (window.THREE) { try { renderer = new THREE.WebGLRenderer({ antialias: true, 
 if (!renderer) {
   document.getElementById("loading").textContent = T("nogl");
   relabel = () => { const el = document.getElementById("loading"); if (el) el.textContent = T("nogl"); };
-  document.querySelector(".bar").style.display = "none";
+  document.querySelector(".bar").style.display = "none"; document.querySelector(".hint").style.display = "none";
   overview();
 }
 else {
@@ -537,22 +592,25 @@ else {
   const cam = new THREE.PerspectiveCamera(38, 1, 0.5, 400);
   const ctl = new THREE.OrbitControls(cam, renderer.domElement);
   ctl.enableDamping = true; ctl.maxPolarAngle = Math.PI * 0.49; ctl.minDistance = 8; ctl.maxDistance = 140;
-  scene.add(new THREE.HemisphereLight(0xffffff, 0x8a9a96, 0.85));
-  const sun = new THREE.DirectionalLight(0xffffff, 0.55); sun.position.set(-30, 50, -40); scene.add(sun);
+  scene.add(new THREE.HemisphereLight(0xffffff, 0xb9c6cf, 0.74));
+  const sun = new THREE.DirectionalLight(0xfff4e2, 0.5); sun.position.set(-22, 58, 22); sun.target.position.set(12, 0, -8); scene.add(sun, sun.target);
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.shadowMap.autoUpdate = false;
+  sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0008; sun.shadow.normalBias = 0.03;
+  Object.assign(sun.shadow.camera, { left: -30, right: 30, top: 30, bottom: -30, near: 10, far: 120 });
 
   /* plans drawn with the street at the bottom: mirror z so the street side faces the viewer */
   const world = new THREE.Group(); world.scale.z = -1; scene.add(world);
-  const ground = new THREE.Mesh(new THREE.PlaneGeometry(140, 120), new THREE.MeshLambertMaterial({ color: 0xdfe5e2 }));
-  ground.rotation.x = -Math.PI / 2; ground.position.set(14, -0.06, 14); world.add(ground);
-  const place = new THREE.Mesh(new THREE.PlaneGeometry(60, 14), new THREE.MeshLambertMaterial({ color: 0xc9d0cd }));
-  place.rotation.x = -Math.PI / 2; place.position.set(14, -0.04, -8); world.add(place);
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(140, 120), new THREE.ShadowMaterial({ color: 0x24303a, opacity: 0.2, side: THREE.DoubleSide }));
+  ground.rotation.x = -Math.PI / 2; ground.position.set(14, -0.03, 14); ground.receiveShadow = true; world.add(ground);
+  const place = new THREE.Mesh(new THREE.PlaneGeometry(44, 6), new THREE.MeshBasicMaterial({ color: 0xdfebf2, side: THREE.DoubleSide }));
+  place.rotation.x = -Math.PI / 2; place.position.set(13.8, -0.06, -3.4); world.add(place);
 
   const groupsL = [new THREE.Group(), new THREE.Group(), new THREE.Group()];
   groupsL.forEach(g => world.add(g));
   const annexG = new THREE.Group(); world.add(annexG);
   const pickables = [], roomMeshes = {};
-  const wallMat = new THREE.MeshLambertMaterial({ color: 0xf4f2ee });
-  const edgeMat = new THREE.LineBasicMaterial({ color: 0x51605f, transparent: true, opacity: 0.55 });
+  const wallMat = new THREE.MeshLambertMaterial({ color: 0xffffff });
+  const edgeMat = new THREE.LineBasicMaterial({ color: 0x3a2a30, transparent: true, opacity: 0.4 });
 
   function addRoom(r) {
     const L = LV[r.l], g = r.annex ? annexG : groupsL[r.l];
@@ -592,7 +650,7 @@ else {
   const fe = new THREE.LineBasicMaterial({ color: 0x3d3328, transparent: true, opacity: 0.3 });
   const MC = {};
   const fm = (hex, o) => MC[hex + "_" + (o || 1)] || (MC[hex + "_" + (o || 1)] = new THREE.MeshLambertMaterial(o ? { color: hex, transparent: true, opacity: o } : { color: hex }));
-  const W = { dark: 0x4a2f1e, wood: 0xa8774c, light: 0xd8bd94, red: 0x8f1d24, white: 0xf4f2ee, steel: 0xb4bcc1, black: 0x2b2b2b, green: 0x1f6b45, stone: 0x9a9287, grey: 0x6b6f72 };
+  const W = { dark: 0x4a2f1e, wood: 0xa8774c, light: 0xd8bd94, red: 0x7a1526, white: 0xf4f2ee, steel: 0xb4bcc1, black: 0x2b2b2b, green: 0x1f6b45, stone: 0x9a9287, grey: 0x6b6f72 };
   const GLASS = fm(0xbfe3ea, 0.32);
   const FY = 0.16;
   let F = FURN[0];
@@ -728,7 +786,7 @@ else {
 
   /* exterior shell */
   const shell = new THREE.Group(); world.add(shell);
-  const stone = new THREE.MeshLambertMaterial({ color: 0xa79d8e }), render = new THREE.MeshLambertMaterial({ color: 0xecebe5 }), slate = new THREE.MeshLambertMaterial({ color: 0x4a5359, side: THREE.DoubleSide });
+  const stone = new THREE.MeshLambertMaterial({ color: 0xbcb09c }), render = new THREE.MeshLambertMaterial({ color: 0xecebe5 }), slate = new THREE.MeshLambertMaterial({ color: 0x4a5359, side: THREE.DoubleSide });
   const blk = (x0, z0, x1, z1, h, m) => { const b = new THREE.Mesh(new THREE.BoxGeometry(x1 - x0, h, z1 - z0), m); b.position.set((x0 + x1) / 2, h / 2, (z0 + z1) / 2); shell.add(b); const e = new THREE.LineSegments(new THREE.EdgesGeometry(b.geometry), edgeMat); e.position.copy(b.position); shell.add(e); return b; };
   blk(0, 0, 11, 11.6, 7.4, stone); blk(11, 0, 21.65, 11.6, 7.4, render);
   blk(0, 11.6, 17.8, 19, 3.3, render); blk(21.65, 6.1, 27.6, 11.6, 3.3, render);
@@ -746,51 +804,56 @@ else {
     [[2, 1.2], [5.2, 1.2], [8.4, 1.2], [13, 1.2], [16, 1.2], [19, 1.2]].forEach(([x, w]) => [1.2, 4.4].forEach(y => { const win = new THREE.Mesh(new THREE.BoxGeometry(w, 1.6, 0.1), new THREE.MeshLambertMaterial({ color: 0x2b3a40 })); win.position.set(x, y + 0.8, -0.05); shell.add(win); }));
   }
 
+  world.traverse(o => { if (o.isMesh && o !== ground && o !== place) { const m = o.material; o.castShadow = !(m.transparent && m.opacity < 0.9) && !(o.userData.room && (o.userData.room.c === "ext" || o.userData.room.c === "hors")); o.userData.cs = o.castShadow; o.receiveShadow = true; } });
+
   /* views */
   const LBL = [];
   function lab(text, pos, cls, room) { pos = pos.clone(); pos.z = -pos.z; const d = document.createElement("div"); d.className = "lab " + (cls || ""); d.textContent = text; labels.appendChild(d); LBL.push({ d, pos, room }); }
   function clearLabels() { labels.innerHTML = ""; LBL.length = 0; }
   const POS = {
     ext: [[-13, 17, 30], [12, 3.5, -7]], all: [[-17, 34, 34], [12, 7.5, -8]],
-    0: [[6, 36, 16], [13.5, 0, -10]], 1: [[6, 30, 13], [11, 3.3, -6]], 2: [[6, 30, 12.5], [11, 6.3, -6.3]]
+    0: [[6, 36, 16], [13.5, 0, -10]], 1: [[5, 30, 13], [10, 3.3, -6]], 2: [[5, 30, 12.5], [10, 6.3, -6.3]]
   };
   let tCam = null, tTgt = null;
   function makeLabels(v) {
     clearLabels();
     if (v === "ext") { lab(T("place"), new THREE.Vector3(6, 0.3, -6.5), "ghost"); lab(T("neigh"), new THREE.Vector3(24.7, 6.8, 2.8), "ghost"); }
-    else if (v === "all") LV.forEach((l, i) => lab(`${T("lvs")[i]} · ${l.a}`, new THREE.Vector3(i === 2 ? 21.6 : 25, i * 7.2 + 0.9, i === 2 ? 3 : 0.4), "big"));
+    else if (v === "all") LV.forEach((l, i) => lab(`${T("lvs")[i]}, ${l.a}`, new THREE.Vector3(i === 2 ? 21.6 : 25, i * 7.2 + 0.9, i === 2 ? 3 : 0.4), "big"));
     else ROOMS.filter(r => r.l === v && !r.annex && r.c !== "hors" && area(r) >= (box.clientWidth < 600 ? 11 : 5)).forEach(r => lab(short(r), r.anchor.clone().setY(LV[v].y + 1.4), "", r));
     if (annexG.visible) ROOMS.filter(r => r.annex).forEach(r => lab(r.n, r.anchor.clone(), "ghost", r));
   }
   relabel = () => { makeLabels(view); highlight(); };
+  const small = matchMedia("(max-width:900px)"), still = matchMedia("(prefers-reduced-motion:reduce)");
+  let sheet = 0, sheetNow = 0;
+  const offY = () => small.matches ? 0 : 56;
+  closeSheet = () => { cur = null; setView("all"); };
   function setView(v) {
     view = v;
     document.querySelectorAll(".bar [data-v]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.v === String(v))));
     const ex = v === "all";
-    shell.visible = v === "ext";
-    groupsL.forEach((g, i) => { g.visible = v !== "ext" && (ex || v === i || (typeof v === "number" && i < v)); g.position.y = ex ? i * 7.2 : LV[i].y; g.children.forEach(c => { if (c.material && c.material !== edgeMat && !c.userData.keep) { c.material.transparent = true; c.material.opacity = (typeof v === "number" && i < v) ? 0.18 : (c.userData.room && c.userData.room.c === "hors" ? 0.5 : 1); } }); });
+    shell.visible = place.visible = v === "ext";
+    groupsL.forEach((g, i) => { g.visible = v !== "ext" && (ex || v === i || (typeof v === "number" && i < v)); if (i) g.traverse(o => { if (o.userData.cs) o.castShadow = !ex; }); g.userData.ty = ex ? i * 7.2 : LV[i].y; g.children.forEach(c => { if (c.material && c.material !== edgeMat && !c.userData.keep) { c.material.transparent = true; c.material.opacity = (typeof v === "number" && i < v) ? 0.18 : (c.userData.room && c.userData.room.c === "hors" ? 0.5 : 1); } }); });
     annexG.visible = annexOn && (v === "ext" || v === "all" || v === 0);
     FURN.forEach((f, i) => f.visible = furnOn && !(typeof v === "number" && i < v));
     const [p, t] = POS[v]; tCam = new THREE.Vector3(...p); tTgt = new THREE.Vector3(...t);
     if (annexOn && (v === "ext" || v === "all" || v === 0)) { tCam.set(4, 62, 10); tTgt.set(13, 0, -17); }
-    const asp = box.clientWidth / box.clientHeight, port = asp < 0.9 && typeof v === "number" && !(annexOn && v === 0);
+    sheet = typeof v === "number" && !small.matches ? (panel.offsetWidth || 344) + 24 : 0;
+    const asp = (box.clientWidth - sheet) / box.clientHeight, port = small.matches && asp < 0.9 && typeof v === "number" && !(annexOn && v === 0);
     if (port) { const o = tCam.clone().sub(tTgt); tCam.set(tTgt.x - o.z, tTgt.y + o.y, tTgt.z + o.x); }
-    let f = port ? Math.min(1.6, Math.max(0.9, 0.8 / asp)) : Math.min(2.3, Math.max(1, 1.3 / asp));
-    if (!port && asp < 0.9) { f = Math.min(f, v === "ext" ? 1.7 : 1.5); tTgt.x += 1.5; }
+    let f = port ? Math.min(1.8, Math.max(0.9, 0.8 / asp)) * (v ? 1.12 : 1) : Math.min(2.3, Math.max(v === "all" ? 0.93 : 1, 1.24 / asp * (v === "all" ? 0.93 : v === 1 || v === 2 ? 0.95 : 0.84)));
+    if (small.matches && !port && asp < 0.9) { f = Math.min(f, v === "ext" ? 1.45 : 1.24); tTgt.x += 1.5; }
     tCam.sub(tTgt).multiplyScalar(f).add(tTgt);
     makeLabels(v);
     if (!cur || (typeof v === "number" && cur.l !== v) ) { cur = null; overview(); }
-    highlight();
+    highlight(); renderer.shadowMap.needsUpdate = true;
   }
-  const SHORT = { "Chambre du personnel (CH6)": "Personnel CH6", "Chambre du personnel (CH7)": "Personnel CH7", "Chambre du personnel (CH8)": "Personnel CH8", "Sanitaires public et personnel": "Sanitaires", "Salle des banquettes et du billard": "Salle du billard", "Salle de restauration rapide": "Restauration rapide", "Réserve et arrière-cuisine": "Réserve", "Cuisine professionnelle": "Cuisine", "Grande salle du dôme": "Salle du dôme", "Passage vers la cuisine": "Passage", "Plonge et laverie": "Plonge", "Couloir des chambres": "Couloir", "Couloir et escalier des combles": "Couloir", "Logement : séjour et cuisine": "Logement : séjour", "Logement : salle de bains balnéo": "Balnéo", "Logement : chambre parentale": "Chambre parentale", "Logement : bureau sous combles": "Bureau", "Logement : salle d'eau": "Salle d'eau", "Logement : salle de bains": "Salle de bains", "Logement : chambre et WC": "Chambre", "Logement : chambre": "Chambre" };
-  const short = r => lang === "fr" ? (SHORT[r.n] || r.n) : (r.s || r.n);
   let annexOn = false, furnOn = true;
-  document.getElementById("furn").addEventListener("click", e => { furnOn = !furnOn; e.currentTarget.setAttribute("aria-pressed", String(furnOn)); FURN.forEach((f, i) => f.visible = furnOn && !(typeof view === "number" && i < view)); });
+  document.getElementById("furn").addEventListener("click", e => { furnOn = !furnOn; e.currentTarget.setAttribute("aria-pressed", String(furnOn)); FURN.forEach((f, i) => f.visible = furnOn && !(typeof view === "number" && i < view)); renderer.shadowMap.needsUpdate = true; });
   document.querySelectorAll(".bar [data-v]").forEach(b => b.addEventListener("click", () => { const v = b.dataset.v; setView(isNaN(+v) ? v : +v); }));
 
   function highlight() {
-    Object.entries(roomMeshes).forEach(([id, ms]) => ms.forEach(m => { const on = cur && cur.id === id; m.material.emissive && m.material.emissive.setHex(on ? 0x6a4a1a : 0x000000); }));
-    LBL.forEach(o => o.d.style.outline = o.room && cur && o.room.id === cur.id ? "2px solid #c2572b" : "");
+    Object.entries(roomMeshes).forEach(([id, ms]) => ms.forEach(m => { const on = cur && cur.id === id; m.material.emissive && m.material.emissive.setHex(on ? 0x24120a : 0x000000); }));
+    LBL.forEach(o => o.d.classList.toggle("on", !!(o.room && cur && o.room.id === cur.id)));
   }
   select = (r, move) => {
     const want = r.annex ? (view === "all" || view === "ext" ? view : 0) : r.l;
@@ -811,12 +874,18 @@ else {
     if (hit) { const r = hit.object.userData.room; if (r.c !== "hors") { cur = r; show(r); if (view === "all" && !r.annex) setView(r.l); highlight(); if (matchMedia("(max-width:900px)").matches) panel.scrollIntoView({ behavior: "smooth", block: "nearest" }); } }
   });
 
-  function size() { const w = box.clientWidth, h = box.clientHeight; renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); }
+  function size() { const w = box.clientWidth, h = box.clientHeight; renderer.setSize(w, h, false); cam.aspect = w / h; cam.setViewOffset(w, h, sheetNow / 2, offY(), w, h); renderer.shadowMap.needsUpdate = true; }
   const ro = new ResizeObserver(size); ro.observe(box);
   const v3 = new THREE.Vector3();
+  let seen = true;
+  if (window.IntersectionObserver) new IntersectionObserver(es => { seen = es[0].isIntersecting; }).observe(box);
   function loop() {
     requestAnimationFrame(loop);
-    if (tCam) { cam.position.lerp(tCam, 0.12); ctl.target.lerp(tTgt, 0.12); if (cam.position.distanceTo(tCam) < 0.05) tCam = null; }
+    if (!seen) return;
+    const k = still.matches ? 1 : 0.1;
+    groupsL.forEach(g => { const d = g.userData.ty - g.position.y; if (d) { g.position.y = Math.abs(d) < 0.01 ? g.userData.ty : g.position.y + d * k; renderer.shadowMap.needsUpdate = true; } });
+    if (Math.abs(sheet - sheetNow) > 0.5) { sheetNow += (sheet - sheetNow) * k; cam.setViewOffset(box.clientWidth, box.clientHeight, sheetNow / 2, offY(), box.clientWidth, box.clientHeight); }
+    if (tCam) { const c = still.matches ? 1 : 0.12; cam.position.lerp(tCam, c); ctl.target.lerp(tTgt, c); if (cam.position.distanceTo(tCam) < 0.05) tCam = null; }
     ctl.update(); renderer.render(scene, cam);
     const w = box.clientWidth, h = box.clientHeight;
     LBL.forEach(o => {
@@ -827,11 +896,13 @@ else {
     });
   }
   cam.position.set(-17, 34, 34); ctl.target.set(12, 7.5, -8);
+  document.querySelectorAll(".sc").forEach(e => e.scrollLeft = e.scrollWidth);
+  groupsL.forEach((g, i) => g.position.y = LV[i].y);
   setView("all"); size(); loop();
 }
 document.querySelectorAll(".langs [data-lang]").forEach(b => b.addEventListener("click", () => {
   const l = b.dataset.lang; if (l === lang) return;
-  PL.applyStatic(l); setData(l); renderList(); cur ? show(cur) : overview(); relabel();
+  PL.applyStatic(l); setData(l); renderList(); renderBrief(); cur ? show(cur) : overview(); relabel();
   try { localStorage.setItem("pleubian-lang", l); } catch (e) {}
   try { const u = new URL(location.href); if (l === "fr") u.searchParams.delete("lang"); else u.searchParams.set("lang", l); history.replaceState(null, "", u); } catch (e) {}
 }));

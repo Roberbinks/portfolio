@@ -32,7 +32,7 @@ const TEXT = {
       "J'aide des propriétaires à préparer la vente de leurs biens professionnels : comprendre leurs enjeux, monter un dossier solide et présenter le bien sous son meilleur jour.",
     roles: ['Découverte des enjeux', 'Étude de marché', 'Dossier acheteur', 'Visite 3D'],
     linkLabel: 'Voir la visite 3D',
-    alt: "Visite 3D d'un hôtel-restaurant à Pleubian : le rez-de-chaussée meublé et la fiche de la salle du dôme.",
+    alt: "Visite 3D d'un hôtel-restaurant à Pleubian : les trois niveaux meublés, en vue éclatée.",
     methodHeading: 'Ma méthode',
     steps: [
       {
@@ -66,7 +66,7 @@ const TEXT = {
       'I help owners prepare the sale of their business premises: understanding what matters to them, building a solid file and presenting the property at its best.',
     roles: ['Owner discovery', 'Market study', 'Buyer file', '3D tour'],
     linkLabel: 'View the 3D tour',
-    alt: '3D tour of a hotel-restaurant in Pleubian: the furnished ground floor and the details of the dome dining room.',
+    alt: '3D tour of a hotel-restaurant in Pleubian: the three furnished levels in an exploded view.',
     methodHeading: 'My method',
     steps: [
       {
@@ -100,7 +100,7 @@ const TEXT = {
       "Skoazellañ a ran perc'henned da brientiñ gwerzh o savadurioù a vicher : kompren ar pezh a gont evito, sevel un teuliad start ha kinnig o madoù en o gwellañ.",
     roles: ["Anaout ar perc'henn", "Studiadenn ar marc'had", 'Teuliad ar prener', 'Gweladenn 3D'],
     linkLabel: 'Gwelet ar weladenn 3D',
-    alt: 'Gweladenn 3D un ostaleri-preti e Pleuvihan : ar rez-an-douar gant e arrebeuri ha fichenn sal ar gupolenn.',
+    alt: 'Gweladenn 3D un ostaleri-preti e Pleuvihan : an tri live gant o arrebeuri.',
     methodHeading: 'Ma hentenn',
     steps: [
       {
