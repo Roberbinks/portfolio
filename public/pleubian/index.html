@@ -117,6 +117,7 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;paddin
 .brief{padding-top:clamp(48px,7vw,96px);padding-bottom:clamp(48px,7vw,96px);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:36px clamp(36px,7vw,110px)}
 .brief h2{font-size:clamp(30px,3.4vw,46px);margin-bottom:18px}
 .brief .big{font-size:clamp(19px,1.65vw,23px);line-height:1.5}
+.brief .now{color:var(--cuir);font-weight:500;margin:-8px 0 16px}
 .brief .more{margin-top:16px;color:var(--ardoise)}
 .facts{align-self:end}
 .facts div{padding:14px 0;border-top:2px solid var(--encre);line-height:1.35}
@@ -535,7 +536,7 @@ function renderList() {
 }
 addEventListener("resize", () => { const n = nCols(); if (n !== cols) { cols = n; renderList(); } });
 const briefEl = document.getElementById("brief");
-function renderBrief() { briefEl.innerHTML = `<h2>${esc(T("brief"))}</h2><p class="big">${esc(T("briefP"))}</p><p class="more">${esc(T("strikeP"))}</p>`; }
+function renderBrief() { briefEl.innerHTML = `<h2>${esc(T("brief"))}</h2><p class="now">${esc(T("briefMeta"))}.</p><p class="big">${esc(T("briefP"))}</p><p class="more">${esc(T("strikeP"))}</p>`; }
 renderBrief();
 renderList();
 
